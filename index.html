@@ -1649,6 +1649,75 @@ textarea {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Individual Sign-In Gate */
+.auth-gate-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-gate-backdrop.open {
+  display: flex;
+}
+
+.auth-gate-card {
+  width: min(460px, 100%);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-64);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-tertiary);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-subtle);
+}
+
+.ms-sso-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-surface-secondary);
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ms-sso-btn:hover {
+  background: var(--color-brand-tint);
+  border-color: var(--color-brand-primary);
+}
+
 </style>
 </head>
 <body>
@@ -1693,11 +1762,11 @@ textarea {
           </button>
           <button class="fluent-btn fluent-btn-icon" id="btn-theme-toggle" title="Toggle Light/Dark Mode"></button>
           <button class="fluent-btn fluent-btn-icon" id="btn-settings" title="SSO, RBAC & API Settings"></button>
-          <button class="sso-user-pill" id="sso-user-pill" title="Microsoft 365 SSO & Role Settings">
-            <span class="user-avatar" id="header-user-avatar">MC</span>
+          <button class="sso-user-pill" id="sso-user-pill" title="Microsoft 365 SSO & Account Switch">
+            <span class="user-avatar" id="header-user-avatar">?</span>
             <span class="user-meta">
-              <span class="user-name" id="header-user-name">Mahesh Chalimadugu</span>
-              <span class="user-role" id="header-user-role">L2 Admin · M365 SSO</span>
+              <span class="user-name" id="header-user-name">Sign In</span>
+              <span class="user-role" id="header-user-role">M365 SSO</span>
             </span>
           </button>
         </div>
@@ -1706,7 +1775,7 @@ textarea {
       <!-- Context Bar: Welcome, Date & Time, Shift, Weather, Auto-Refresh -->
       <div class="header-context-row">
         <div class="welcome-cluster">
-          <span class="welcome-greeting" id="welcome-greeting">Welcome, Mahesh Chalimadugu</span>
+          <span class="welcome-greeting" id="welcome-greeting">Welcome to SmartIMS IT Operations Hub</span>
           <span class="context-chip" id="header-datetime">Loading time...</span>
           <span class="context-chip shift-active" id="header-shift-chip">Active Shift</span>
           <span class="context-chip weather-chip" id="header-weather-chip" title="Click to change weather city">⛅ Hyderabad: 24°C</span>
@@ -1806,6 +1875,65 @@ textarea {
   <!-- Toast Banner -->
   <div class="toast-banner" id="toast-banner"></div>
 
+  <!-- Individual Engineer / M365 SSO Sign-In Gate -->
+  <div class="auth-gate-backdrop" id="auth-gate-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-gate-title">
+    <div class="auth-gate-card">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="brand-logo" aria-hidden="true">SI</div>
+        <div>
+          <h2 id="auth-gate-title" style="margin:0;font-size:17px;">SmartIMS IT Operations Hub</h2>
+          <div style="font-size:12px;color:var(--color-text-tertiary);">Sign in with your own SmartIMS engineer profile</div>
+        </div>
+      </div>
+
+      <button class="ms-sso-btn" id="btn-ms-sso-signin" type="button">
+        <svg width="18" height="18" viewBox="0 0 21 21" aria-hidden="true">
+          <rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+          <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+        </svg>
+        <span>Sign in with Microsoft 365 (Entra ID SSO)</span>
+      </button>
+      <div id="sso-hint-msg" style="font-size:11.5px;color:var(--color-text-tertiary);margin-top:-8px;"></div>
+
+      <div class="auth-divider">Or sign in with your SmartIMS work email</div>
+
+      <form id="individual-login-form" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="form-field">
+          <label for="login-full-name">Full Name</label>
+          <input class="fluent-input" id="login-full-name" type="text" required placeholder="e.g. Karthik Reddy" />
+        </div>
+        <div class="form-field">
+          <label for="login-email">SmartIMS Email (M365 UPN)</label>
+          <input class="fluent-input" id="login-email" type="email" required placeholder="name@smartims.com" />
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="login-role">Role</label>
+            <select class="fluent-select" id="login-role">
+              <option value="Engineer">Engineer</option>
+              <option value="L2 Admin">L2 Admin</option>
+              <option value="Team Lead">Team Lead</option>
+              <option value="Manager">Manager</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="login-city">Office Location</label>
+            <select class="fluent-select" id="login-city">
+              <option value="Hyderabad, IN">Hyderabad, IN</option>
+              <option value="Singapore">Singapore</option>
+            </select>
+          </div>
+        </div>
+        <button class="fluent-btn fluent-btn-primary" type="submit" style="margin-top:4px;padding:9px 14px;">
+          Sign In to My Workspace
+        </button>
+      </form>
+      <div style="font-size:11px;color:var(--color-text-tertiary);text-align:center;">
+        Your session stays private to your own browser. You can switch accounts anytime from the top-right profile pill.
+      </div>
+    </div>
+  </div>
+
   <script>
 /* === js\config.js === */
 (function (Hub) {
@@ -1817,11 +1945,11 @@ textarea {
     autoRefreshMinutes: 15,
     defaultTheme: 'light',
     defaultWeatherLocation: 'Hyderabad, IN',
-    defaultUser: {
-      displayName: 'Mahesh Chalimadugu',
-      email: 'mahesh.chalimadugu@smartims.com',
-      initials: 'MC',
-      role: 'L2 Admin',
+    guestPlaceholderUser: {
+      displayName: 'Sign In Required',
+      email: '',
+      initials: '?',
+      role: 'Engineer',
       department: 'Enterprise IT Operations (RIMSC)',
       authProvider: 'Microsoft 365 SSO (Entra ID)',
       tenantId: '6027c9ba-290d-41f0-81a6-035f3a3d1a6e'
@@ -1833,9 +1961,9 @@ textarea {
     monthlyLaptopAllocation:
       'https://smartims.sharepoint.com/:x:/r/sites/RIMSC/_layouts/15/Doc.aspx?sourcedoc=%7BE578AFEE-F2D3-40CC-A405-30799D9C5CE3%7D&file=Monthly%20Wise%20Laptop%20Allocation.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1',
     o365UserCreationList:
-      'https://smartims.sharepoint.com/:x:/r/sites/RIMSC/_layouts/15/Doc.aspx?sourcedoc=%7BD5316123-67FE-4508-AC23-A8725165DB84%7D&file=O365_User_Creation_List.xlsx&action=default&mobileredirect=true&isSPOFile=1&ovuser=6027c9ba-290d-41f0-81a6-035f3a3d1a6e%2Cmahesh.chalimadugu%40smartims.com&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNTA3MDMxODgwOSIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D',
+      'https://smartims.sharepoint.com/:x:/r/sites/RIMSC/_layouts/15/Doc.aspx?sourcedoc=%7BD5316123-67FE-4508-AC23-A8725165DB84%7D&file=O365_User_Creation_List.xlsx&action=default&mobileredirect=true&isSPOFile=1',
     singaporeAssetAndUsers:
-      'https://smartims.sharepoint.com/:x:/s/RIMSC/EcPKczMgarFOkwD2fEHvi44BkowLeX_eSMyz4hBLLGgiWw?e=8OlSw2&ovuser=6027c9ba-290d-41f0-81a6-035f3a3d1a6e%2Cmahesh.chalimadugu%40smartims.com&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNTA3MTcxNDgxMiIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D',
+      'https://smartims.sharepoint.com/:x:/s/RIMSC/EcPKczMgarFOkwD2fEHvi44BkowLeX_eSMyz4hBLLGgiWw?e=8OlSw2',
     decemberShiftSchedule:
       'https://smartims.sharepoint.com/:x:/s/RIMSC/IQCS2utUi6BxT4eMEBKFALqCARQzPs-Qov9BosFFyEAWHQ0?e=JFvYRi&CID=5932C7CE-3511-4B12-A5BD-D9F06CC5EEF0',
     sharepointRimscSite: 'https://smartims.sharepoint.com/sites/RIMSC',
@@ -1927,7 +2055,7 @@ textarea {
 (function (Hub) {
   const { ENTERPRISE_URLS } = Hub;
 
-  Hub.buildEnterpriseSnapshot = function buildEnterpriseSnapshot(loggedInUserName = 'Mahesh Chalimadugu') {
+  Hub.buildEnterpriseSnapshot = function buildEnterpriseSnapshot(loggedInUserName = 'IT Engineer') {
   const incidents = [
     {
       id: 'INC0041892',
@@ -2455,8 +2583,8 @@ textarea {
         timeLabel: '14:00 – 22:30 IST',
         startHour: 14,
         endHour: 22.5,
-        lead: loggedInUserName,
-        engineers: [loggedInUserName, 'Karthik Reddy', 'Neha Gupta'],
+        lead: 'Mahesh Chalimadugu',
+        engineers: ['Mahesh Chalimadugu', 'Karthik Reddy', 'Neha Gupta'],
         color: '#038387'
       },
       {
@@ -2471,13 +2599,13 @@ textarea {
       }
     ],
     weeklyRoster: [
-      { day: 'Mon', morning: 'Ananya (Lead), Deepak', afternoon: `${loggedInUserName} (Lead), Karthik`, night: 'Vikram (Lead), Suresh' },
-      { day: 'Tue', morning: 'Ananya (Lead), Rohan', afternoon: `${loggedInUserName} (Lead), Neha`, night: 'Vikram (Lead), Suresh' },
+      { day: 'Mon', morning: 'Ananya (Lead), Deepak', afternoon: 'Mahesh (Lead), Karthik', night: 'Vikram (Lead), Suresh' },
+      { day: 'Tue', morning: 'Ananya (Lead), Rohan', afternoon: 'Mahesh (Lead), Neha', night: 'Vikram (Lead), Suresh' },
       { day: 'Wed', morning: 'Deepak (Lead), Rohan', afternoon: 'Karthik (Lead), Neha', night: 'Suresh (Lead), Vikram' },
-      { day: 'Thu', morning: 'Ananya (Lead), Deepak', afternoon: `${loggedInUserName} (Lead), Karthik`, night: 'Vikram (Lead), Suresh' },
-      { day: 'Fri', morning: 'Ananya (Lead), Rohan', afternoon: `${loggedInUserName} (Lead), Neha`, night: 'Vikram (Lead), Suresh' },
+      { day: 'Thu', morning: 'Ananya (Lead), Deepak', afternoon: 'Mahesh (Lead), Karthik', night: 'Vikram (Lead), Suresh' },
+      { day: 'Fri', morning: 'Ananya (Lead), Rohan', afternoon: 'Mahesh (Lead), Neha', night: 'Vikram (Lead), Suresh' },
       { day: 'Sat', morning: 'Deepak (Lead), Ananya', afternoon: 'Karthik (Lead)', night: 'Suresh (Lead)' },
-      { day: 'Sun', morning: 'Rohan (Lead)', afternoon: `${loggedInUserName} (Lead)`, night: 'Vikram (Lead)' }
+      { day: 'Sun', morning: 'Rohan (Lead)', afternoon: 'Mahesh (Lead)', night: 'Vikram (Lead)' }
     ]
   };
 
@@ -2624,13 +2752,14 @@ textarea {
 
 /* === js\services\apiService.js === */
 // ============================================================================
-// SmartIMS IT Operations Hub — Dynamic API Connectors & MSAL SSO Adapter
+// SmartIMS IT Operations Hub — Dynamic API Connectors & Per-User M365 SSO
 // ============================================================================
 (function (Hub) {
   const { DEFAULT_INTEGRATIONS, APP_CONFIG } = Hub;
 
   const STORAGE_KEY_INTEGRATIONS = 'smartims_ops_integrations_v1';
   const STORAGE_KEY_SSO_USER = 'smartims_ops_sso_user_v1';
+  const STORAGE_KEY_PKCE_VERIFIER = 'smartims_ops_pkce_verifier_v1';
 
   Hub.getIntegrationConfig = function getIntegrationConfig() {
     try {
@@ -2648,14 +2777,125 @@ textarea {
   Hub.getCurrentSsoUser = function getCurrentSsoUser() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY_SSO_USER);
-      return raw ? { ...APP_CONFIG.defaultUser, ...JSON.parse(raw) } : { ...APP_CONFIG.defaultUser };
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.displayName ? parsed : null;
     } catch {
-      return { ...APP_CONFIG.defaultUser };
+      return null;
     }
   };
 
   Hub.saveCurrentSsoUser = function saveCurrentSsoUser(user) {
     localStorage.setItem(STORAGE_KEY_SSO_USER, JSON.stringify(user));
+  };
+
+  Hub.clearCurrentSsoUser = function clearCurrentSsoUser() {
+    localStorage.removeItem(STORAGE_KEY_SSO_USER);
+    sessionStorage.removeItem(STORAGE_KEY_PKCE_VERIFIER);
+  };
+
+  function toInitials(name) {
+    return (
+      String(name || '')
+        .trim()
+        .split(/\s+/)
+        .map((p) => p[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase() || 'IT'
+    );
+  }
+
+  function base64UrlEncode(buf) {
+    return btoa(String.fromCharCode(...new Uint8Array(buf)))
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '');
+  }
+
+  Hub.startM365PkceLogin = async function startM365PkceLogin() {
+    const cfg = Hub.getIntegrationConfig();
+    if (!cfg.msalClientId) {
+      return { ok: false, reason: 'missing_client_id' };
+    }
+    const tenantId = cfg.msalTenantId || APP_CONFIG.guestPlaceholderUser.tenantId;
+    const redirectUri = window.location.origin + window.location.pathname;
+    const randomBytes = new Uint8Array(32);
+    crypto.getRandomValues(randomBytes);
+    const verifier = base64UrlEncode(randomBytes);
+    sessionStorage.setItem(STORAGE_KEY_PKCE_VERIFIER, verifier);
+
+    const challengeBuf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+    const challenge = base64UrlEncode(challengeBuf);
+
+    const params = new URLSearchParams({
+      client_id: cfg.msalClientId,
+      response_type: 'code',
+      redirect_uri: redirectUri,
+      response_mode: 'query',
+      scope: 'openid profile email User.Read',
+      code_challenge: challenge,
+      code_challenge_method: 'S256',
+      prompt: 'select_account'
+    });
+
+    window.location.href = `https://login.microsoftonline.com/${encodeURIComponent(tenantId)}/oauth2/v2.0/authorize?${params.toString()}`;
+    return { ok: true };
+  };
+
+  Hub.handleM365PkceCallback = async function handleM365PkceCallback() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const code = urlParams.get('code');
+    const verifier = sessionStorage.getItem(STORAGE_KEY_PKCE_VERIFIER);
+    if (!code || !verifier) return null;
+
+    const cfg = Hub.getIntegrationConfig();
+    if (!cfg.msalClientId) return null;
+
+    const tenantId = cfg.msalTenantId || APP_CONFIG.guestPlaceholderUser.tenantId;
+    const redirectUri = window.location.origin + window.location.pathname;
+
+    try {
+      const tokenRes = await fetch(`https://login.microsoftonline.com/${encodeURIComponent(tenantId)}/oauth2/v2.0/token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          client_id: cfg.msalClientId,
+          grant_type: 'authorization_code',
+          code,
+          redirect_uri: redirectUri,
+          code_verifier: verifier
+        })
+      });
+      if (!tokenRes.ok) throw new Error('Token exchange failed');
+      const tokenJson = await tokenRes.json();
+
+      const meRes = await fetch('https://graph.microsoft.com/v1.0/me', {
+        headers: { Authorization: `Bearer ${tokenJson.access_token}` }
+      });
+      if (!meRes.ok) throw new Error('Graph /me failed');
+      const me = await meRes.json();
+
+      const displayName = me.displayName || me.userPrincipalName || 'SmartIMS Engineer';
+      const email = me.mail || me.userPrincipalName || '';
+      const userObj = {
+        displayName,
+        email,
+        initials: toInitials(displayName),
+        role: 'Engineer',
+        department: me.department || 'Enterprise IT Operations (RIMSC)',
+        authProvider: 'Microsoft 365 SSO (Entra ID)',
+        accessToken: tokenJson.access_token
+      };
+      Hub.saveCurrentSsoUser(userObj);
+      sessionStorage.removeItem(STORAGE_KEY_PKCE_VERIFIER);
+      window.history.replaceState({}, document.title, redirectUri);
+      return userObj;
+    } catch {
+      sessionStorage.removeItem(STORAGE_KEY_PKCE_VERIFIER);
+      window.history.replaceState({}, document.title, redirectUri);
+      return null;
+    }
   };
 
   async function safeFetchJson(url, headers = {}, timeoutMs = 4500) {
@@ -2674,16 +2914,16 @@ textarea {
 
   Hub.fetchDashboardData = async function fetchDashboardData() {
     const cfg = Hub.getIntegrationConfig();
-    const user = Hub.getCurrentSsoUser();
+    const user = Hub.getCurrentSsoUser() || APP_CONFIG.guestPlaceholderUser;
     const snapshot = Hub.buildEnterpriseSnapshot(user.displayName);
 
     const sourceStatus = {
-      graph: { name: 'Microsoft Graph API', status: 'Demo / Cached', live: false },
+      graph: { name: 'Microsoft Graph API', status: user.accessToken ? 'Live M365 Token' : 'Demo / Cached', live: Boolean(user.accessToken) },
       servicenow: { name: 'ServiceNow API', status: 'Demo / Cached', live: false },
       sharepoint: { name: 'SharePoint Lists', status: 'Demo / Linked', live: false },
       jumpcloud: { name: 'JumpCloud API', status: 'Demo / Cached', live: false },
       snipeit: { name: 'Snipe-IT API', status: 'Demo / Cached', live: false },
-      entra: { name: 'Azure AD / Entra ID', status: 'SSO Ready', live: Boolean(cfg.msalClientId) },
+      entra: { name: 'Azure AD / Entra ID', status: cfg.msalClientId ? 'SSO Configured' : 'Per-Browser Login', live: Boolean(cfg.msalClientId) },
       vpn: { name: 'VPN User Database', status: 'Demo / Cached', live: false }
     };
 
@@ -3692,7 +3932,7 @@ Hub.openPinEditorModal = function openPinEditorModal(pinnedLinks, onSave) {
   });
 }
 
-Hub.openSettingsModal = function openSettingsModal({ user, integrations, weatherCity, showWeather, onSave }) {
+Hub.openSettingsModal = function openSettingsModal({ user, integrations, weatherCity, showWeather, onSave, onSignOut }) {
   Hub.showModal({
     title: 'M365 SSO, RBAC & Enterprise Data Source Integrations',
     bodyHtml: `
@@ -3753,10 +3993,18 @@ Hub.openSettingsModal = function openSettingsModal({ user, integrations, weather
       </div>
     `,
     footerHtml: `
+      <button class="fluent-btn" id="cfg-signout-btn" style="margin-right:auto;color:var(--color-danger-fg);border-color:var(--color-danger-border);">Sign Out / Switch User</button>
       <button class="fluent-btn" id="modal-close-default">Cancel</button>
       <button class="fluent-btn fluent-btn-primary" id="cfg-save-btn">Save & Refresh Hub</button>
     `,
     onMount({ bodyEl, footerEl, close }) {
+      const signOutBtn = footerEl.querySelector('#cfg-signout-btn');
+      if (signOutBtn && onSignOut) {
+        signOutBtn.addEventListener('click', () => {
+          close();
+          onSignOut();
+        });
+      }
       footerEl.querySelector('#cfg-save-btn').addEventListener('click', () => {
         const name = bodyEl.querySelector('#cfg-user-name').value.trim() || user.displayName;
         const email = bodyEl.querySelector('#cfg-user-email').value.trim() || user.email;
@@ -4928,6 +5176,9 @@ registerWidget({
     saveIntegrationConfig,
     getCurrentSsoUser,
     saveCurrentSsoUser,
+    clearCurrentSsoUser,
+    startM365PkceLogin,
+    handleM365PkceCallback,
     queryCopilot,
     openIncidentDrilldownModal,
     openKbArticleModal,
@@ -5000,15 +5251,21 @@ registerWidget({
     el._timer = setTimeout(() => el.classList.remove('show'), 3200);
   }
 
+  function getActiveUserOrPlaceholder() {
+    return getCurrentSsoUser() || APP_CONFIG.guestPlaceholderUser;
+  }
+
   function updateHeaderContext() {
-    const user = getCurrentSsoUser();
+    const user = getActiveUserOrPlaceholder();
     const now = new Date();
     const hr = now.getHours();
     const greeting = hr < 12 ? 'Good Morning' : hr < 17 ? 'Good Afternoon' : 'Good Evening';
 
-    document.getElementById('welcome-greeting').textContent = `${greeting}, ${user.displayName}`;
+    document.getElementById('welcome-greeting').textContent = user.email
+      ? `${greeting}, ${user.displayName}`
+      : 'Welcome to SmartIMS IT Operations Hub — Sign in to continue';
     document.getElementById('header-user-name').textContent = user.displayName;
-    document.getElementById('header-user-role').textContent = `${user.role} · M365 SSO`;
+    document.getElementById('header-user-role').textContent = user.email ? `${user.role} · M365 SSO` : 'Not Signed In';
     document.getElementById('header-user-avatar').textContent = user.initials;
 
     document.getElementById('header-datetime').textContent = now.toLocaleString([], {
@@ -5089,7 +5346,7 @@ registerWidget({
   }
 
   function getWidgetContext() {
-    const user = getCurrentSsoUser();
+    const user = getActiveUserOrPlaceholder();
     return {
       data: state.data,
       sourceStatus: state.sourceStatus,
@@ -5328,7 +5585,7 @@ registerWidget({
       btn.style.marginTop = '8px';
       btn.textContent = action.label;
       btn.addEventListener('click', () => {
-        if (action.type === 'morningBrief') openMorningBriefModal(state.data, getCurrentSsoUser(), showToast);
+        if (action.type === 'morningBrief') openMorningBriefModal(state.data, getActiveUserOrPlaceholder(), showToast);
         if (action.type === 'incidents') openIncidentDrilldownModal('Copilot Incident Results', action.payload);
         if (action.type === 'kb') openKbArticleModal(action.payload);
         if (action.type === 'assets') openAssetInventoryModal(state.data.assets.inventoryItems);
@@ -5344,7 +5601,7 @@ registerWidget({
     const clean = text.trim();
     if (!clean || !state.data) return;
     appendChatBubble('user', '', clean);
-    const reply = queryCopilot(clean, { data: state.data, user: getCurrentSsoUser() });
+    const reply = queryCopilot(clean, { data: state.data, user: getActiveUserOrPlaceholder() });
     appendChatBubble('assistant', reply.title, reply.html, reply.action);
   }
 
@@ -5377,9 +5634,33 @@ registerWidget({
       renderNotifications();
     });
 
+    const showAuthGate = () => {
+      const gate = document.getElementById('auth-gate-backdrop');
+      const hint = document.getElementById('sso-hint-msg');
+      const cfg = getIntegrationConfig();
+      hint.textContent = cfg.msalClientId
+        ? 'Microsoft Entra ID SSO is configured — click above to sign in with your @smartims.com account.'
+        : 'Entra ID Client ID not set yet — enter your own SmartIMS profile below (or add Client ID in Settings).';
+      gate.classList.add('open');
+    };
+
+    const hideAuthGate = () => {
+      document.getElementById('auth-gate-backdrop').classList.remove('open');
+    };
+
+    const welcomeCopilot = () => {
+      const feed = document.getElementById('copilot-messages');
+      feed.innerHTML = '';
+      appendChatBubble(
+        'assistant',
+        `Hello ${getActiveUserOrPlaceholder().displayName}`,
+        'I am ready to help you find ServiceNow incidents, search KB runbooks, look up users or Snipe-IT assets, and generate your 10-point Morning Summary.'
+      );
+    };
+
     const openSettings = () => {
       openSettingsModal({
-        user: getCurrentSsoUser(),
+        user: getActiveUserOrPlaceholder(),
         integrations: getIntegrationConfig(),
         weatherCity: state.weatherCity,
         showWeather: state.showWeather,
@@ -5390,16 +5671,67 @@ registerWidget({
           state.weatherCity = weatherCity;
           localStorage.setItem(STORAGE_KEYS.weatherCfg, JSON.stringify({ show: showWeather, city: weatherCity }));
           refreshAll(true);
+          welcomeCopilot();
+        },
+        onSignOut: () => {
+          clearCurrentSsoUser();
+          updateHeaderContext();
+          showAuthGate();
+          showToast('Signed out — ready for next engineer sign-in');
         }
       });
     };
 
     document.getElementById('btn-settings').addEventListener('click', openSettings);
-    document.getElementById('sso-user-pill').addEventListener('click', openSettings);
+    document.getElementById('sso-user-pill').addEventListener('click', () => {
+      if (!getCurrentSsoUser()) showAuthGate();
+      else openSettings();
+    });
     document.getElementById('header-weather-chip').addEventListener('click', openSettings);
 
     document.getElementById('btn-morning-summary-top').addEventListener('click', () => {
-      if (state.data) openMorningBriefModal(state.data, getCurrentSsoUser(), showToast);
+      if (state.data) openMorningBriefModal(state.data, getActiveUserOrPlaceholder(), showToast);
+    });
+
+    // Individual Engineer / M365 Sign-In Gate handlers
+    document.getElementById('btn-ms-sso-signin').addEventListener('click', async () => {
+      const res = await startM365PkceLogin();
+      if (!res.ok) {
+        document.getElementById('sso-hint-msg').textContent =
+          'No Entra ID Client ID configured yet. Please sign in below with your own SmartIMS Name & Email.';
+        document.getElementById('login-full-name').focus();
+      }
+    });
+
+    document.getElementById('individual-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const displayName = document.getElementById('login-full-name').value.trim();
+      const email = document.getElementById('login-email').value.trim();
+      const role = document.getElementById('login-role').value;
+      const city = document.getElementById('login-city').value;
+      if (!displayName || !email) return;
+      const initials = displayName
+        .split(/\s+/)
+        .map((p) => p[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase();
+
+      saveCurrentSsoUser({
+        displayName,
+        email,
+        initials,
+        role,
+        department: 'Enterprise IT Operations (RIMSC)',
+        authProvider: 'Individual SmartIMS Profile'
+      });
+      state.weatherCity = city;
+      state.showWeather = true;
+      localStorage.setItem(STORAGE_KEYS.weatherCfg, JSON.stringify({ show: true, city }));
+      hideAuthGate();
+      await refreshAll(false);
+      welcomeCopilot();
+      showToast(`Signed in as ${displayName} (${role})`);
     });
 
     // Category Tabs
@@ -5429,14 +5761,15 @@ registerWidget({
     });
 
     setupGlobalSearch();
-    await refreshAll(false);
 
-    // Welcome Copilot greeting
-    appendChatBubble(
-      'assistant',
-      `Hello ${getCurrentSsoUser().displayName}`,
-      'I am ready to help you find ServiceNow incidents, search KB runbooks, look up users or Snipe-IT assets, and generate your 10-point Morning Summary.'
-    );
+    // Handle Entra ID PKCE redirect callback if present, then check individual session
+    await handleM365PkceCallback();
+    await refreshAll(false);
+    welcomeCopilot();
+
+    if (!getCurrentSsoUser()) {
+      showAuthGate();
+    }
 
     // 1-second clock + 15-minute auto-refresh countdown loop
     setInterval(() => {
