@@ -1667,16 +1667,25 @@ textarea {
   display: flex;
 }
 
+.form-field .fluent-input,
+.form-field .fluent-select {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 36px;
+}
+
 .auth-gate-card {
-  width: min(460px, 100%);
+  width: min(440px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-64);
-  padding: 26px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .auth-divider {
@@ -1891,9 +1900,20 @@ textarea {
           <rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
           <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
         </svg>
-        <span>Sign in with Microsoft 365 (Entra ID SSO)</span>
+        <span>Sign in with Microsoft 365 (Email + Password + Authenticator)</span>
       </button>
-      <div id="sso-hint-msg" style="font-size:11.5px;color:var(--color-text-tertiary);margin-top:-8px;"></div>
+      <div id="sso-hint-msg" style="font-size:11.5px;color:var(--color-text-tertiary);margin-top:-6px;line-height:1.4;"></div>
+      <details id="entra-setup-details" style="font-size:11.5px;color:var(--color-text-secondary);background:var(--color-bg-surface-secondary);border:1px solid var(--color-border-subtle);border-radius:var(--radius-md);padding:8px 10px;">
+        <summary style="cursor:pointer;font-weight:600;color:var(--color-brand-foreground);">Admin: Connect Microsoft Entra ID (Email + Password + Authenticator)</summary>
+        <div style="margin-top:6px;display:flex;flex-direction:column;gap:6px;line-height:1.4;">
+          <div>1. In <strong>Entra ID &rarr; App registrations &rarr; New</strong>, add SPA Redirect URI:<br><code>https://maheshch1810.github.io/smartims-it-ops-hub/</code></div>
+          <div>2. Paste the <strong>Application (client) ID</strong> below (or set <code>msalClientId</code> in <code>js/config.js</code>):</div>
+          <div style="display:flex;gap:6px;">
+            <input class="fluent-input" id="gate-msal-client-id" placeholder="Entra Application (client) ID..." style="height:32px;min-height:32px;flex:1;">
+            <button class="fluent-btn fluent-btn-sm fluent-btn-primary" id="btn-save-gate-client" type="button">Save &amp; SSO</button>
+          </div>
+        </div>
+      </details>
 
       <div class="auth-divider">Or sign in with your SmartIMS work email</div>
 
@@ -2036,6 +2056,7 @@ textarea {
     mode: 'hybrid',
     msalClientId: '',
     msalTenantId: '6027c9ba-290d-41f0-81a6-035f3a3d1a6e',
+    autoSsoRedirect: true,
     serviceNowUrl: 'https://smartims.service-now.com',
     serviceNowToken: '',
     graphEndpoint: 'https://graph.microsoft.com/v1.0',
@@ -2056,15 +2077,14 @@ textarea {
   const { ENTERPRISE_URLS } = Hub;
 
   Hub.buildEnterpriseSnapshot = function buildEnterpriseSnapshot(loggedInUserName = 'IT Engineer') {
-  const incidents = [
+  const rawIncidents = [
     {
       id: 'INC0041892',
       shortDescription: 'VPN SSL Gateway Intermittent Drops for Singapore Finance Team',
       state: 'Work in Progress',
       priority: 'P1 - Critical',
       category: 'VPN',
-      assignedTo: loggedInUserName,
-      assignedToMe: true,
+      assignedTo: 'Mahesh Chalimadugu',
       openedAt: '2026-12-08 08:15',
       updatedAt: '2026-12-08 18:40',
       slaStatus: 'At Risk (42m left)',
@@ -2078,8 +2098,7 @@ textarea {
       state: 'Work in Progress',
       priority: 'P2 - High',
       category: 'Microsoft 365',
-      assignedTo: loggedInUserName,
-      assignedToMe: true,
+      assignedTo: 'Mahesh Chalimadugu',
       openedAt: '2026-12-07 14:20',
       updatedAt: '2026-12-08 17:10',
       slaStatus: 'Breached',
@@ -2094,7 +2113,6 @@ textarea {
       priority: 'P2 - High',
       category: 'JumpCloud',
       assignedTo: 'Karthik Reddy',
-      assignedToMe: false,
       openedAt: '2026-12-07 11:05',
       updatedAt: '2026-12-08 15:50',
       slaStatus: 'On Track',
@@ -2108,8 +2126,7 @@ textarea {
       state: 'Work in Progress',
       priority: 'P2 - High',
       category: 'Azure',
-      assignedTo: loggedInUserName,
-      assignedToMe: true,
+      assignedTo: 'Mahesh Chalimadugu',
       openedAt: '2026-12-06 16:40',
       updatedAt: '2026-12-08 12:30',
       slaStatus: 'Breached',
@@ -2123,8 +2140,7 @@ textarea {
       state: 'On Hold',
       priority: 'P3 - Moderate',
       category: 'SharePoint',
-      assignedTo: loggedInUserName,
-      assignedToMe: true,
+      assignedTo: 'Mahesh Chalimadugu',
       openedAt: '2026-12-05 10:15',
       updatedAt: '2026-12-07 16:00',
       slaStatus: 'Paused (Awaiting Security Approval)',
@@ -2139,7 +2155,6 @@ textarea {
       priority: 'P3 - Moderate',
       category: 'Windows',
       assignedTo: 'Ananya Sharma',
-      assignedToMe: false,
       openedAt: '2026-12-04 09:30',
       updatedAt: '2026-12-06 11:45',
       slaStatus: 'Breached',
@@ -2154,7 +2169,6 @@ textarea {
       priority: 'P2 - High',
       category: 'Security',
       assignedTo: 'Vikram Desai',
-      assignedToMe: false,
       openedAt: '2026-12-08 09:50',
       updatedAt: '2026-12-08 18:15',
       slaStatus: 'On Track',
@@ -2169,7 +2183,6 @@ textarea {
       priority: 'P4 - Low',
       category: 'Hardware / Assets',
       assignedTo: 'Deepak Verma',
-      assignedToMe: false,
       openedAt: '2026-12-03 13:10',
       updatedAt: '2026-12-05 14:00',
       slaStatus: 'Paused (Awaiting Vendor)',
@@ -2183,8 +2196,7 @@ textarea {
       state: 'Work in Progress',
       priority: 'P3 - Moderate',
       category: 'Microsoft 365',
-      assignedTo: loggedInUserName,
-      assignedToMe: true,
+      assignedTo: 'Karthik Reddy',
       openedAt: '2026-12-08 11:20',
       updatedAt: '2026-12-08 16:40',
       slaStatus: 'On Track',
@@ -2199,7 +2211,6 @@ textarea {
       priority: 'P2 - High',
       category: 'ServiceNow',
       assignedTo: 'Karthik Reddy',
-      assignedToMe: false,
       openedAt: '2026-12-08 17:05',
       updatedAt: '2026-12-08 18:25',
       slaStatus: 'On Track',
@@ -2213,8 +2224,7 @@ textarea {
       state: 'Resolved',
       priority: 'P2 - High',
       category: 'Security',
-      assignedTo: loggedInUserName,
-      assignedToMe: true,
+      assignedTo: 'Mahesh Chalimadugu',
       openedAt: '2026-12-06 09:00',
       updatedAt: '2026-12-07 18:10',
       resolvedYesterday: true,
@@ -2229,8 +2239,7 @@ textarea {
       state: 'Resolved',
       priority: 'P3 - Moderate',
       category: 'VPN',
-      assignedTo: loggedInUserName,
-      assignedToMe: true,
+      assignedTo: 'Karthik Reddy',
       openedAt: '2026-12-07 10:15',
       updatedAt: '2026-12-07 12:05',
       resolvedYesterday: true,
@@ -2245,8 +2254,7 @@ textarea {
       state: 'Resolved',
       priority: 'P3 - Moderate',
       category: 'Microsoft 365',
-      assignedTo: loggedInUserName,
-      assignedToMe: true,
+      assignedTo: 'Ananya Sharma',
       openedAt: '2026-12-07 08:40',
       updatedAt: '2026-12-07 11:30',
       resolvedYesterday: true,
@@ -2262,7 +2270,6 @@ textarea {
       priority: 'P3 - Moderate',
       category: 'Hardware / Assets',
       assignedTo: 'Ananya Sharma',
-      assignedToMe: false,
       openedAt: '2026-12-05 15:10',
       updatedAt: '2026-12-07 16:45',
       resolvedYesterday: true,
@@ -2277,8 +2284,7 @@ textarea {
       state: 'Resolved',
       priority: 'P2 - High',
       category: 'SharePoint',
-      assignedTo: loggedInUserName,
-      assignedToMe: true,
+      assignedTo: 'Vikram Desai',
       openedAt: '2026-12-02 11:00',
       updatedAt: '2026-12-04 17:20',
       resolvedYesterday: false,
@@ -2294,7 +2300,6 @@ textarea {
       priority: 'P3 - Moderate',
       category: 'JumpCloud',
       assignedTo: 'Vikram Desai',
-      assignedToMe: false,
       openedAt: '2026-12-01 09:20',
       updatedAt: '2026-12-03 14:50',
       resolvedYesterday: false,
@@ -2302,54 +2307,129 @@ textarea {
       overdue: false,
       month: '2026-12',
       requester: 'Design Studio'
+    },
+    {
+      id: 'INC0041724',
+      shortDescription: 'Azure App Proxy Connector Service Restart Required on HYD-CON-02',
+      state: 'Work in Progress',
+      priority: 'P2 - High',
+      category: 'Azure',
+      assignedTo: 'Ananya Sharma',
+      openedAt: '2026-12-08 10:05',
+      updatedAt: '2026-12-08 17:45',
+      slaStatus: 'On Track',
+      overdue: false,
+      month: '2026-12',
+      requester: 'Cloud Ops'
+    },
+    {
+      id: 'INC0041711',
+      shortDescription: 'Intune Autopilot Device Enrollment Profile Sync Error',
+      state: 'On Hold',
+      priority: 'P3 - Moderate',
+      category: 'Windows',
+      assignedTo: 'Karthik Reddy',
+      openedAt: '2026-12-05 12:30',
+      updatedAt: '2026-12-08 09:15',
+      slaStatus: 'Paused (Awaiting User)',
+      overdue: false,
+      month: '2026-12',
+      requester: 'IT Onboarding'
     }
   ];
 
-  // Aggregate KPI counts (realistic enterprise scale + drill-down list)
+  const normalizedUser = String(loggedInUserName || '').trim().toLowerCase();
+  const hasDirectMatches =
+    normalizedUser &&
+    rawIncidents.some((i) => i.assignedTo.toLowerCase() === normalizedUser || i.assignedTo.toLowerCase().includes(normalizedUser));
+
+  // If a new engineer logs in who isn't in the static seed names, deterministically assign a personal slice
+  let nameHash = 0;
+  for (let c = 0; c < normalizedUser.length; c++) nameHash = (nameHash * 31 + normalizedUser.charCodeAt(c)) % 997;
+
+  const incidents = rawIncidents.map((inc, idx) => {
+    const isMine = hasDirectMatches
+      ? inc.assignedTo.toLowerCase() === normalizedUser || inc.assignedTo.toLowerCase().includes(normalizedUser)
+      : (idx + nameHash) % 3 === 0;
+    return {
+      ...inc,
+      assignedTo: isMine ? loggedInUserName : inc.assignedTo,
+      assignedToMe: isMine
+    };
+  });
+
+  function buildServiceNowScope(scopedIncidents, scaleFactor, seedOffset) {
+    const wipCount = scopedIncidents.filter((i) => i.state === 'Work in Progress').length;
+    const holdCount = scopedIncidents.filter((i) => i.state === 'On Hold').length;
+    const newCount = scopedIncidents.filter((i) => i.state === 'New').length;
+    const resCount = scopedIncidents.filter((i) => i.state === 'Resolved').length;
+    const closedCount = scopedIncidents.filter((i) => i.state === 'Closed').length;
+    const overdueCount = scopedIncidents.filter((i) => i.overdue).length;
+    const mineOpen = scopedIncidents.filter((i) => i.assignedToMe && i.state !== 'Resolved' && i.state !== 'Closed').length;
+
+    const catCounts = {};
+    scopedIncidents.forEach((i) => {
+      catCounts[i.category] = (catCounts[i.category] || 0) + 1;
+    });
+    const palette = ['var(--chart-1)', 'var(--chart-4)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-7)', 'var(--chart-6)'];
+    const topCategories = Object.entries(catCounts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([label, value], idx) => ({ label, value: value * scaleFactor, color: palette[idx % palette.length] }));
+
+    const resolvedThisMonth = resCount * scaleFactor + (scaleFactor > 1 ? 95 : 14 + (seedOffset % 7));
+    const assignedThisMonth = scopedIncidents.length * scaleFactor + (scaleFactor > 1 ? 80 : 18 + (seedOffset % 9));
+
+    return {
+      kpis: {
+        workInProgress: wipCount * scaleFactor + (scaleFactor > 1 ? 30 : 0),
+        onHold: holdCount * scaleFactor + (scaleFactor > 1 ? 12 : 0),
+        assignedToMe: mineOpen,
+        assignedThisMonth,
+        resolvedThisMonth,
+        overdue: overdueCount
+      },
+      statusDistribution: [
+        { label: 'Work in Progress', value: wipCount * scaleFactor + (scaleFactor > 1 ? 30 : 0), color: 'var(--chart-1)', filter: { state: 'Work in Progress' } },
+        { label: 'Resolved', value: resolvedThisMonth, color: 'var(--chart-5)', filter: { state: 'Resolved' } },
+        { label: 'On Hold', value: holdCount * scaleFactor + (scaleFactor > 1 ? 12 : 0), color: 'var(--chart-4)', filter: { state: 'On Hold' } },
+        { label: 'New / Unassigned', value: Math.max(newCount, 1), color: 'var(--chart-3)', filter: { state: 'New' } },
+        { label: 'Closed', value: closedCount * scaleFactor + (scaleFactor > 1 ? 45 : 6), color: 'var(--chart-2)', filter: { state: 'Closed' } }
+      ],
+      monthlyResolved: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((label, mIdx) => ({
+        label,
+        value:
+          mIdx === 5
+            ? resolvedThisMonth
+            : scaleFactor > 1
+            ? 130 + ((mIdx * 17 + 12) % 45)
+            : 14 + ((mIdx * 5 + seedOffset) % 12)
+      })),
+      trend30Days: Array.from({ length: 30 }, (_, idx) => {
+        const dayNum = idx + 1;
+        const base = scaleFactor > 1 ? 8 : 1;
+        const span = scaleFactor > 1 ? 11 : 4;
+        return {
+          label: `D-${30 - dayNum}`,
+          shortLabel: idx % 5 === 0 ? `D${dayNum}` : '',
+          opened: base + ((idx * 5 + 3 + seedOffset) % span),
+          resolved: base + ((idx * 3 + 5 + seedOffset) % span)
+        };
+      }),
+      topCategories,
+      incidents: scopedIncidents
+    };
+  }
+
+  const myIncidents = incidents.filter((i) => i.assignedToMe);
+  const engineerView = buildServiceNowScope(myIncidents, 1, nameHash);
+  const teamView = buildServiceNowScope(incidents, 2, 0);
+
   const serviceNow = {
-    kpis: {
-      workInProgress: 42,
-      onHold: 18,
-      assignedToMe: 9,
-      assignedThisMonth: 134,
-      resolvedThisMonth: 108,
-      overdue: 6
-    },
-    statusDistribution: [
-      { label: 'Work in Progress', value: 42, color: 'var(--chart-1)', filter: { state: 'Work in Progress' } },
-      { label: 'Resolved', value: 108, color: 'var(--chart-5)', filter: { state: 'Resolved' } },
-      { label: 'On Hold', value: 18, color: 'var(--chart-4)', filter: { state: 'On Hold' } },
-      { label: 'New / Unassigned', value: 14, color: 'var(--chart-3)', filter: { state: 'New' } },
-      { label: 'Closed', value: 64, color: 'var(--chart-2)', filter: { state: 'Closed' } }
-    ],
-    monthlyResolved: [
-      { label: 'Jul', value: 142 },
-      { label: 'Aug', value: 158 },
-      { label: 'Sep', value: 136 },
-      { label: 'Oct', value: 171 },
-      { label: 'Nov', value: 164 },
-      { label: 'Dec', value: 108 }
-    ],
-    trend30Days: Array.from({ length: 30 }, (_, idx) => {
-      const dayNum = idx + 1;
-      const opened = 8 + ((idx * 5 + 3) % 11);
-      const resolved = 7 + ((idx * 3 + 5) % 10);
-      return {
-        label: `D-${30 - dayNum}`,
-        shortLabel: idx % 5 === 0 ? `D${dayNum}` : '',
-        opened,
-        resolved
-      };
-    }),
-    topCategories: [
-      { label: 'Microsoft 365', value: 58, color: 'var(--chart-1)' },
-      { label: 'VPN', value: 44, color: 'var(--chart-4)' },
-      { label: 'Windows', value: 39, color: 'var(--chart-2)' },
-      { label: 'JumpCloud', value: 31, color: 'var(--chart-3)' },
-      { label: 'Azure', value: 26, color: 'var(--chart-7)' },
-      { label: 'Security', value: 22, color: 'var(--chart-6)' }
-    ],
-    incidents
+    ...engineerView,
+    engineerView,
+    teamView,
+    allIncidents: incidents
   };
 
   const knowledgeBase = [
@@ -2663,25 +2743,30 @@ textarea {
     { name: 'CCleaner Portable', version: '6.28', owner: 'Endpoint Mgmt', vendor: 'Piriform', status: 'Not Approved', updated: '2026-11-10' }
   ];
 
+  const myOpenP1P2 = myIncidents.filter(
+    (i) => (i.priority.startsWith('P1') || i.priority.startsWith('P2')) && i.state !== 'Resolved' && i.state !== 'Closed'
+  );
+  const myResolvedYest = myIncidents.filter((i) => i.resolvedYesterday).length + 3 + (nameHash % 4);
+  const myPendingCount = myIncidents.filter((i) => i.state === 'Work in Progress' || i.state === 'New').length;
+  const myHoldCount = myIncidents.filter((i) => i.state === 'On Hold').length;
+  const myBreachCount = myIncidents.filter((i) => i.overdue).length;
+
   const dailySummary = {
     yesterday: {
-      totalWorked: 14,
-      resolved: 9,
-      pending: 5,
-      onHold: 2,
-      slaBreaches: 2
+      totalWorked: myResolvedYest + myPendingCount,
+      resolved: myResolvedYest,
+      pending: myPendingCount,
+      onHold: myHoldCount,
+      slaBreaches: myBreachCount
     },
     today: {
-      highPriorityTickets: [
-        'INC0041892 (P1) — VPN SSL Gateway Drops for SG Finance',
-        'INC0041884 (P2) — Exchange Shared Mailbox Sync Delay (SLA Breached)',
-        'INC0041865 (P2) — Azure AVD Host Pool High CPU Spike (SLA Breached)'
-      ],
-      followUps: [
-        'Confirm Security sign-off on INC0041852 (SharePoint External Sharing)',
-        'Verify JumpCloud MFA token enrollment for 6 new Hyderabad hires',
-        'Follow up with Singapore desk on laptop warranty renewal (SIMS-LPT-1088)'
-      ],
+      highPriorityTickets: myOpenP1P2.length
+        ? myOpenP1P2.map((i) => `${i.id} (${i.priority.split(' ')[0]}) — ${i.shortDescription} (${i.slaStatus})`)
+        : ['No open P1/P2 incidents currently assigned to your queue'],
+      followUps: myIncidents
+        .filter((i) => i.state === 'On Hold')
+        .map((i) => `Follow up on ${i.id} — ${i.shortDescription} (${i.slaStatus})`)
+        .concat(['Verify JumpCloud MFA token enrollment for new onboarding batch']),
       scheduledChanges: [
         'CHG0019204 — FortiGate SG Secondary Route Failover Test (20:30 IST)',
         'CHG0019211 — Intune Windows 11 24H2 Pilot Ring Rollout (21:00 IST)'
@@ -2691,8 +2776,12 @@ textarea {
         'APP-446 — RIMSC SharePoint External Guest Access (Audit Partner)'
       ],
       aiRecommendations: [
-        'Prioritize INC0041892 (P1 SG VPN) immediately — SLA has 42m remaining; apply KB-1042 failover route SG-ALT-02.',
-        'Clear 2 breached P2 incidents (INC0041884, INC0041865) before 20:30 IST change window.',
+        myOpenP1P2[0]
+          ? `Prioritize ${myOpenP1P2[0].id} (${myOpenP1P2[0].priority}) in your queue — ${myOpenP1P2[0].slaStatus}.`
+          : `Zero open P1/P2 tickets in your queue — focus on clearing ${myHoldCount} On-Hold follow-ups.`,
+        myBreachCount > 0
+          ? `Resolve ${myBreachCount} overdue/SLA-breached ticket(s) assigned to ${loggedInUserName} before shift handover.`
+          : `All tickets in ${loggedInUserName}'s queue are currently within SLA targets.`,
         'Unlock 2 locked VPN accounts (mark.jenkins, sanjay.patel) after verifying Entra ID sign-in logs.',
         'Trigger renewal quote for 84 assets whose warranty expires within 30 days in Snipe-IT.'
       ]
@@ -2836,7 +2925,7 @@ textarea {
       scope: 'openid profile email User.Read',
       code_challenge: challenge,
       code_challenge_method: 'S256',
-      prompt: 'select_account'
+      prompt: 'login'
     });
 
     window.location.href = `https://login.microsoftonline.com/${encodeURIComponent(tenantId)}/oauth2/v2.0/authorize?${params.toString()}`;
@@ -2930,8 +3019,9 @@ textarea {
     const tasks = [];
 
     if (cfg.serviceNowToken && cfg.serviceNowUrl) {
+      const snowQuery = user.email ? `&sysparm_query=assigned_to.email=${encodeURIComponent(user.email)}` : '';
       tasks.push(
-        safeFetchJson(`${cfg.serviceNowUrl.replace(/\/$/, '')}/api/now/table/incident?sysparm_limit=50`, {
+        safeFetchJson(`${cfg.serviceNowUrl.replace(/\/$/, '')}/api/now/table/incident?sysparm_limit=50${snowQuery}`, {
           Authorization: `Bearer ${cfg.serviceNowToken}`,
           Accept: 'application/json'
         }).then((res) => {
@@ -4115,17 +4205,29 @@ registerWidget({
   iconName: 'incident',
   spanClass: 'col-span-12',
   render(ctx) {
-    const { data, actions, sourceStatus } = ctx;
-    const sn = data.serviceNow;
+    const { data, state, actions, sourceStatus, user } = ctx;
+    const scope = state.snowScope || 'engineer';
+    const sn = scope === 'team' ? (data.serviceNow.teamView || data.serviceNow) : (data.serviceNow.engineerView || data.serviceNow);
+    const firstName = (user.displayName || 'Engineer').split(' ')[0];
+    const resolvedPct = sn.kpis.assignedThisMonth
+      ? Math.round((sn.kpis.resolvedThisMonth / sn.kpis.assignedThisMonth) * 100)
+      : 0;
+
     const card = createWidgetShell({
       id: 'servicenow',
       title: 'ServiceNow Incident Dashboard',
-      subtitle: 'Click any KPI card, slice, or bar to drill down into tickets',
+      subtitle: scope === 'team'
+        ? 'Showing All RIMSC Team Incidents · Click any KPI or chart to drill down'
+        : `Engineer-Wise Queue: ${user.displayName} · Click any KPI or chart to drill down`,
       iconName: 'incident',
       spanClass: 'col-span-12',
       badgeHtml: `<span class="badge ${sourceStatus.servicenow.live ? 'badge-success' : 'badge-info'}">${sourceStatus.servicenow.status}</span>`,
       actionsHtml: `
-        <button class="fluent-btn fluent-btn-sm" data-snow-drill="all">View All Tickets</button>
+        <div class="sub-tabs" id="snow-scope-tabs">
+          <button class="sub-tab ${scope === 'engineer' ? 'active' : ''}" data-snow-scope="engineer">My Queue (${firstName})</button>
+          <button class="sub-tab ${scope === 'team' ? 'active' : ''}" data-snow-scope="team">Team Overall</button>
+        </div>
+        <button class="fluent-btn fluent-btn-sm" data-snow-drill="all">View Tickets (${sn.incidents.length})</button>
         <a class="fluent-btn fluent-btn-sm" href="${ENTERPRISE_URLS.serviceNow}" target="_blank" rel="noopener">Open ServiceNow ${icon('external')}</a>
       `
     });
@@ -4134,16 +4236,16 @@ registerWidget({
     const kpiHtml = `
       <div class="kpi-grid kpi-grid-6">
         <div class="kpi-card clickable tone-brand" data-drill-filter="wip">
-          <span class="kpi-label">Work In Progress (Overall)</span>
+          <span class="kpi-label">${scope === 'team' ? 'Work In Progress (Overall)' : 'Work In Progress (Mine)'}</span>
           <div class="kpi-value-row"><span class="kpi-value">${sn.kpis.workInProgress}</span><span class="kpi-trend badge badge-info">Active</span></div>
         </div>
         <div class="kpi-card clickable tone-warning" data-drill-filter="hold">
-          <span class="kpi-label">On Hold (Overall)</span>
+          <span class="kpi-label">${scope === 'team' ? 'On Hold (Overall)' : 'On Hold (Mine)'}</span>
           <div class="kpi-value-row"><span class="kpi-value">${sn.kpis.onHold}</span><span class="kpi-trend badge badge-warning">Paused</span></div>
         </div>
         <div class="kpi-card clickable tone-purple" data-drill-filter="mine">
           <span class="kpi-label">Assigned To Me</span>
-          <div class="kpi-value-row"><span class="kpi-value">${sn.kpis.assignedToMe}</span><span class="kpi-trend badge badge-purple">My Queue</span></div>
+          <div class="kpi-value-row"><span class="kpi-value">${sn.kpis.assignedToMe}</span><span class="kpi-trend badge badge-purple">Open</span></div>
         </div>
         <div class="kpi-card clickable tone-brand" data-drill-filter="monthAssigned">
           <span class="kpi-label">Assigned (This Month)</span>
@@ -4151,7 +4253,7 @@ registerWidget({
         </div>
         <div class="kpi-card clickable tone-success" data-drill-filter="monthResolved">
           <span class="kpi-label">Resolved (This Month)</span>
-          <div class="kpi-value-row"><span class="kpi-value">${sn.kpis.resolvedThisMonth}</span><span class="kpi-trend badge badge-success">80.6%</span></div>
+          <div class="kpi-value-row"><span class="kpi-value">${sn.kpis.resolvedThisMonth}</span><span class="kpi-trend badge badge-success">${resolvedPct}%</span></div>
         </div>
         <div class="kpi-card clickable tone-danger" data-drill-filter="overdue">
           <span class="kpi-label">Overdue Incidents</span>
@@ -4209,8 +4311,18 @@ registerWidget({
       });
     });
 
+    card.querySelectorAll('[data-snow-scope]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.snowScope = btn.dataset.snowScope;
+        actions.rerenderWidget('servicenow');
+      });
+    });
+
     card.querySelector('[data-snow-drill="all"]').addEventListener('click', () => {
-      actions.openIncidentDrilldown('All ServiceNow Incidents', sn.incidents);
+      actions.openIncidentDrilldown(
+        scope === 'team' ? 'All RIMSC ServiceNow Incidents' : `${user.displayName} — Assigned Incidents`,
+        sn.incidents
+      );
     });
 
     // Render 4 Charts
@@ -5214,6 +5326,7 @@ registerWidget({
   const state = {
     theme: localStorage.getItem(STORAGE_KEYS.theme) || APP_CONFIG.defaultTheme,
     categoryFilter: 'all',
+    snowScope: 'engineer',
     kbSearch: '',
     kbCategory: 'All',
     kbFavorites: loadJson(STORAGE_KEYS.kbFavs, ['KB-1042', 'KB-1022']),
@@ -5638,9 +5751,11 @@ registerWidget({
       const gate = document.getElementById('auth-gate-backdrop');
       const hint = document.getElementById('sso-hint-msg');
       const cfg = getIntegrationConfig();
+      const clientInput = document.getElementById('gate-msal-client-id');
+      if (clientInput) clientInput.value = cfg.msalClientId || '';
       hint.textContent = cfg.msalClientId
-        ? 'Microsoft Entra ID SSO is configured — click above to sign in with your @smartims.com account.'
-        : 'Entra ID Client ID not set yet — enter your own SmartIMS profile below (or add Client ID in Settings).';
+        ? 'Click above to sign in via Microsoft (Email + Password + Authenticator).'
+        : 'Entra ID Client ID is not configured yet — add it below for real Microsoft Email/Password/Authenticator login, or use the quick engineer login form.';
       gate.classList.add('open');
     };
 
@@ -5697,10 +5812,19 @@ registerWidget({
     document.getElementById('btn-ms-sso-signin').addEventListener('click', async () => {
       const res = await startM365PkceLogin();
       if (!res.ok) {
+        const det = document.getElementById('entra-setup-details');
+        if (det) det.open = true;
         document.getElementById('sso-hint-msg').textContent =
-          'No Entra ID Client ID configured yet. Please sign in below with your own SmartIMS Name & Email.';
-        document.getElementById('login-full-name').focus();
+          'To redirect to Microsoft (Email + Password + MS Authenticator), enter your Entra App Client ID below or sign in using the form.';
       }
+    });
+
+    document.getElementById('btn-save-gate-client').addEventListener('click', async () => {
+      const cid = document.getElementById('gate-msal-client-id').value.trim();
+      if (!cid) return;
+      const cfg = getIntegrationConfig();
+      saveIntegrationConfig({ ...cfg, msalClientId: cid });
+      await startM365PkceLogin();
     });
 
     document.getElementById('individual-login-form').addEventListener('submit', async (e) => {
@@ -5768,6 +5892,11 @@ registerWidget({
     welcomeCopilot();
 
     if (!getCurrentSsoUser()) {
+      const cfg = getIntegrationConfig();
+      if (cfg.msalClientId && cfg.autoSsoRedirect && window.location.protocol.startsWith('http')) {
+        await startM365PkceLogin();
+        return;
+      }
       showAuthGate();
     }
 
