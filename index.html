@@ -4,8 +4,1652 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmartIMS IT Operations Hub</title>
-  <link rel="stylesheet" href="styles/tokens.css" />
-  <link rel="stylesheet" href="styles/main.css" />
+  <style>
+/* ==========================================================================
+   SmartIMS IT Operations Hub — Microsoft Fluent UI 2 Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-family-base: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  --font-family-mono: "Cascadia Code", "Consolas", "Courier New", monospace;
+
+  /* Brand & Accent (Fluent Azure / Microsoft 365 Blue) */
+  --color-brand-primary: #0f6cbd;
+  --color-brand-hover: #115ea3;
+  --color-brand-pressed: #0c3b5e;
+  --color-brand-tint: #ebf3fc;
+  --color-brand-tint-hover: #cfe4fa;
+  --color-brand-foreground: #0f6cbd;
+  --color-copilot-gradient: linear-gradient(135deg, #0f6cbd 0%, #5b5fc7 48%, #a4262c 100%);
+  --color-copilot-soft: linear-gradient(135deg, rgba(15, 108, 189, 0.1) 0%, rgba(91, 95, 199, 0.1) 60%, rgba(180, 83, 9, 0.08) 100%);
+
+  /* Neutrals — Light Mode (Mica / Fluent 2 Canvas) */
+  --color-bg-canvas: #f3f5f9;
+  --color-bg-mica: rgba(243, 245, 249, 0.86);
+  --color-bg-surface: #ffffff;
+  --color-bg-surface-secondary: #f9fafc;
+  --color-bg-surface-tertiary: #f0f2f6;
+  --color-bg-surface-hover: #f5f7fb;
+  --color-bg-acrylic: rgba(255, 255, 255, 0.82);
+
+  /* Text */
+  --color-text-primary: #1b1d21;
+  --color-text-secondary: #484b52;
+  --color-text-tertiary: #6e737d;
+  --color-text-on-brand: #ffffff;
+
+  /* Borders & Dividers */
+  --color-border-subtle: rgba(0, 0, 0, 0.07);
+  --color-border-default: rgba(0, 0, 0, 0.12);
+  --color-border-strong: rgba(0, 0, 0, 0.22);
+
+  /* Semantic Status Colors */
+  --color-success-bg: #dff6dd;
+  --color-success-fg: #107c10;
+  --color-success-border: #9fd89f;
+
+  --color-warning-bg: #fff4ce;
+  --color-warning-fg: #8a5300;
+  --color-warning-border: #f2cf66;
+
+  --color-danger-bg: #fde7e9;
+  --color-danger-fg: #c50f1f;
+  --color-danger-border: #f1a7ad;
+
+  --color-info-bg: #ebf3fc;
+  --color-info-fg: #0f6cbd;
+  --color-info-border: #9bc7f0;
+
+  --color-purple-bg: #f3ecfa;
+  --color-purple-fg: #6b2fb3;
+
+  --color-teal-bg: #e6f6f5;
+  --color-teal-fg: #038387;
+
+  /* Fluent Elevation Shadows */
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.06), 0 0 2px rgba(0, 0, 0, 0.04);
+  --shadow-4: 0 2px 6px rgba(0, 0, 0, 0.06), 0 0 2px rgba(0, 0, 0, 0.05);
+  --shadow-8: 0 4px 12px rgba(0, 0, 0, 0.08), 0 0 2px rgba(0, 0, 0, 0.06);
+  --shadow-16: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-64: 0 24px 56px rgba(0, 0, 0, 0.22), 0 4px 16px rgba(0, 0, 0, 0.08);
+
+  /* Radii & Spacing */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* Chart Palette */
+  --chart-1: #0f6cbd;
+  --chart-2: #0099bc;
+  --chart-3: #8764b8;
+  --chart-4: #ca5010;
+  --chart-5: #107c10;
+  --chart-6: #c50f1f;
+  --chart-7: #4f6bed;
+  --chart-grid: rgba(0, 0, 0, 0.07);
+}
+
+[data-theme="dark"] {
+  --color-brand-primary: #479ef5;
+  --color-brand-hover: #62abf5;
+  --color-brand-pressed: #2886de;
+  --color-brand-tint: rgba(71, 158, 245, 0.16);
+  --color-brand-tint-hover: rgba(71, 158, 245, 0.24);
+  --color-brand-foreground: #62abf5;
+  --color-copilot-soft: linear-gradient(135deg, rgba(71, 158, 245, 0.14) 0%, rgba(139, 92, 246, 0.14) 60%, rgba(245, 158, 11, 0.1) 100%);
+
+  --color-bg-canvas: #14161a;
+  --color-bg-mica: rgba(20, 22, 26, 0.88);
+  --color-bg-surface: #1e2127;
+  --color-bg-surface-secondary: #252931;
+  --color-bg-surface-tertiary: #2c313b;
+  --color-bg-surface-hover: #292d36;
+  --color-bg-acrylic: rgba(30, 33, 39, 0.86);
+
+  --color-text-primary: #f3f5f8;
+  --color-text-secondary: #c1c7d0;
+  --color-text-tertiary: #8d95a3;
+  --color-text-on-brand: #0c1524;
+
+  --color-border-subtle: rgba(255, 255, 255, 0.07);
+  --color-border-default: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(255, 255, 255, 0.24);
+
+  --color-success-bg: rgba(16, 124, 16, 0.22);
+  --color-success-fg: #6ccb5f;
+  --color-success-border: rgba(108, 203, 95, 0.35);
+
+  --color-warning-bg: rgba(252, 207, 49, 0.18);
+  --color-warning-fg: #fce100;
+  --color-warning-border: rgba(252, 225, 0, 0.32);
+
+  --color-danger-bg: rgba(197, 15, 31, 0.24);
+  --color-danger-fg: #ff6b77;
+  --color-danger-border: rgba(255, 107, 119, 0.35);
+
+  --color-info-bg: rgba(71, 158, 245, 0.18);
+  --color-info-fg: #62abf5;
+  --color-info-border: rgba(98, 171, 245, 0.35);
+
+  --color-purple-bg: rgba(167, 139, 250, 0.2);
+  --color-purple-fg: #c4b5fd;
+
+  --color-teal-bg: rgba(45, 212, 191, 0.16);
+  --color-teal-fg: #5eead4;
+
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-4: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-8: 0 6px 16px rgba(0, 0, 0, 0.45);
+  --shadow-16: 0 12px 28px rgba(0, 0, 0, 0.55);
+  --shadow-64: 0 24px 64px rgba(0, 0, 0, 0.72);
+
+  --chart-1: #479ef5;
+  --chart-2: #38bdf8;
+  --chart-3: #a78bfa;
+  --chart-4: #fb923c;
+  --chart-5: #4ade80;
+  --chart-6: #f87171;
+  --chart-7: #818cf8;
+  --chart-grid: rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================================
+   SmartIMS IT Operations Hub — Main Fluent UI Stylesheet
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-family-base);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-primary);
+  background: var(--color-bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(15, 108, 189, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 8%, rgba(91, 95, 199, 0.07), transparent 34%);
+  background-attachment: fixed;
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(71, 158, 245, 0.11), transparent 38%),
+    radial-gradient(circle at 88% 8%, rgba(139, 92, 246, 0.09), transparent 36%);
+}
+
+a {
+  color: var(--color-brand-foreground);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 99px;
+}
+
+/* ==========================================================================
+   Top Sticky Fluent Command Header
+   ========================================================================== */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: var(--color-bg-acrylic);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-2);
+}
+
+.header-inner {
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Brand */
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 240px;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #0f6cbd 0%, #115ea3 55%, #0078d4 100%);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  box-shadow: 0 3px 10px rgba(15, 108, 189, 0.35);
+  flex-shrink: 0;
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-env-pill {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-tint);
+  color: var(--color-brand-foreground);
+  border: 1px solid var(--color-info-border);
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+/* Global Search */
+.global-search-wrap {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 520px;
+}
+
+.global-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: 6px 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.global-search-box:focus-within {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 2px var(--color-brand-tint);
+}
+
+.global-search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 13px;
+}
+
+.kbd-hint {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  background: var(--color-bg-surface-tertiary);
+  border: 1px solid var(--color-border-subtle);
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.global-search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-16);
+  max-height: 420px;
+  overflow-y: auto;
+  z-index: 200;
+  display: none;
+  padding: 6px;
+}
+
+.global-search-results.open {
+  display: block;
+}
+
+.search-result-group {
+  padding: 6px 10px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-tertiary);
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.search-result-item:hover {
+  background: var(--color-bg-surface-hover);
+}
+
+.search-result-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.search-result-title {
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-result-meta {
+  font-size: 11.5px;
+  color: var(--color-text-tertiary);
+}
+
+/* Header Controls */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fluent-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.fluent-btn:hover {
+  background: var(--color-bg-surface-hover);
+  border-color: var(--color-border-strong);
+}
+
+.fluent-btn:active {
+  transform: scale(0.98);
+}
+
+.fluent-btn-primary {
+  background: var(--color-brand-primary);
+  color: var(--color-text-on-brand);
+  border-color: transparent;
+}
+
+.fluent-btn-primary:hover {
+  background: var(--color-brand-hover);
+  border-color: transparent;
+}
+
+.fluent-btn-copilot {
+  background: var(--color-copilot-soft);
+  border: 1px solid var(--color-info-border);
+  color: var(--color-text-primary);
+}
+
+.fluent-btn-copilot:hover {
+  border-color: var(--color-brand-primary);
+}
+
+.fluent-btn-icon {
+  padding: 7px;
+  width: 34px;
+  height: 34px;
+  position: relative;
+}
+
+.fluent-btn-sm {
+  padding: 4px 9px;
+  font-size: 12px;
+}
+
+.notif-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--color-danger-fg);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--color-bg-surface);
+}
+
+/* User Profile Pill (M365 SSO) */
+.sso-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 5px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-surface);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.sso-user-pill:hover {
+  background: var(--color-bg-surface-hover);
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-brand-primary);
+  color: var(--color-text-on-brand);
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.user-name {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.user-role {
+  font-size: 10.5px;
+  color: var(--color-text-tertiary);
+}
+
+/* Header Context Sub-Bar (Welcome, Time, Shift, Weather, Refresh) */
+.header-context-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: 12.5px;
+}
+
+.welcome-cluster {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.welcome-greeting {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.context-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-surface-secondary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.context-chip.shift-active {
+  background: var(--color-success-bg);
+  color: var(--color-success-fg);
+  border-color: var(--color-success-border);
+  font-weight: 600;
+}
+
+.context-chip.weather-chip {
+  cursor: pointer;
+}
+
+.refresh-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success-fg);
+  box-shadow: 0 0 0 3px var(--color-success-bg);
+  display: inline-block;
+}
+
+/* ==========================================================================
+   Quick Launch Strip & Workspace Navigation Bar
+   ========================================================================== */
+
+.workspace-shell {
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 14px 20px 36px;
+}
+
+.quick-launch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+}
+
+.quick-launch-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.quick-launch-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-tertiary);
+  margin-right: 4px;
+}
+
+.quick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface-secondary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.14s ease;
+  text-decoration: none;
+}
+
+.quick-pill:hover {
+  background: var(--color-brand-tint);
+  border-color: var(--color-info-border);
+  color: var(--color-brand-foreground);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+/* Workspace Category Filter Tabs */
+.workspace-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.pivot-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-bg-surface);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.pivot-tab {
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.pivot-tab:hover {
+  background: var(--color-bg-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.pivot-tab.active {
+  background: var(--color-brand-primary);
+  color: var(--color-text-on-brand);
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   12-Column Responsive Fluent Widget Grid
+   ========================================================================== */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.col-span-12 { grid-column: span 12; }
+.col-span-8 { grid-column: span 8; }
+.col-span-7 { grid-column: span 7; }
+.col-span-6 { grid-column: span 6; }
+.col-span-5 { grid-column: span 5; }
+.col-span-4 { grid-column: span 4; }
+
+@media (max-width: 1280px) {
+  .col-span-8,
+  .col-span-7,
+  .col-span-6,
+  .col-span-5,
+  .col-span-4 {
+    grid-column: span 12;
+  }
+}
+
+/* Fluent Widget Card */
+.widget-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-4);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.widget-card:hover {
+  box-shadow: var(--shadow-8);
+  border-color: var(--color-border-default);
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-surface-secondary);
+}
+
+.widget-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.widget-icon-box {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--color-brand-tint);
+  color: var(--color-brand-foreground);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.widget-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.widget-subtitle {
+  font-size: 11.5px;
+  color: var(--color-text-tertiary);
+}
+
+.widget-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.widget-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Badges & Pills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.badge-info { background: var(--color-info-bg); color: var(--color-info-fg); border-color: var(--color-info-border); }
+.badge-success { background: var(--color-success-bg); color: var(--color-success-fg); border-color: var(--color-success-border); }
+.badge-warning { background: var(--color-warning-bg); color: var(--color-warning-fg); border-color: var(--color-warning-border); }
+.badge-danger { background: var(--color-danger-bg); color: var(--color-danger-fg); border-color: var(--color-danger-border); }
+.badge-purple { background: var(--color-purple-bg); color: var(--color-purple-fg); }
+.badge-neutral { background: var(--color-bg-surface-tertiary); color: var(--color-text-secondary); }
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+}
+
+.kpi-grid-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .kpi-grid-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .kpi-grid-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kpi-card {
+  background: var(--color-bg-surface-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.kpi-card.clickable {
+  cursor: pointer;
+}
+
+.kpi-card.clickable:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-brand-primary);
+  background: var(--color-bg-surface-hover);
+}
+
+.kpi-label {
+  font-size: 11.5px;
+  color: var(--color-text-tertiary);
+  font-weight: 600;
+}
+
+.kpi-value-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.kpi-value {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.kpi-trend {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.kpi-card.tone-danger { border-left: 3px solid var(--color-danger-fg); }
+.kpi-card.tone-warning { border-left: 3px solid var(--color-warning-fg); }
+.kpi-card.tone-success { border-left: 3px solid var(--color-success-fg); }
+.kpi-card.tone-brand { border-left: 3px solid var(--color-brand-primary); }
+.kpi-card.tone-purple { border-left: 3px solid var(--color-purple-fg); }
+
+/* Charts Grid */
+.charts-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.chart-panel {
+  background: var(--color-bg-surface-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chart-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chart-panel-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.chart-panel-hint {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+.chart-container {
+  width: 100%;
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 11.5px;
+  color: var(--color-text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.legend-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Chart Tooltip */
+.chart-tooltip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-16);
+  border-radius: var(--radius-md);
+  padding: 6px 10px;
+  font-size: 12px;
+  display: none;
+}
+
+/* Tile Grids (Admin Portals, Quick Access, SharePoint) */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.fluent-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface-secondary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition: all 0.14s ease;
+  position: relative;
+}
+
+.fluent-tile:hover {
+  background: var(--color-brand-tint);
+  border-color: var(--color-info-border);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.tile-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 12px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.tile-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tile-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tile-sub {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Progress / License Bars */
+.progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.progress-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.progress-track {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--color-bg-surface-tertiary);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--color-brand-primary);
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.fluent-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.fluent-table th,
+.fluent-table td {
+  padding: 9px 11px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border-subtle);
+  white-space: nowrap;
+}
+
+.fluent-table th {
+  background: var(--color-bg-surface-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.fluent-table tbody tr:hover {
+  background: var(--color-bg-surface-hover);
+}
+
+.fluent-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Search & Filter Controls inside Widgets */
+.widget-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fluent-input,
+.fluent-select {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: 6px 10px;
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color 0.14s ease;
+}
+
+.fluent-input:focus,
+.fluent-select:focus {
+  border-color: var(--color-brand-primary);
+}
+
+.fluent-input {
+  flex: 1 1 180px;
+}
+
+/* Sub-tabs inside widgets */
+.sub-tabs {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--color-bg-surface-tertiary);
+  padding: 3px;
+  border-radius: var(--radius-md);
+}
+
+.sub-tab {
+  border: none;
+  background: transparent;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.sub-tab.active {
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-2);
+}
+
+/* Knowledge Center Articles */
+.kb-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 768px) {
+  .kb-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.kb-item {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface-secondary);
+  border: 1px solid var(--color-border-subtle);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.14s ease;
+}
+
+.kb-item:hover {
+  border-color: var(--color-brand-primary);
+}
+
+.kb-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kb-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--color-text-tertiary);
+  padding: 0 2px;
+}
+
+.star-btn.starred {
+  color: #eab308;
+}
+
+.kb-side-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mini-list-card {
+  background: var(--color-bg-surface-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+
+.mini-list-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-tertiary);
+  margin-bottom: 8px;
+}
+
+.mini-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--color-border-subtle);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mini-link-row:last-child {
+  border-bottom: none;
+}
+
+.mini-link-row:hover {
+  color: var(--color-brand-foreground);
+}
+
+/* Shift Roster Timeline */
+.shift-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .shift-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.shift-card {
+  background: var(--color-bg-surface-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.shift-card.active-shift {
+  background: var(--color-brand-tint);
+  border-color: var(--color-brand-primary);
+  box-shadow: var(--shadow-2);
+}
+
+.shift-timeline-wrap {
+  background: var(--color-bg-surface-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.timeline-track {
+  position: relative;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  background: var(--color-bg-surface-tertiary);
+  margin-top: 8px;
+}
+
+.timeline-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.timeline-now-marker {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2.5px;
+  background: #ff3b30;
+  box-shadow: 0 0 8px rgba(255, 59, 48, 0.7);
+  z-index: 3;
+}
+
+/* Daily Operations Summary Widget */
+.summary-highlight-banner {
+  background: var(--color-copilot-soft);
+  border: 1px solid var(--color-info-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summary-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.summary-box {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.summary-box h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-rec-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+/* ==========================================================================
+   Drawers: Notification Center & Copilot AI Assistant
+   ========================================================================== */
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(2px);
+  z-index: 300;
+  display: none;
+}
+
+.drawer-backdrop.open {
+  display: block;
+}
+
+.side-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100vw);
+  background: var(--color-bg-surface);
+  border-left: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-64);
+  z-index: 310;
+  transform: translateX(100%);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.side-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.drawer-title {
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notif-item {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface-secondary);
+  border: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notif-item.unread {
+  border-left: 3px solid var(--color-brand-primary);
+  background: var(--color-brand-tint);
+}
+
+/* Copilot Chat */
+.copilot-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.copilot-chip {
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-info-border);
+  background: var(--color-brand-tint);
+  color: var(--color-brand-foreground);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.copilot-chip:hover {
+  background: var(--color-brand-tint-hover);
+}
+
+.copilot-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-bubble {
+  padding: 10px 13px;
+  border-radius: var(--radius-lg);
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 94%;
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+  background: var(--color-brand-primary);
+  color: var(--color-text-on-brand);
+}
+
+.chat-bubble.assistant {
+  align-self: flex-start;
+  background: var(--color-bg-surface-secondary);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.copilot-input-bar {
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Modals (Drill-Down, KB Reader, Morning Summary, Settings)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 400;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-dialog {
+  width: min(960px, 100%);
+  max-height: 88vh;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-64);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.modal-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 680px) {
+  .header-inner {
+    padding: 10px 12px;
+  }
+  .workspace-shell {
+    padding: 12px;
+  }
+  .widget-header,
+  .widget-body {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+  .user-meta {
+    display: none;
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+.toast-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--color-text-primary);
+  color: var(--color-bg-surface);
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-16);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 999;
+}
+
+.toast-banner.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+</style>
 </head>
 <body>
   <!-- Sticky Fluent Command Header -->
@@ -162,15 +1806,3652 @@
   <!-- Toast Banner -->
   <div class="toast-banner" id="toast-banner"></div>
 
-  <!-- Ordered Classic Scripts (100% compatible with direct file:// startup homepage & HTTP) -->
-  <script defer src="js/config.js"></script>
-  <script defer src="js/data/mockData.js"></script>
-  <script defer src="js/services/apiService.js"></script>
-  <script defer src="js/components/icons.js"></script>
-  <script defer src="js/components/charts.js"></script>
-  <script defer src="js/components/copilot.js"></script>
-  <script defer src="js/components/modals.js"></script>
-  <script defer src="js/components/widgets.js"></script>
-  <script defer src="js/app.js"></script>
+  <script>
+/* === js\config.js === */
+(function (Hub) {
+  Hub.APP_CONFIG = {
+    appName: 'SmartIMS IT Operations Hub',
+    companyName: 'SmartIMS',
+    publicGitHubRepo: 'https://github.com/Maheshch1810/smartims-it-ops-hub',
+    publicPagesUrl: 'https://maheshch1810.github.io/smartims-it-ops-hub/',
+    autoRefreshMinutes: 15,
+    defaultTheme: 'light',
+    defaultWeatherLocation: 'Hyderabad, IN',
+    defaultUser: {
+      displayName: 'Mahesh Chalimadugu',
+      email: 'mahesh.chalimadugu@smartims.com',
+      initials: 'MC',
+      role: 'L2 Admin',
+      department: 'Enterprise IT Operations (RIMSC)',
+      authProvider: 'Microsoft 365 SSO (Entra ID)',
+      tenantId: '6027c9ba-290d-41f0-81a6-035f3a3d1a6e'
+    }
+  };
+
+  Hub.ENTERPRISE_URLS = {
+    snipeIt: 'https://smartasset.smartims.local/',
+    monthlyLaptopAllocation:
+      'https://smartims.sharepoint.com/:x:/r/sites/RIMSC/_layouts/15/Doc.aspx?sourcedoc=%7BE578AFEE-F2D3-40CC-A405-30799D9C5CE3%7D&file=Monthly%20Wise%20Laptop%20Allocation.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1',
+    o365UserCreationList:
+      'https://smartims.sharepoint.com/:x:/r/sites/RIMSC/_layouts/15/Doc.aspx?sourcedoc=%7BD5316123-67FE-4508-AC23-A8725165DB84%7D&file=O365_User_Creation_List.xlsx&action=default&mobileredirect=true&isSPOFile=1&ovuser=6027c9ba-290d-41f0-81a6-035f3a3d1a6e%2Cmahesh.chalimadugu%40smartims.com&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNTA3MDMxODgwOSIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D',
+    singaporeAssetAndUsers:
+      'https://smartims.sharepoint.com/:x:/s/RIMSC/EcPKczMgarFOkwD2fEHvi44BkowLeX_eSMyz4hBLLGgiWw?e=8OlSw2&ovuser=6027c9ba-290d-41f0-81a6-035f3a3d1a6e%2Cmahesh.chalimadugu%40smartims.com&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNTA3MTcxNDgxMiIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D',
+    decemberShiftSchedule:
+      'https://smartims.sharepoint.com/:x:/s/RIMSC/IQCS2utUi6BxT4eMEBKFALqCARQzPs-Qov9BosFFyEAWHQ0?e=JFvYRi&CID=5932C7CE-3511-4B12-A5BD-D9F06CC5EEF0',
+    sharepointRimscSite: 'https://smartims.sharepoint.com/sites/RIMSC',
+    sharepointAssetLibrary: 'https://smartims.sharepoint.com/sites/RIMSC/Shared%20Documents',
+    sharepointProjectDocs: 'https://smartims.sharepoint.com/sites/RIMSC/SitePages/Home.aspx',
+    serviceNow: 'https://smartims.service-now.com/',
+    outlook: 'https://outlook.office.com/',
+    teams: 'https://teams.microsoft.com/',
+    jumpCloudAdmin: 'https://console.jumpcloud.com/',
+    connxDocs: 'https://smartims.sharepoint.com/sites/RIMSC/SitePages/ConnX-Docs.aspx',
+    connxSharePoint: 'https://smartims.sharepoint.com/sites/RIMSC/ConnX',
+    vpnPortal: 'https://vpn.smartims.com/'
+  };
+
+  Hub.M365_ADMIN_TILES = [
+    { id: 'm365', title: 'Microsoft 365 Admin Center', short: 'M365', color: '#0f6cbd', url: 'https://admin.microsoft.com' },
+    { id: 'entra', title: 'Entra ID', short: 'ID', color: '#0078d4', url: 'https://entra.microsoft.com' },
+    { id: 'azure', title: 'Azure Portal', short: 'AZ', color: '#005ba1', url: 'https://portal.azure.com' },
+    { id: 'exchange', title: 'Exchange Admin Center', short: 'EX', color: '#038387', url: 'https://admin.exchange.microsoft.com' },
+    { id: 'teams-admin', title: 'Teams Admin Center', short: 'TM', color: '#5b5fc7', url: 'https://admin.teams.microsoft.com' },
+    { id: 'intune', title: 'Intune Admin Center', short: 'IN', color: '#2b88d8', url: 'https://intune.microsoft.com' },
+    { id: 'defender', title: 'Defender Portal', short: 'DF', color: '#107c10', url: 'https://security.microsoft.com' },
+    { id: 'spo-admin', title: 'SharePoint Admin Center', short: 'SP', color: '#036c70', url: 'https://smartims-admin.sharepoint.com' }
+  ];
+
+  Hub.DEFAULT_QUICK_ACCESS_TILES = [
+    { id: 'qa-snow', title: 'ServiceNow', sub: 'ITSM & Incidents', short: 'SN', color: '#293e40', url: Hub.ENTERPRISE_URLS.serviceNow },
+    { id: 'qa-outlook', title: 'Outlook', sub: 'M365 Webmail', short: 'OL', color: '#0078d4', url: Hub.ENTERPRISE_URLS.outlook },
+    { id: 'qa-teams', title: 'Teams', sub: 'Collaboration', short: 'MT', color: '#5b5fc7', url: Hub.ENTERPRISE_URLS.teams },
+    { id: 'qa-spo', title: 'SharePoint', sub: 'RIMSC Portal', short: 'SP', color: '#038387', url: Hub.ENTERPRISE_URLS.sharepointRimscSite },
+    { id: 'qa-azure', title: 'Azure', sub: 'Cloud Infra', short: 'AZ', color: '#005ba1', url: 'https://portal.azure.com' },
+    { id: 'qa-m365', title: 'M365 Admin', sub: 'Tenant Admin', short: 'M3', color: '#0f6cbd', url: 'https://admin.microsoft.com' },
+    { id: 'qa-jc', title: 'JumpCloud', sub: 'ConnX Directory', short: 'JC', color: '#13897b', url: Hub.ENTERPRISE_URLS.jumpCloudAdmin },
+    { id: 'qa-vpn', title: 'VPN Portal', sub: 'Remote Access', short: 'VP', color: '#ca5010', url: Hub.ENTERPRISE_URLS.vpnPortal },
+    { id: 'qa-snipe', title: 'Snipe-IT', sub: 'Asset Tool', short: 'IT', color: '#8764b8', url: Hub.ENTERPRISE_URLS.snipeIt }
+  ];
+
+  Hub.RBAC_ROLES = {
+    Engineer: {
+      label: 'Engineer',
+      permissions: ['view_dashboard', 'drilldown_incidents', 'search_kb', 'export_vpn', 'view_copilot'],
+      canEditIntegrations: false,
+      canUnlockVpn: false,
+      canApproveSoftware: false
+    },
+    'L2 Admin': {
+      label: 'L2 Admin',
+      permissions: ['view_dashboard', 'drilldown_incidents', 'search_kb', 'export_vpn', 'view_copilot', 'unlock_vpn', 'manage_m365'],
+      canEditIntegrations: false,
+      canUnlockVpn: true,
+      canApproveSoftware: false
+    },
+    'Team Lead': {
+      label: 'Team Lead',
+      permissions: ['view_dashboard', 'drilldown_incidents', 'search_kb', 'export_vpn', 'view_copilot', 'unlock_vpn', 'manage_shifts', 'edit_integrations'],
+      canEditIntegrations: true,
+      canUnlockVpn: true,
+      canApproveSoftware: true
+    },
+    Manager: {
+      label: 'Manager',
+      permissions: ['view_dashboard', 'drilldown_incidents', 'search_kb', 'export_vpn', 'view_copilot', 'unlock_vpn', 'manage_shifts', 'edit_integrations', 'executive_reports'],
+      canEditIntegrations: true,
+      canUnlockVpn: true,
+      canApproveSoftware: true
+    }
+  };
+
+  Hub.DEFAULT_INTEGRATIONS = {
+    mode: 'hybrid',
+    msalClientId: '',
+    msalTenantId: '6027c9ba-290d-41f0-81a6-035f3a3d1a6e',
+    serviceNowUrl: 'https://smartims.service-now.com',
+    serviceNowToken: '',
+    graphEndpoint: 'https://graph.microsoft.com/v1.0',
+    sharePointSiteUrl: 'https://smartims.sharepoint.com/sites/RIMSC',
+    jumpCloudApiUrl: 'https://console.jumpcloud.com/api',
+    jumpCloudApiKey: '',
+    snipeItApiUrl: 'https://smartasset.smartims.local/api/v1',
+    snipeItToken: '',
+    vpnApiUrl: 'https://vpn.smartims.com/api/v1/users'
+  };
+})(window.SmartIMSHub = window.SmartIMSHub || {});
+
+/* === js\data\mockData.js === */
+// ============================================================================
+// SmartIMS IT Operations Hub — Enterprise Operational Dataset (Fallback / Live Seed)
+// ============================================================================
+(function (Hub) {
+  const { ENTERPRISE_URLS } = Hub;
+
+  Hub.buildEnterpriseSnapshot = function buildEnterpriseSnapshot(loggedInUserName = 'Mahesh Chalimadugu') {
+  const incidents = [
+    {
+      id: 'INC0041892',
+      shortDescription: 'VPN SSL Gateway Intermittent Drops for Singapore Finance Team',
+      state: 'Work in Progress',
+      priority: 'P1 - Critical',
+      category: 'VPN',
+      assignedTo: loggedInUserName,
+      assignedToMe: true,
+      openedAt: '2026-12-08 08:15',
+      updatedAt: '2026-12-08 18:40',
+      slaStatus: 'At Risk (42m left)',
+      overdue: false,
+      month: '2026-12',
+      requester: 'Wei Ling Tan (SG)'
+    },
+    {
+      id: 'INC0041884',
+      shortDescription: 'Exchange Online Shared Mailbox Permission Sync Delay',
+      state: 'Work in Progress',
+      priority: 'P2 - High',
+      category: 'Microsoft 365',
+      assignedTo: loggedInUserName,
+      assignedToMe: true,
+      openedAt: '2026-12-07 14:20',
+      updatedAt: '2026-12-08 17:10',
+      slaStatus: 'Breached',
+      overdue: true,
+      month: '2026-12',
+      requester: 'Priya Nair'
+    },
+    {
+      id: 'INC0041879',
+      shortDescription: 'JumpCloud ConnX MFA Token Reset Failure for New Onboarding Batch',
+      state: 'Work in Progress',
+      priority: 'P2 - High',
+      category: 'JumpCloud',
+      assignedTo: 'Karthik Reddy',
+      assignedToMe: false,
+      openedAt: '2026-12-07 11:05',
+      updatedAt: '2026-12-08 15:50',
+      slaStatus: 'On Track',
+      overdue: false,
+      month: '2026-12',
+      requester: 'HR Onboarding Desk'
+    },
+    {
+      id: 'INC0041865',
+      shortDescription: 'Azure Virtual Desktop Host Pool High CPU Spike in EastUS2',
+      state: 'Work in Progress',
+      priority: 'P2 - High',
+      category: 'Azure',
+      assignedTo: loggedInUserName,
+      assignedToMe: true,
+      openedAt: '2026-12-06 16:40',
+      updatedAt: '2026-12-08 12:30',
+      slaStatus: 'Breached',
+      overdue: true,
+      month: '2026-12',
+      requester: 'Azure Monitor Alert'
+    },
+    {
+      id: 'INC0041852',
+      shortDescription: 'SharePoint RIMSC Library External Sharing Policy Exception Request',
+      state: 'On Hold',
+      priority: 'P3 - Moderate',
+      category: 'SharePoint',
+      assignedTo: loggedInUserName,
+      assignedToMe: true,
+      openedAt: '2026-12-05 10:15',
+      updatedAt: '2026-12-07 16:00',
+      slaStatus: 'Paused (Awaiting Security Approval)',
+      overdue: false,
+      month: '2026-12',
+      requester: 'Suresh Babu'
+    },
+    {
+      id: 'INC0041840',
+      shortDescription: 'Windows 11 24H2 BitLocker Recovery Prompt After BIOS Update',
+      state: 'On Hold',
+      priority: 'P3 - Moderate',
+      category: 'Windows',
+      assignedTo: 'Ananya Sharma',
+      assignedToMe: false,
+      openedAt: '2026-12-04 09:30',
+      updatedAt: '2026-12-06 11:45',
+      slaStatus: 'Breached',
+      overdue: true,
+      month: '2026-12',
+      requester: 'Rohan Kulkarni'
+    },
+    {
+      id: 'INC0041831',
+      shortDescription: 'Defender for Endpoint Flagged Unsigned Internal PowerShell Script',
+      state: 'Work in Progress',
+      priority: 'P2 - High',
+      category: 'Security',
+      assignedTo: 'Vikram Desai',
+      assignedToMe: false,
+      openedAt: '2026-12-08 09:50',
+      updatedAt: '2026-12-08 18:15',
+      slaStatus: 'On Track',
+      overdue: false,
+      month: '2026-12',
+      requester: 'SOC Watch'
+    },
+    {
+      id: 'INC0041825',
+      shortDescription: 'Snipe-IT Asset Check-out Barcode Scanner Driver Issue at Hyd Desk',
+      state: 'On Hold',
+      priority: 'P4 - Low',
+      category: 'Hardware / Assets',
+      assignedTo: 'Deepak Verma',
+      assignedToMe: false,
+      openedAt: '2026-12-03 13:10',
+      updatedAt: '2026-12-05 14:00',
+      slaStatus: 'Paused (Awaiting Vendor)',
+      overdue: false,
+      month: '2026-12',
+      requester: 'IT Store Desk'
+    },
+    {
+      id: 'INC0041819',
+      shortDescription: 'Teams Rooms Meeting Audio Echo in Hyderabad Conf Room 4B',
+      state: 'Work in Progress',
+      priority: 'P3 - Moderate',
+      category: 'Microsoft 365',
+      assignedTo: loggedInUserName,
+      assignedToMe: true,
+      openedAt: '2026-12-08 11:20',
+      updatedAt: '2026-12-08 16:40',
+      slaStatus: 'On Track',
+      overdue: false,
+      month: '2026-12',
+      requester: 'Facilities Hyd'
+    },
+    {
+      id: 'INC0041803',
+      shortDescription: 'ServiceNow Mid-Server Discovery Credential Renewal Failure',
+      state: 'New',
+      priority: 'P2 - High',
+      category: 'ServiceNow',
+      assignedTo: 'Karthik Reddy',
+      assignedToMe: false,
+      openedAt: '2026-12-08 17:05',
+      updatedAt: '2026-12-08 18:25',
+      slaStatus: 'On Track',
+      overdue: false,
+      month: '2026-12',
+      requester: 'Platform Automation'
+    },
+    {
+      id: 'INC0041790',
+      shortDescription: 'Entra ID Conditional Access Blocking Legacy IMAP Script',
+      state: 'Resolved',
+      priority: 'P2 - High',
+      category: 'Security',
+      assignedTo: loggedInUserName,
+      assignedToMe: true,
+      openedAt: '2026-12-06 09:00',
+      updatedAt: '2026-12-07 18:10',
+      resolvedYesterday: true,
+      slaStatus: 'Met',
+      overdue: false,
+      month: '2026-12',
+      requester: 'ERP Ops'
+    },
+    {
+      id: 'INC0041784',
+      shortDescription: 'VPN Account Locked After Repeated Credential Failures (US Remote)',
+      state: 'Resolved',
+      priority: 'P3 - Moderate',
+      category: 'VPN',
+      assignedTo: loggedInUserName,
+      assignedToMe: true,
+      openedAt: '2026-12-07 10:15',
+      updatedAt: '2026-12-07 12:05',
+      resolvedYesterday: true,
+      slaStatus: 'Met',
+      overdue: false,
+      month: '2026-12',
+      requester: 'Mark Jenkins'
+    },
+    {
+      id: 'INC0041778',
+      shortDescription: 'O365 E3 License Assignment for 6 New Contractors',
+      state: 'Resolved',
+      priority: 'P3 - Moderate',
+      category: 'Microsoft 365',
+      assignedTo: loggedInUserName,
+      assignedToMe: true,
+      openedAt: '2026-12-07 08:40',
+      updatedAt: '2026-12-07 11:30',
+      resolvedYesterday: true,
+      slaStatus: 'Met',
+      overdue: false,
+      month: '2026-12',
+      requester: 'Talent Ops'
+    },
+    {
+      id: 'INC0041761',
+      shortDescription: 'Laptop Docking Station USB-C Display Drop on Dell Latitude 5440',
+      state: 'Resolved',
+      priority: 'P3 - Moderate',
+      category: 'Hardware / Assets',
+      assignedTo: 'Ananya Sharma',
+      assignedToMe: false,
+      openedAt: '2026-12-05 15:10',
+      updatedAt: '2026-12-07 16:45',
+      resolvedYesterday: true,
+      slaStatus: 'Met',
+      overdue: false,
+      month: '2026-12',
+      requester: 'Neha Gupta'
+    },
+    {
+      id: 'INC0041750',
+      shortDescription: 'SharePoint RIMSC Permission Inheritance Broken on Q4 Audit Folder',
+      state: 'Resolved',
+      priority: 'P2 - High',
+      category: 'SharePoint',
+      assignedTo: loggedInUserName,
+      assignedToMe: true,
+      openedAt: '2026-12-02 11:00',
+      updatedAt: '2026-12-04 17:20',
+      resolvedYesterday: false,
+      slaStatus: 'Met',
+      overdue: false,
+      month: '2026-12',
+      requester: 'Compliance Team'
+    },
+    {
+      id: 'INC0041738',
+      shortDescription: 'JumpCloud Agent Offline on macOS Sequoia Workstations (5 Devices)',
+      state: 'Closed',
+      priority: 'P3 - Moderate',
+      category: 'JumpCloud',
+      assignedTo: 'Vikram Desai',
+      assignedToMe: false,
+      openedAt: '2026-12-01 09:20',
+      updatedAt: '2026-12-03 14:50',
+      resolvedYesterday: false,
+      slaStatus: 'Met',
+      overdue: false,
+      month: '2026-12',
+      requester: 'Design Studio'
+    }
+  ];
+
+  // Aggregate KPI counts (realistic enterprise scale + drill-down list)
+  const serviceNow = {
+    kpis: {
+      workInProgress: 42,
+      onHold: 18,
+      assignedToMe: 9,
+      assignedThisMonth: 134,
+      resolvedThisMonth: 108,
+      overdue: 6
+    },
+    statusDistribution: [
+      { label: 'Work in Progress', value: 42, color: 'var(--chart-1)', filter: { state: 'Work in Progress' } },
+      { label: 'Resolved', value: 108, color: 'var(--chart-5)', filter: { state: 'Resolved' } },
+      { label: 'On Hold', value: 18, color: 'var(--chart-4)', filter: { state: 'On Hold' } },
+      { label: 'New / Unassigned', value: 14, color: 'var(--chart-3)', filter: { state: 'New' } },
+      { label: 'Closed', value: 64, color: 'var(--chart-2)', filter: { state: 'Closed' } }
+    ],
+    monthlyResolved: [
+      { label: 'Jul', value: 142 },
+      { label: 'Aug', value: 158 },
+      { label: 'Sep', value: 136 },
+      { label: 'Oct', value: 171 },
+      { label: 'Nov', value: 164 },
+      { label: 'Dec', value: 108 }
+    ],
+    trend30Days: Array.from({ length: 30 }, (_, idx) => {
+      const dayNum = idx + 1;
+      const opened = 8 + ((idx * 5 + 3) % 11);
+      const resolved = 7 + ((idx * 3 + 5) % 10);
+      return {
+        label: `D-${30 - dayNum}`,
+        shortLabel: idx % 5 === 0 ? `D${dayNum}` : '',
+        opened,
+        resolved
+      };
+    }),
+    topCategories: [
+      { label: 'Microsoft 365', value: 58, color: 'var(--chart-1)' },
+      { label: 'VPN', value: 44, color: 'var(--chart-4)' },
+      { label: 'Windows', value: 39, color: 'var(--chart-2)' },
+      { label: 'JumpCloud', value: 31, color: 'var(--chart-3)' },
+      { label: 'Azure', value: 26, color: 'var(--chart-7)' },
+      { label: 'Security', value: 22, color: 'var(--chart-6)' }
+    ],
+    incidents
+  };
+
+  const knowledgeBase = [
+    {
+      id: 'KB-1042',
+      type: 'Runbook',
+      category: 'VPN',
+      title: 'SSL VPN Split-Tunnel Drop & Gateway Failover Procedure (SG / HYD)',
+      author: 'Mahesh Chalimadugu',
+      updated: '2026-12-05',
+      views: 412,
+      content: `1. Verify primary VPN concentrator health in VPN Portal.\n2. Check RADIUS / Entra MFA latency (< 400ms).\n3. If Singapore gateway latency exceeds 180ms, shift secondary route policy SG-ALT-02.\n4. Clear stale user sessions and instruct user to reconnect AnyConnect / Fortinet client.`
+    },
+    {
+      id: 'KB-1039',
+      type: 'KB Article',
+      category: 'Microsoft 365',
+      title: 'Exchange Online Shared Mailbox Auto-Mapping & Sync Delay Fix',
+      author: 'Karthik Reddy',
+      updated: '2026-12-04',
+      views: 389,
+      content: `1. Connect to Exchange Online PowerShell (Connect-ExchangeOnline).\n2. Verify permissions: Get-MailboxPermission -Identity <mailbox>.\n3. Remove and re-add FullAccess with -AutoMapping $true.\n4. Allow 15-30 minutes for Autodiscover profile refresh in Outlook.`
+    },
+    {
+      id: 'KB-1031',
+      type: 'SOP Document',
+      category: 'JumpCloud',
+      title: 'ConnX JumpCloud User Provisioning, MFA Reset & Suspension SOP',
+      author: 'Ananya Sharma',
+      updated: '2026-12-02',
+      views: 520,
+      content: `1. Confirm approved HR ticket in ServiceNow.\n2. Create or locate user in JumpCloud Admin Console -> Users.\n3. Assign ConnX-Standard or ConnX-Privileged group.\n4. Enforce TOTP MFA enrollment and verify SSO binding.`
+    },
+    {
+      id: 'KB-1028',
+      type: 'Troubleshooting Guide',
+      category: 'Azure',
+      title: 'Azure Virtual Desktop (AVD) FSLogix Profile Lock & CPU Spike Recovery',
+      author: 'Mahesh Chalimadugu',
+      updated: '2026-11-29',
+      views: 274,
+      content: `1. Identify affected session host in Azure Portal -> AVD Host Pools.\n2. Drain new sessions on overloaded host.\n3. Check Azure Files handle locks on profile VHDX and close orphaned SMB handles.\n4. Restart host VM if CPU remains > 95% for 10 minutes.`
+    },
+    {
+      id: 'KB-1022',
+      type: 'Troubleshooting Guide',
+      category: 'Windows',
+      title: 'Windows 11 BitLocker Recovery Key Retrieval via Entra ID & Intune',
+      author: 'Vikram Desai',
+      updated: '2026-11-27',
+      views: 641,
+      content: `1. Ask user for the 8-character Key ID displayed on the BitLocker screen.\n2. Open Entra ID -> Devices -> All Devices -> BitLocker Keys.\n3. Match Key ID and read 48-digit recovery key after verifying employee identity via Teams video/callback.\n4. Suspend BitLocker once before pending BIOS updates.`
+    },
+    {
+      id: 'KB-1017',
+      type: 'SOP Document',
+      category: 'SharePoint',
+      title: 'RIMSC SharePoint External Sharing Governance & Audit Checklist',
+      author: 'Suresh Babu',
+      updated: '2026-11-24',
+      views: 198,
+      content: `1. External sharing is restricted to Authenticated Guests with Security approval.\n2. Never enable "Anyone with the link" on RIMSC Asset or HR folders.\n3. Log approved exceptions in ServiceNow Change/Request record.`
+    },
+    {
+      id: 'KB-1012',
+      type: 'Runbook',
+      category: 'Security',
+      title: 'Microsoft Defender for Endpoint P1/P2 Containment & Triage Playbook',
+      author: 'Vikram Desai',
+      updated: '2026-12-01',
+      views: 330,
+      content: `1. Open Defender Portal -> Incidents & Alerts.\n2. Verify process tree and SHA-256 hash reputation.\n3. For confirmed malicious binary, click "Isolate Device" immediately.\n4. Escalate to SOC Lead and document containment timestamp in ServiceNow.`
+    },
+    {
+      id: 'KB-1005',
+      type: 'KB Article',
+      category: 'ServiceNow',
+      title: 'ServiceNow SLA Pause Rules, Priority Matrix & Escalation Paths',
+      author: 'Deepak Verma',
+      updated: '2026-11-19',
+      views: 455,
+      content: `P1 Critical: 15m response / 4h resolution.\nP2 High: 30m response / 8h resolution.\nOn Hold state pauses SLA ONLY when Reason = Awaiting Caller or Awaiting Vendor.`
+    }
+  ];
+
+  const m365Admin = {
+    metrics: {
+      totalUsers: 1248,
+      activeUsers: 1142,
+      licensedUsers: 1118,
+      disabledUsers: 106,
+      newUsers30d: 34
+    },
+    licenses: [
+      { name: 'Microsoft 365 E3', assigned: 685, total: 720, color: 'var(--chart-1)' },
+      { name: 'Microsoft 365 E5', assigned: 192, total: 210, color: 'var(--chart-3)' },
+      { name: 'Microsoft 365 Business Premium', assigned: 241, total: 260, color: 'var(--chart-2)' },
+      { name: 'Microsoft Defender Plan 2', assigned: 890, total: 950, color: 'var(--chart-5)' },
+      { name: 'Teams Rooms Pro', assigned: 18, total: 20, color: 'var(--chart-4)' }
+    ],
+    recentUsers: [
+      { name: 'Riya Deshmukh', upn: 'riya.deshmukh@smartims.com', status: 'Active', license: 'M365 E3', location: 'Hyderabad' },
+      { name: 'Tan Wei Jie', upn: 'weijie.tan@smartims.com', status: 'Active', license: 'M365 E5', location: 'Singapore' },
+      { name: 'Arjun Menon', upn: 'arjun.menon@smartims.com', status: 'New (3d)', license: 'M365 E3', location: 'Hyderabad' },
+      { name: 'Elena Vance', upn: 'elena.vance@smartims.com', status: 'Disabled', license: 'Unassigned', location: 'US Remote' }
+    ]
+  };
+
+  const assets = {
+    kpis: {
+      totalAssets: 1640,
+      activeAssets: 1492,
+      assignedAssets: 1326,
+      availableAssets: 166
+    },
+    typeDistribution: [
+      { label: 'Laptops', value: 985, color: 'var(--chart-1)' },
+      { label: 'Monitors', value: 380, color: 'var(--chart-2)' },
+      { label: 'Docking Stations', value: 145, color: 'var(--chart-3)' },
+      { label: 'Network / Firewalls', value: 78, color: 'var(--chart-4)' },
+      { label: 'Mobile / Tablets', value: 52, color: 'var(--chart-5)' }
+    ],
+    byLocation: [
+      { label: 'Hyderabad HQ', value: 912, color: 'var(--chart-1)' },
+      { label: 'Singapore', value: 284, color: 'var(--chart-2)' },
+      { label: 'US Remote', value: 268, color: 'var(--chart-3)' },
+      { label: 'Bangalore', value: 118, color: 'var(--chart-5)' },
+      { label: 'UK / EMEA', value: 58, color: 'var(--chart-4)' }
+    ],
+    warrantyStatus: [
+      { label: 'Healthy (>90d)', value: 1218, color: 'var(--chart-5)' },
+      { label: 'Expiring <90d', value: 196, color: 'var(--chart-4)' },
+      { label: 'Expiring <30d', value: 84, color: 'var(--chart-6)' },
+      { label: 'Out of Warranty', value: 142, color: 'var(--chart-3)' }
+    ],
+    inventoryItems: [
+      { tag: 'SIMS-LPT-0942', model: 'Dell Latitude 5440 i7', serial: 'DL5440-8812A', assignee: 'Mahesh Chalimadugu', location: 'Hyderabad HQ', status: 'Assigned', warrantyEnd: '2027-06-15' },
+      { tag: 'SIMS-LPT-1088', model: 'Lenovo ThinkPad T14 G5', serial: 'PF49X21K', assignee: 'Wei Ling Tan', location: 'Singapore', status: 'Assigned', warrantyEnd: '2026-12-28' },
+      { tag: 'SIMS-LPT-1104', model: 'MacBook Pro 14 M3 Pro', serial: 'C02YM41Q', assignee: 'IT Stock (Available)', location: 'Hyderabad HQ', status: 'Available', warrantyEnd: '2027-09-10' },
+      { tag: 'SIMS-NET-0041', model: 'FortiGate 100F HA Pair', serial: 'FG100F-SG02', assignee: 'SG Core Rack', location: 'Singapore', status: 'Active', warrantyEnd: '2027-03-01' },
+      { tag: 'SIMS-LPT-0721', model: 'Dell Latitude 5420', serial: 'DL5420-1190C', assignee: 'Karthik Reddy', location: 'Hyderabad HQ', status: 'Assigned', warrantyEnd: '2026-12-20' }
+    ]
+  };
+
+  const sharepoint = {
+    cards: [
+      {
+        title: 'Monthly Reports SharePoint',
+        subtitle: 'Monthly Wise Laptop Allocation.xlsx',
+        badge: 'RIMSC Excel',
+        url: ENTERPRISE_URLS.monthlyLaptopAllocation,
+        color: '#107c10'
+      },
+      {
+        title: 'O365 User Creation List',
+        subtitle: 'O365_User_Creation_List.xlsx',
+        badge: 'Identity Tracker',
+        url: ENTERPRISE_URLS.o365UserCreationList,
+        color: '#0f6cbd'
+      },
+      {
+        title: 'Asset Inventory Library',
+        subtitle: 'RIMSC Shared Asset Registers',
+        badge: 'Document Library',
+        url: ENTERPRISE_URLS.sharepointAssetLibrary,
+        color: '#038387'
+      },
+      {
+        title: 'Singapore User Information',
+        subtitle: 'Singapore Asset and user information_2025.xlsx',
+        badge: 'SG Operations',
+        url: ENTERPRISE_URLS.singaporeAssetAndUsers,
+        color: '#8764b8'
+      },
+      {
+        title: 'Project Documents',
+        subtitle: 'RIMSC Ops & Migration Projects',
+        badge: 'SharePoint Site',
+        url: ENTERPRISE_URLS.sharepointProjectDocs,
+        color: '#ca5010'
+      }
+    ],
+    recentFiles: [
+      {
+        name: 'December Shift Schedule.xlsx',
+        library: 'RIMSC / Shift Rosters',
+        modifiedBy: 'Mahesh Chalimadugu',
+        modifiedAt: 'Today, 10:15 AM',
+        url: ENTERPRISE_URLS.decemberShiftSchedule
+      },
+      {
+        name: 'Monthly Wise Laptop Allocation.xlsx',
+        library: 'RIMSC / Asset Reports',
+        modifiedBy: 'Deepak Verma',
+        modifiedAt: 'Yesterday, 6:40 PM',
+        url: ENTERPRISE_URLS.monthlyLaptopAllocation
+      },
+      {
+        name: 'O365_User_Creation_List.xlsx',
+        library: 'RIMSC / M365 Provisioning',
+        modifiedBy: 'Ananya Sharma',
+        modifiedAt: 'Yesterday, 4:10 PM',
+        url: ENTERPRISE_URLS.o365UserCreationList
+      },
+      {
+        name: 'Singapore Asset and user information_2025.xlsx',
+        library: 'RIMSC / Singapore Ops',
+        modifiedBy: 'Wei Ling Tan',
+        modifiedAt: 'Dec 06, 2:25 PM',
+        url: ENTERPRISE_URLS.singaporeAssetAndUsers
+      }
+    ]
+  };
+
+  const shifts = {
+    scheduleUrl: ENTERPRISE_URLS.decemberShiftSchedule,
+    today: [
+      {
+        id: 'morning',
+        name: 'Morning Shift',
+        timeLabel: '06:00 – 14:30 IST',
+        startHour: 6,
+        endHour: 14.5,
+        lead: 'Ananya Sharma',
+        engineers: ['Ananya Sharma', 'Deepak Verma', 'Rohan Kulkarni'],
+        color: '#0f6cbd'
+      },
+      {
+        id: 'afternoon',
+        name: 'Afternoon Shift',
+        timeLabel: '14:00 – 22:30 IST',
+        startHour: 14,
+        endHour: 22.5,
+        lead: loggedInUserName,
+        engineers: [loggedInUserName, 'Karthik Reddy', 'Neha Gupta'],
+        color: '#038387'
+      },
+      {
+        id: 'night',
+        name: 'Night Shift',
+        timeLabel: '22:00 – 06:30 IST',
+        startHour: 22,
+        endHour: 6.5,
+        lead: 'Vikram Desai',
+        engineers: ['Vikram Desai', 'Suresh Babu'],
+        color: '#5b5fc7'
+      }
+    ],
+    weeklyRoster: [
+      { day: 'Mon', morning: 'Ananya (Lead), Deepak', afternoon: `${loggedInUserName} (Lead), Karthik`, night: 'Vikram (Lead), Suresh' },
+      { day: 'Tue', morning: 'Ananya (Lead), Rohan', afternoon: `${loggedInUserName} (Lead), Neha`, night: 'Vikram (Lead), Suresh' },
+      { day: 'Wed', morning: 'Deepak (Lead), Rohan', afternoon: 'Karthik (Lead), Neha', night: 'Suresh (Lead), Vikram' },
+      { day: 'Thu', morning: 'Ananya (Lead), Deepak', afternoon: `${loggedInUserName} (Lead), Karthik`, night: 'Vikram (Lead), Suresh' },
+      { day: 'Fri', morning: 'Ananya (Lead), Rohan', afternoon: `${loggedInUserName} (Lead), Neha`, night: 'Vikram (Lead), Suresh' },
+      { day: 'Sat', morning: 'Deepak (Lead), Ananya', afternoon: 'Karthik (Lead)', night: 'Suresh (Lead)' },
+      { day: 'Sun', morning: 'Rohan (Lead)', afternoon: `${loggedInUserName} (Lead)`, night: 'Vikram (Lead)' }
+    ]
+  };
+
+  const connx = {
+    kpis: {
+      activeUsers: 684,
+      suspendedUsers: 29,
+      newUsers30d: 47
+    },
+    growth: [
+      { label: 'Jul', value: 572 },
+      { label: 'Aug', value: 594 },
+      { label: 'Sep', value: 618 },
+      { label: 'Oct', value: 639 },
+      { label: 'Nov', value: 665 },
+      { label: 'Dec', value: 684 }
+    ],
+    statusDistribution: [
+      { label: 'Active', value: 684, color: 'var(--chart-5)' },
+      { label: 'Suspended', value: 29, color: 'var(--chart-4)' },
+      { label: 'Pending Activation', value: 16, color: 'var(--chart-2)' },
+      { label: 'Locked (MFA)', value: 9, color: 'var(--chart-6)' }
+    ]
+  };
+
+  const vpn = {
+    kpis: {
+      active: 412,
+      inactive: 68,
+      locked: 7,
+      newUsers: 19
+    },
+    users: [
+      { username: 'mahesh.chalimadugu', fullName: 'Mahesh Chalimadugu', department: 'IT Ops (RIMSC)', gateway: 'HYD-GW-01', lastLogin: '2026-12-08 18:10', status: 'Active' },
+      { username: 'weiling.tan', fullName: 'Wei Ling Tan', department: 'SG Finance', gateway: 'SG-GW-01', lastLogin: '2026-12-08 18:35', status: 'Active' },
+      { username: 'mark.jenkins', fullName: 'Mark Jenkins', department: 'US Delivery', gateway: 'US-EAST-GW', lastLogin: '2026-12-08 16:45', status: 'Locked' },
+      { username: 'priya.nair', fullName: 'Priya Nair', department: 'HR Shared Svcs', gateway: 'HYD-GW-02', lastLogin: '2026-12-08 14:22', status: 'Active' },
+      { username: 'arjun.menon', fullName: 'Arjun Menon', department: 'Cloud Engg', gateway: 'HYD-GW-01', lastLogin: '2026-12-08 09:15', status: 'New' },
+      { username: 'elena.vance', fullName: 'Elena Vance', department: 'Consulting', gateway: 'US-EAST-GW', lastLogin: '2026-10-19 11:02', status: 'Inactive' },
+      { username: 'rohan.kulkarni', fullName: 'Rohan Kulkarni', department: 'IT Ops (RIMSC)', gateway: 'HYD-GW-01', lastLogin: '2026-12-08 13:50', status: 'Active' },
+      { username: 'sanjay.patel', fullName: 'Sanjay Patel', department: 'SAP Practice', gateway: 'HYD-GW-02', lastLogin: '2026-12-07 21:08', status: 'Locked' }
+    ]
+  };
+
+  const softwareCatalog = [
+    { name: 'Microsoft 365 Apps', version: '2411 (Click-to-Run)', owner: 'IT Workplace Team', vendor: 'Microsoft', status: 'Approved', updated: '2026-12-02' },
+    { name: 'FortiClient VPN', version: '7.2.4', owner: 'Network Security', vendor: 'Fortinet', status: 'Approved', updated: '2026-11-28' },
+    { name: 'JumpCloud Agent', version: '1.148.0', owner: 'Identity Ops', vendor: 'JumpCloud', status: 'Approved', updated: '2026-12-01' },
+    { name: 'Visual Studio Code', version: '1.95.3', owner: 'Engineering Tools', vendor: 'Microsoft', status: 'Approved', updated: '2026-11-25' },
+    { name: 'Google Chrome Enterprise', version: '131.0.6778', owner: 'Endpoint Mgmt', vendor: 'Google', status: 'Approved', updated: '2026-12-06' },
+    { name: '7-Zip', version: '24.08', owner: 'Endpoint Mgmt', vendor: 'Igor Pavlov', status: 'Approved', updated: '2026-10-14' },
+    { name: 'AnyDesk Unmanaged', version: '8.0.x', owner: 'Security Review', vendor: 'AnyDesk', status: 'Not Approved', updated: '2026-12-04' },
+    { name: 'uTorrent Client', version: '3.6', owner: 'SOC Policy', vendor: 'BitTorrent', status: 'Not Approved', updated: '2026-11-18' },
+    { name: 'Postman Personal Free', version: '11.x', owner: 'InfoSec Review', vendor: 'Postman', status: 'Not Approved', updated: '2026-11-30' },
+    { name: 'CCleaner Portable', version: '6.28', owner: 'Endpoint Mgmt', vendor: 'Piriform', status: 'Not Approved', updated: '2026-11-10' }
+  ];
+
+  const dailySummary = {
+    yesterday: {
+      totalWorked: 14,
+      resolved: 9,
+      pending: 5,
+      onHold: 2,
+      slaBreaches: 2
+    },
+    today: {
+      highPriorityTickets: [
+        'INC0041892 (P1) — VPN SSL Gateway Drops for SG Finance',
+        'INC0041884 (P2) — Exchange Shared Mailbox Sync Delay (SLA Breached)',
+        'INC0041865 (P2) — Azure AVD Host Pool High CPU Spike (SLA Breached)'
+      ],
+      followUps: [
+        'Confirm Security sign-off on INC0041852 (SharePoint External Sharing)',
+        'Verify JumpCloud MFA token enrollment for 6 new Hyderabad hires',
+        'Follow up with Singapore desk on laptop warranty renewal (SIMS-LPT-1088)'
+      ],
+      scheduledChanges: [
+        'CHG0019204 — FortiGate SG Secondary Route Failover Test (20:30 IST)',
+        'CHG0019211 — Intune Windows 11 24H2 Pilot Ring Rollout (21:00 IST)'
+      ],
+      pendingApprovals: [
+        'APP-441 — Postman Enterprise License Request (12 seats)',
+        'APP-446 — RIMSC SharePoint External Guest Access (Audit Partner)'
+      ],
+      aiRecommendations: [
+        'Prioritize INC0041892 (P1 SG VPN) immediately — SLA has 42m remaining; apply KB-1042 failover route SG-ALT-02.',
+        'Clear 2 breached P2 incidents (INC0041884, INC0041865) before 20:30 IST change window.',
+        'Unlock 2 locked VPN accounts (mark.jenkins, sanjay.patel) after verifying Entra ID sign-in logs.',
+        'Trigger renewal quote for 84 assets whose warranty expires within 30 days in Snipe-IT.'
+      ]
+    }
+  };
+
+  const notifications = [
+    {
+      id: 'n1',
+      severity: 'danger',
+      title: 'P1 Incident SLA Warning — INC0041892',
+      detail: 'VPN SSL Gateway Drops (SG Finance) has 42 minutes remaining before SLA breach.',
+      time: '8m ago',
+      unread: true
+    },
+    {
+      id: 'n2',
+      severity: 'warning',
+      title: '7 VPN Accounts Currently Locked',
+      detail: 'Repeated auth failures detected on mark.jenkins and sanjay.patel.',
+      time: '24m ago',
+      unread: true
+    },
+    {
+      id: 'n3',
+      severity: 'warning',
+      title: '84 Assets Expiring Warranty Within 30 Days',
+      detail: 'Review Hyderabad & Singapore laptop batch in Snipe-IT.',
+      time: '1h ago',
+      unread: true
+    },
+    {
+      id: 'n4',
+      severity: 'info',
+      title: 'Afternoon Shift Active (14:00 – 22:30 IST)',
+      detail: `${loggedInUserName} is designated Shift Lead for Afternoon Shift.`,
+      time: '5h ago',
+      unread: false
+    }
+  ];
+
+  return {
+    serviceNow,
+    knowledgeBase,
+    m365Admin,
+    assets,
+    sharepoint,
+    shifts,
+    connx,
+    vpn,
+    softwareCatalog,
+    dailySummary,
+    notifications
+  };
+};
+})(window.SmartIMSHub = window.SmartIMSHub || {});
+
+/* === js\services\apiService.js === */
+// ============================================================================
+// SmartIMS IT Operations Hub — Dynamic API Connectors & MSAL SSO Adapter
+// ============================================================================
+(function (Hub) {
+  const { DEFAULT_INTEGRATIONS, APP_CONFIG } = Hub;
+
+  const STORAGE_KEY_INTEGRATIONS = 'smartims_ops_integrations_v1';
+  const STORAGE_KEY_SSO_USER = 'smartims_ops_sso_user_v1';
+
+  Hub.getIntegrationConfig = function getIntegrationConfig() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_INTEGRATIONS);
+      return raw ? { ...DEFAULT_INTEGRATIONS, ...JSON.parse(raw) } : { ...DEFAULT_INTEGRATIONS };
+    } catch {
+      return { ...DEFAULT_INTEGRATIONS };
+    }
+  };
+
+  Hub.saveIntegrationConfig = function saveIntegrationConfig(config) {
+    localStorage.setItem(STORAGE_KEY_INTEGRATIONS, JSON.stringify(config));
+  };
+
+  Hub.getCurrentSsoUser = function getCurrentSsoUser() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_SSO_USER);
+      return raw ? { ...APP_CONFIG.defaultUser, ...JSON.parse(raw) } : { ...APP_CONFIG.defaultUser };
+    } catch {
+      return { ...APP_CONFIG.defaultUser };
+    }
+  };
+
+  Hub.saveCurrentSsoUser = function saveCurrentSsoUser(user) {
+    localStorage.setItem(STORAGE_KEY_SSO_USER, JSON.stringify(user));
+  };
+
+  async function safeFetchJson(url, headers = {}, timeoutMs = 4500) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { headers, signal: controller.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      clearTimeout(timer);
+      return { __error: err.message || 'Unavailable' };
+    }
+  }
+
+  Hub.fetchDashboardData = async function fetchDashboardData() {
+    const cfg = Hub.getIntegrationConfig();
+    const user = Hub.getCurrentSsoUser();
+    const snapshot = Hub.buildEnterpriseSnapshot(user.displayName);
+
+    const sourceStatus = {
+      graph: { name: 'Microsoft Graph API', status: 'Demo / Cached', live: false },
+      servicenow: { name: 'ServiceNow API', status: 'Demo / Cached', live: false },
+      sharepoint: { name: 'SharePoint Lists', status: 'Demo / Linked', live: false },
+      jumpcloud: { name: 'JumpCloud API', status: 'Demo / Cached', live: false },
+      snipeit: { name: 'Snipe-IT API', status: 'Demo / Cached', live: false },
+      entra: { name: 'Azure AD / Entra ID', status: 'SSO Ready', live: Boolean(cfg.msalClientId) },
+      vpn: { name: 'VPN User Database', status: 'Demo / Cached', live: false }
+    };
+
+    const tasks = [];
+
+    if (cfg.serviceNowToken && cfg.serviceNowUrl) {
+      tasks.push(
+        safeFetchJson(`${cfg.serviceNowUrl.replace(/\/$/, '')}/api/now/table/incident?sysparm_limit=50`, {
+          Authorization: `Bearer ${cfg.serviceNowToken}`,
+          Accept: 'application/json'
+        }).then((res) => {
+          if (res && !res.__error && Array.isArray(res.result)) {
+            sourceStatus.servicenow = { name: 'ServiceNow API', status: 'Live Connected', live: true };
+          }
+        })
+      );
+    }
+
+    if (cfg.jumpCloudApiKey && cfg.jumpCloudApiUrl) {
+      tasks.push(
+        safeFetchJson(`${cfg.jumpCloudApiUrl.replace(/\/$/, '')}/systemusers?limit=50`, {
+          'x-api-key': cfg.jumpCloudApiKey,
+          Accept: 'application/json'
+        }).then((res) => {
+          if (res && !res.__error && Array.isArray(res.results)) {
+            snapshot.connx.kpis.activeUsers = res.results.filter((u) => !u.suspended).length;
+            snapshot.connx.kpis.suspendedUsers = res.results.filter((u) => u.suspended).length;
+            sourceStatus.jumpcloud = { name: 'JumpCloud API', status: 'Live Connected', live: true };
+          }
+        })
+      );
+    }
+
+    if (cfg.snipeItToken && cfg.snipeItApiUrl) {
+      tasks.push(
+        safeFetchJson(`${cfg.snipeItApiUrl.replace(/\/$/, '')}/hardware?limit=50`, {
+          Authorization: `Bearer ${cfg.snipeItToken}`,
+          Accept: 'application/json'
+        }).then((res) => {
+          if (res && !res.__error && Array.isArray(res.rows)) {
+            snapshot.assets.kpis.totalAssets = res.total || res.rows.length;
+            sourceStatus.snipeit = { name: 'Snipe-IT API', status: 'Live Connected', live: true };
+          }
+        })
+      );
+    }
+
+    if (tasks.length > 0) {
+      await Promise.allSettled(tasks);
+    }
+
+    return {
+      snapshot,
+      sourceStatus,
+      refreshedAt: new Date()
+    };
+  };
+
+  Hub.fetchWeatherSummary = async function fetchWeatherSummary(city = 'Hyderabad, IN') {
+    const coords = city.toLowerCase().includes('singapore')
+      ? { lat: 1.3521, lon: 103.8198, label: 'Singapore', fallbackTemp: '30°C', fallbackCond: 'Partly Cloudy' }
+      : { lat: 17.385, lon: 78.4867, label: 'Hyderabad, IN', fallbackTemp: '24°C', fallbackCond: 'Clear Evening' };
+
+    const res = await safeFetchJson(
+      `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current=temperature_2m,weather_code`,
+      {},
+      2800
+    );
+
+    if (res && !res.__error && res.current) {
+      const temp = `${Math.round(res.current.temperature_2m)}°C`;
+      const code = res.current.weather_code;
+      const cond = code <= 1 ? 'Clear' : code <= 3 ? 'Partly Cloudy' : code < 60 ? 'Cloudy' : 'Showers';
+      return { city: coords.label, temp, cond, live: true };
+    }
+    return { city: coords.label, temp: coords.fallbackTemp, cond: coords.fallbackCond, live: false };
+  };
+})(window.SmartIMSHub = window.SmartIMSHub || {});
+
+/* === js\components\icons.js === */
+// ============================================================================
+// SmartIMS IT Operations Hub — Fluent SVG Icons
+// ============================================================================
+
+(function (Hub) {
+const ICONS = {
+  search: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+  bell: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`,
+  sun: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+  moon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+  refresh: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>`,
+  settings: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>`,
+  copilot: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.2 5.3L19.5 10l-5.3 2.2L12 17.5l-2.2-5.3L4.5 10l5.3-1.7L12 3z"/><path d="M19 16l1 2.5L22.5 19.5 20 20.5 19 23l-1-2.5L15.5 19.5 18 18.5 19 16z"/></svg>`,
+  incident: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+  book: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
+  cloud: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
+  laptop: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>`,
+  folder: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
+  clock: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  users: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  shield: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  apps: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>`,
+  pin: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`,
+  summary: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+  external: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
+  download: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+  close: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`
+};
+
+Hub.icon = function icon(name) {
+  return ICONS[name] || ICONS.apps;
+};
+})(window.SmartIMSHub = window.SmartIMSHub || {});
+
+/* === js\components\charts.js === */
+// ============================================================================
+// SmartIMS IT Operations Hub — Interactive Fluent SVG Chart Library
+// ============================================================================
+
+(function (Hub) {
+let tooltipEl = null;
+
+function ensureTooltip() {
+  if (!tooltipEl) {
+    tooltipEl = document.getElementById('chart-tooltip');
+    if (!tooltipEl) {
+      tooltipEl = document.createElement('div');
+      tooltipEl.id = 'chart-tooltip';
+      tooltipEl.className = 'chart-tooltip';
+      document.body.appendChild(tooltipEl);
+    }
+  }
+  return tooltipEl;
+}
+
+function showTooltip(e, html) {
+  const tip = ensureTooltip();
+  tip.innerHTML = html;
+  tip.style.display = 'block';
+  tip.style.left = `${Math.min(e.clientX + 12, window.innerWidth - 190)}px`;
+  tip.style.top = `${Math.max(e.clientY - 34, 8)}px`;
+}
+
+function hideTooltip() {
+  const tip = ensureTooltip();
+  tip.style.display = 'none';
+}
+
+function polarToCartesian(cx, cy, r, angleDeg) {
+  const rad = ((angleDeg - 90) * Math.PI) / 180;
+  return {
+    x: cx + r * Math.cos(rad),
+    y: cy + r * Math.sin(rad)
+  };
+}
+
+function describeArcSlice(cx, cy, rOuter, rInner, startAngle, endAngle) {
+  const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+  const p1 = polarToCartesian(cx, cy, rOuter, endAngle);
+  const p2 = polarToCartesian(cx, cy, rOuter, startAngle);
+  const p3 = polarToCartesian(cx, cy, rInner, startAngle);
+  const p4 = polarToCartesian(cx, cy, rInner, endAngle);
+  return [
+    `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
+    `A ${rOuter} ${rOuter} 0 ${largeArc} 0 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`,
+    `L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`,
+    `A ${rInner} ${rInner} 0 ${largeArc} 1 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`,
+    'Z'
+  ].join(' ');
+}
+
+/**
+ * Renders an interactive Pie/Donut Chart with legend and optional click drill-down.
+ */
+Hub.renderDonutChart = function renderDonutChart(container, data, options = {}) {
+  const { centerLabel = 'Total', innerRatio = 0.56, onSliceClick = null } = options;
+  const total = data.reduce((s, d) => s + (d.value || 0), 0) || 1;
+  const size = 160;
+  const cx = size / 2;
+  const cy = size / 2;
+  const rOuter = 70;
+  const rInner = rOuter * innerRatio;
+
+  let currentAngle = 0;
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'display:flex;align-items:center;gap:14px;width:100%;flex-wrap:wrap;justify-content:center;';
+
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
+  svg.setAttribute('width', '156');
+  svg.setAttribute('height', '156');
+  svg.style.flexShrink = '0';
+
+  data.forEach((item) => {
+    const val = item.value || 0;
+    if (val <= 0) return;
+    const sweep = (val / total) * 360;
+    const safeSweep = sweep >= 359.9 ? 359.5 : sweep;
+    const path = document.createElementNS(svgNS, 'path');
+    path.setAttribute('d', describeArcSlice(cx, cy, rOuter, rInner, currentAngle, currentAngle + safeSweep));
+    path.setAttribute('fill', item.color || 'var(--chart-1)');
+    path.setAttribute('stroke', 'var(--color-bg-surface-secondary)');
+    path.setAttribute('stroke-width', '1.8');
+    path.style.cursor = onSliceClick ? 'pointer' : 'default';
+    path.style.transition = 'opacity 0.15s ease, transform 0.15s ease';
+    path.style.transformOrigin = `${cx}px ${cy}px`;
+
+    const pct = Math.round((val / total) * 100);
+    path.addEventListener('mousemove', (e) => {
+      path.style.opacity = '0.88';
+      path.style.transform = 'scale(1.03)';
+      showTooltip(e, `<strong>${item.label}</strong><br>${val} (${pct}%)`);
+    });
+    path.addEventListener('mouseleave', () => {
+      path.style.opacity = '1';
+      path.style.transform = 'scale(1)';
+      hideTooltip();
+    });
+    if (onSliceClick) {
+      path.addEventListener('click', () => onSliceClick(item));
+    }
+
+    svg.appendChild(path);
+    currentAngle += sweep;
+  });
+
+  if (innerRatio > 0) {
+    const txtVal = document.createElementNS(svgNS, 'text');
+    txtVal.setAttribute('x', cx);
+    txtVal.setAttribute('y', cy - 2);
+    txtVal.setAttribute('text-anchor', 'middle');
+    txtVal.setAttribute('fill', 'var(--color-text-primary)');
+    txtVal.setAttribute('font-size', '18');
+    txtVal.setAttribute('font-weight', '700');
+    txtVal.textContent = total;
+    svg.appendChild(txtVal);
+
+    const txtLbl = document.createElementNS(svgNS, 'text');
+    txtLbl.setAttribute('x', cx);
+    txtLbl.setAttribute('y', cy + 14);
+    txtLbl.setAttribute('text-anchor', 'middle');
+    txtLbl.setAttribute('fill', 'var(--color-text-tertiary)');
+    txtLbl.setAttribute('font-size', '10');
+    txtLbl.textContent = centerLabel;
+    svg.appendChild(txtLbl);
+  }
+
+  const legend = document.createElement('div');
+  legend.className = 'chart-legend';
+  legend.style.flex = '1 1 120px';
+  legend.style.flexDirection = 'column';
+  legend.style.gap = '6px';
+
+  data.forEach((item) => {
+    const pct = Math.round(((item.value || 0) / total) * 100);
+    const row = document.createElement('div');
+    row.className = 'legend-item';
+    row.style.justifyContent = 'space-between';
+    row.innerHTML = `
+      <span style="display:inline-flex;align-items:center;gap:6px;">
+        <span class="legend-swatch" style="background:${item.color || 'var(--chart-1)'}"></span>
+        <span>${item.label}</span>
+      </span>
+      <strong>${item.value} <span style="color:var(--color-text-tertiary);font-weight:400;">(${pct}%)</span></strong>
+    `;
+    if (onSliceClick) {
+      row.addEventListener('click', () => onSliceClick(item));
+    }
+    legend.appendChild(row);
+  });
+
+  wrap.appendChild(svg);
+  wrap.appendChild(legend);
+  container.innerHTML = '';
+  container.appendChild(wrap);
+};
+
+/**
+ * Renders an interactive Vertical Bar Chart.
+ */
+Hub.renderBarChart = function renderBarChart(container, data, options = {}) {
+  const { color = 'var(--chart-1)', onBarClick = null, height = 175 } = options;
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const width = 340;
+  const pad = { top: 18, right: 12, bottom: 26, left: 30 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+  const maxVal = Math.max(...data.map((d) => d.value || 0), 1);
+
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  svg.style.width = '100%';
+  svg.style.height = `${height}px`;
+
+  // Horizontal grid lines
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.top + (plotH / 4) * i;
+    const val = Math.round(maxVal * (1 - i / 4));
+    const line = document.createElementNS(svgNS, 'line');
+    line.setAttribute('x1', pad.left);
+    line.setAttribute('x2', width - pad.right);
+    line.setAttribute('y1', y);
+    line.setAttribute('y2', y);
+    line.setAttribute('stroke', 'var(--chart-grid)');
+    svg.appendChild(line);
+
+    const lbl = document.createElementNS(svgNS, 'text');
+    lbl.setAttribute('x', pad.left - 5);
+    lbl.setAttribute('y', y + 3);
+    lbl.setAttribute('text-anchor', 'end');
+    lbl.setAttribute('fill', 'var(--color-text-tertiary)');
+    lbl.setAttribute('font-size', '9.5');
+    lbl.textContent = val;
+    svg.appendChild(lbl);
+  }
+
+  const slotW = plotW / Math.max(data.length, 1);
+  const barW = Math.min(28, slotW * 0.56);
+
+  data.forEach((item, idx) => {
+    const barH = ((item.value || 0) / maxVal) * plotH;
+    const x = pad.left + idx * slotW + (slotW - barW) / 2;
+    const y = pad.top + plotH - barH;
+
+    const rect = document.createElementNS(svgNS, 'rect');
+    rect.setAttribute('x', x);
+    rect.setAttribute('y', y);
+    rect.setAttribute('width', barW);
+    rect.setAttribute('height', Math.max(barH, 2));
+    rect.setAttribute('rx', '4');
+    rect.setAttribute('fill', item.color || color);
+    rect.style.cursor = onBarClick ? 'pointer' : 'default';
+    rect.style.transition = 'opacity 0.14s ease';
+
+    rect.addEventListener('mousemove', (e) => {
+      rect.style.opacity = '0.82';
+      showTooltip(e, `<strong>${item.label}</strong>: ${item.value}`);
+    });
+    rect.addEventListener('mouseleave', () => {
+      rect.style.opacity = '1';
+      hideTooltip();
+    });
+    if (onBarClick) {
+      rect.addEventListener('click', () => onBarClick(item));
+    }
+    svg.appendChild(rect);
+
+    const valTxt = document.createElementNS(svgNS, 'text');
+    valTxt.setAttribute('x', x + barW / 2);
+    valTxt.setAttribute('y', y - 4);
+    valTxt.setAttribute('text-anchor', 'middle');
+    valTxt.setAttribute('fill', 'var(--color-text-secondary)');
+    valTxt.setAttribute('font-size', '9.5');
+    valTxt.setAttribute('font-weight', '600');
+    valTxt.textContent = item.value;
+    svg.appendChild(valTxt);
+
+    const xTxt = document.createElementNS(svgNS, 'text');
+    xTxt.setAttribute('x', x + barW / 2);
+    xTxt.setAttribute('y', height - 8);
+    xTxt.setAttribute('text-anchor', 'middle');
+    xTxt.setAttribute('fill', 'var(--color-text-tertiary)');
+    xTxt.setAttribute('font-size', '10');
+    xTxt.textContent = item.label;
+    svg.appendChild(xTxt);
+  });
+
+  container.innerHTML = '';
+  container.appendChild(svg);
+}
+
+/**
+ * Renders an interactive Horizontal Bar Chart (great for Top Categories & Locations).
+ */
+Hub.renderHorizontalBarChart = function renderHorizontalBarChart(container, data, options = {}) {
+  const { onBarClick = null } = options;
+  const maxVal = Math.max(...data.map((d) => d.value || 0), 1);
+
+  const list = document.createElement('div');
+  list.style.cssText = 'display:flex;flex-direction:column;gap:9px;width:100%;';
+
+  data.forEach((item) => {
+    const pct = Math.round(((item.value || 0) / maxVal) * 100);
+    const row = document.createElement('div');
+    row.style.cssText = `display:flex;flex-direction:column;gap:3px;${onBarClick ? 'cursor:pointer;' : ''}`;
+    row.innerHTML = `
+      <div style="display:flex;justify-content:space-between;font-size:12px;">
+        <span style="font-weight:600;color:var(--color-text-primary);">${item.label}</span>
+        <span style="font-weight:700;color:var(--color-text-secondary);">${item.value}</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width:${pct}%;background:${item.color || 'var(--chart-1)'};transition:width 0.3s ease;"></div>
+      </div>
+    `;
+    row.addEventListener('mousemove', (e) => showTooltip(e, `<strong>${item.label}</strong>: ${item.value}`));
+    row.addEventListener('mouseleave', hideTooltip);
+    if (onBarClick) {
+      row.addEventListener('click', () => onBarClick(item));
+    }
+    list.appendChild(row);
+  });
+
+  container.innerHTML = '';
+  container.appendChild(list);
+}
+
+/**
+ * Renders an interactive Multi/Single Series Line + Area Trend Chart.
+ */
+Hub.renderLineChart = function renderLineChart(container, data, seriesConfig, options = {}) {
+  const { height = 175 } = options;
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const width = 380;
+  const pad = { top: 14, right: 14, bottom: 24, left: 28 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+
+  const allValues = [];
+  data.forEach((d) => {
+    seriesConfig.forEach((s) => allValues.push(d[s.key] || 0));
+  });
+  const maxVal = Math.max(...allValues, 1);
+  const minVal = 0;
+
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'display:flex;flex-direction:column;gap:8px;width:100%;';
+
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  svg.style.width = '100%';
+  svg.style.height = `${height}px`;
+
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.top + (plotH / 4) * i;
+    const val = Math.round(maxVal * (1 - i / 4));
+    const line = document.createElementNS(svgNS, 'line');
+    line.setAttribute('x1', pad.left);
+    line.setAttribute('x2', width - pad.right);
+    line.setAttribute('y1', y);
+    line.setAttribute('y2', y);
+    line.setAttribute('stroke', 'var(--chart-grid)');
+    svg.appendChild(line);
+
+    const lbl = document.createElementNS(svgNS, 'text');
+    lbl.setAttribute('x', pad.left - 5);
+    lbl.setAttribute('y', y + 3);
+    lbl.setAttribute('text-anchor', 'end');
+    lbl.setAttribute('fill', 'var(--color-text-tertiary)');
+    lbl.setAttribute('font-size', '9.5');
+    lbl.textContent = val;
+    svg.appendChild(lbl);
+  }
+
+  const stepX = data.length > 1 ? plotW / (data.length - 1) : plotW;
+
+  seriesConfig.forEach((s) => {
+    const pts = data.map((d, idx) => {
+      const x = pad.left + idx * stepX;
+      const y = pad.top + plotH - (((d[s.key] || 0) - minVal) / (maxVal - minVal || 1)) * plotH;
+      return { x, y, raw: d[s.key] || 0, label: d.label };
+    });
+
+    if (s.area) {
+      const areaPath = document.createElementNS(svgNS, 'path');
+      const dStr =
+        `M ${pts[0].x.toFixed(1)} ${(pad.top + plotH).toFixed(1)} ` +
+        pts.map((p) => `L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ') +
+        ` L ${pts[pts.length - 1].x.toFixed(1)} ${(pad.top + plotH).toFixed(1)} Z`;
+      areaPath.setAttribute('d', dStr);
+      areaPath.setAttribute('fill', s.color);
+      areaPath.setAttribute('opacity', '0.14');
+      svg.appendChild(areaPath);
+    }
+
+    const poly = document.createElementNS(svgNS, 'polyline');
+    poly.setAttribute('fill', 'none');
+    poly.setAttribute('stroke', s.color);
+    poly.setAttribute('stroke-width', '2.2');
+    poly.setAttribute('stroke-linejoin', 'round');
+    poly.setAttribute('stroke-linecap', 'round');
+    poly.setAttribute('points', pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '));
+    svg.appendChild(poly);
+
+    pts.forEach((p) => {
+      const dot = document.createElementNS(svgNS, 'circle');
+      dot.setAttribute('cx', p.x);
+      dot.setAttribute('cy', p.y);
+      dot.setAttribute('r', data.length > 15 ? '2.5' : '3.5');
+      dot.setAttribute('fill', s.color);
+      dot.style.cursor = 'pointer';
+      dot.addEventListener('mousemove', (e) => {
+        dot.setAttribute('r', '5');
+        showTooltip(e, `<strong>${p.label}</strong><br>${s.label}: ${p.raw}`);
+      });
+      dot.addEventListener('mouseleave', () => {
+        dot.setAttribute('r', data.length > 15 ? '2.5' : '3.5');
+        hideTooltip();
+      });
+      svg.appendChild(dot);
+    });
+  });
+
+  // X Labels
+  data.forEach((d, idx) => {
+    const labelText = d.shortLabel !== undefined ? d.shortLabel : d.label;
+    if (!labelText) return;
+    const x = pad.left + idx * stepX;
+    const txt = document.createElementNS(svgNS, 'text');
+    txt.setAttribute('x', x);
+    txt.setAttribute('y', height - 6);
+    txt.setAttribute('text-anchor', 'middle');
+    txt.setAttribute('fill', 'var(--color-text-tertiary)');
+    txt.setAttribute('font-size', '9.5');
+    txt.textContent = labelText;
+    svg.appendChild(txt);
+  });
+
+  const legend = document.createElement('div');
+  legend.className = 'chart-legend';
+  seriesConfig.forEach((s) => {
+    const item = document.createElement('span');
+    item.className = 'legend-item';
+    item.innerHTML = `<span class="legend-swatch" style="background:${s.color}"></span><span>${s.label}</span>`;
+    legend.appendChild(item);
+  });
+
+  wrap.appendChild(svg);
+  wrap.appendChild(legend);
+  container.innerHTML = '';
+  container.appendChild(wrap);
+};
+})(window.SmartIMSHub = window.SmartIMSHub || {});
+
+/* === js\components\copilot.js === */
+// ============================================================================
+// SmartIMS IT Operations Hub — Copilot-Style AI Operations Assistant
+// ============================================================================
+
+(function (Hub) {
+Hub.buildMorningSummaryText = function buildMorningSummaryText(data, user) {
+  const ds = data.dailySummary;
+  const sn = data.serviceNow;
+  const p1p2 = sn.incidents.filter((i) => (i.priority.startsWith('P1') || i.priority.startsWith('P2')) && i.state !== 'Resolved' && i.state !== 'Closed');
+
+  return {
+    engineer: user.displayName,
+    yesterdayResolved: ds.yesterday.resolved,
+    yesterdayWorked: ds.yesterday.totalWorked,
+    currentWip: sn.kpis.workInProgress,
+    currentOnHold: sn.kpis.onHold,
+    openP1P2: p1p2,
+    slaBreaches: ds.yesterday.slaBreaches,
+    plannedActivities: ds.today.scheduledChanges,
+    pendingFollowUps: ds.today.followUps,
+    pendingApprovals: ds.today.pendingApprovals,
+    recommendedActions: ds.today.aiRecommendations
+  };
+}
+
+Hub.queryCopilot = function queryCopilot(promptText, ctx) {
+  const q = promptText.toLowerCase().trim();
+  const { data, user } = ctx;
+  const sn = data.serviceNow;
+
+  // 1. Morning / Daily Summary
+  if (q.includes('summary') || q.includes('morning') || q.includes('brief')) {
+    const m = Hub.buildMorningSummaryText(data, user);
+    return {
+      title: `Daily IT Operations Summary — ${m.engineer}`,
+      html: `
+        <div><strong>Engineer:</strong> ${m.engineer} (${user.role})</div>
+        <ol style="margin:8px 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;">
+          <li><strong>Yesterday resolved incidents:</strong> ${m.yesterdayResolved}</li>
+          <li><strong>Yesterday worked incidents:</strong> ${m.yesterdayWorked}</li>
+          <li><strong>Current Work-In-Progress:</strong> ${m.currentWip}</li>
+          <li><strong>Current On-Hold:</strong> ${m.currentOnHold}</li>
+          <li><strong>Open P1/P2 incidents:</strong> ${m.openP1P2.length} (${m.openP1P2.map((i) => i.id).join(', ')})</li>
+          <li><strong>SLA breaches:</strong> ${m.slaBreaches}</li>
+          <li><strong>Today's planned activities:</strong> ${m.plannedActivities.join(' | ')}</li>
+          <li><strong>Pending follow-ups:</strong> ${m.pendingFollowUps.join(' | ')}</li>
+          <li><strong>Pending approvals:</strong> ${m.pendingApprovals.join(' | ')}</li>
+          <li><strong>Recommended actions:</strong> ${m.recommendedActions[0]}</li>
+        </ol>
+      `,
+      action: { label: 'Open Executive Morning Summary View', type: 'morningBrief' }
+    };
+  }
+
+  // 2. Today's Tasks
+  if (q.includes('task') || q.includes('today') || q.includes('plan')) {
+    const t = data.dailySummary.today;
+    return {
+      title: `Today's Priorities for ${user.displayName}`,
+      html: `
+        <strong>High Priority Tickets:</strong>
+        <ul style="margin:4px 0 8px;padding-left:18px;">${t.highPriorityTickets.map((x) => `<li>${x}</li>`).join('')}</ul>
+        <strong>Scheduled Changes:</strong>
+        <ul style="margin:4px 0 0;padding-left:18px;">${t.scheduledChanges.map((x) => `<li>${x}</li>`).join('')}</ul>
+      `
+    };
+  }
+
+  // 3. Pending Tickets / Incidents
+  if (q.includes('pending') || q.includes('incident') || q.includes('ticket') || q.includes('inc') || q.includes('p1') || q.includes('overdue')) {
+    let matches = sn.incidents.filter((i) => i.state !== 'Resolved' && i.state !== 'Closed');
+    if (q.includes('p1')) matches = matches.filter((i) => i.priority.startsWith('P1'));
+    else if (q.includes('overdue') || q.includes('breach')) matches = sn.incidents.filter((i) => i.overdue);
+    else if (q.includes('inc00')) {
+      const term = q.match(/inc\d+/i)?.[0] || '';
+      matches = sn.incidents.filter((i) => i.id.toLowerCase().includes(term));
+    } else if (q.includes('mine') || q.includes('my ')) {
+      matches = matches.filter((i) => i.assignedToMe);
+    }
+    return {
+      title: `Found ${matches.length} Matching ServiceNow Incidents`,
+      html: matches.length
+        ? `<ul style="margin:4px 0;padding-left:18px;">${matches
+            .slice(0, 6)
+            .map((i) => `<li><strong>${i.id}</strong> [${i.priority}] — ${i.shortDescription} <em>(${i.state})</em></li>`)
+            .join('')}</ul>`
+        : 'No matching open incidents found.',
+      action: matches.length ? { label: 'Open in Incident Drill-Down', type: 'incidents', payload: matches } : null
+    };
+  }
+
+  // 4. Knowledge Base Search
+  if (q.includes('kb') || q.includes('runbook') || q.includes('sop') || q.includes('how to') || q.includes('fix') || q.includes('bitlocker') || q.includes('failover')) {
+    const terms = q.replace(/\b(kb|search|find|runbook|sop|article|for|about)\b/g, '').trim().split(/\s+/).filter(Boolean);
+    const kbs = data.knowledgeBase.filter((k) => {
+      if (!terms.length) return true;
+      const hay = `${k.title} ${k.category} ${k.type} ${k.content}`.toLowerCase();
+      return terms.some((t) => hay.includes(t));
+    });
+    return {
+      title: `Knowledge Center Matches (${kbs.length})`,
+      html: kbs.length
+        ? `<ul style="margin:4px 0;padding-left:18px;">${kbs
+            .slice(0, 5)
+            .map((k) => `<li><strong>${k.id}</strong> [${k.category} · ${k.type}] — ${k.title}</li>`)
+            .join('')}</ul>`
+        : 'No matching KB articles found.',
+      action: kbs.length ? { label: `Open ${kbs[0].id}`, type: 'kb', payload: kbs[0] } : null
+    };
+  }
+
+  // 5. Asset Lookup
+  if (q.includes('asset') || q.includes('laptop') || q.includes('snipe') || q.includes('sims-') || q.includes('warranty')) {
+    const terms = q.replace(/\b(asset|lookup|find|check|snipe)\b/g, '').trim().split(/\s+/).filter(Boolean);
+    const items = data.assets.inventoryItems.filter((a) => {
+      if (!terms.length) return true;
+      const hay = `${a.tag} ${a.model} ${a.serial} ${a.assignee} ${a.location} ${a.status}`.toLowerCase();
+      return terms.some((t) => hay.includes(t));
+    });
+    return {
+      title: `Asset Inventory Lookup (${items.length} matches)`,
+      html: `<ul style="margin:4px 0;padding-left:18px;">${(items.length ? items : data.assets.inventoryItems)
+        .slice(0, 5)
+        .map((a) => `<li><strong>${a.tag}</strong> — ${a.model} (${a.location}, ${a.status}, Assigned: ${a.assignee})</li>`)
+        .join('')}</ul>`,
+      action: { label: 'Open Full Asset Inventory', type: 'assets' }
+    };
+  }
+
+  // 6. User Lookup (M365 + VPN)
+  if (q.includes('user') || q.includes('vpn') || q.includes('who') || q.includes('locked') || q.includes('tan') || q.includes('mark') || q.includes('riya')) {
+    const terms = q.replace(/\b(find|user|info|information|about|vpn|account)\b/g, '').trim().split(/\s+/).filter(Boolean);
+    const vpnMatches = data.vpn.users.filter((u) => {
+      if (!terms.length) return u.status === 'Locked' || u.status === 'New';
+      const hay = `${u.username} ${u.fullName} ${u.department} ${u.status} ${u.gateway}`.toLowerCase();
+      return terms.some((t) => hay.includes(t));
+    });
+    const m365Matches = data.m365Admin.recentUsers.filter((u) => {
+      if (!terms.length) return true;
+      const hay = `${u.name} ${u.upn} ${u.location} ${u.status}`.toLowerCase();
+      return terms.some((t) => hay.includes(t));
+    });
+
+    return {
+      title: 'Directory & VPN User Lookup',
+      html: `
+        <div><strong>VPN Matches (${vpnMatches.length}):</strong></div>
+        <ul style="margin:4px 0 8px;padding-left:18px;">${vpnMatches
+          .slice(0, 4)
+          .map((u) => `<li>${u.fullName} (<code>${u.username}</code>) — ${u.status} @ ${u.gateway}</li>`)
+          .join('') || '<li>No VPN match</li>'}</ul>
+        <div><strong>M365 / Entra ID Matches (${m365Matches.length}):</strong></div>
+        <ul style="margin:4px 0 0;padding-left:18px;">${m365Matches
+          .slice(0, 4)
+          .map((u) => `<li>${u.name} (${u.upn}) — ${u.license}, ${u.status}</li>`)
+          .join('') || '<li>No M365 match</li>'}</ul>
+      `
+    };
+  }
+
+  // Default helpful response
+  return {
+    title: 'SmartIMS IT Copilot',
+    html: `I can search live dashboard context for you. Try asking:<br>
+      • <em>"Generate daily summary"</em><br>
+      • <em>"Show pending P1/P2 incidents"</em><br>
+      • <em>"Search KBs for VPN failover"</em><br>
+      • <em>"Find user mark.jenkins"</em><br>
+      • <em>"Asset lookup Singapore"</em>`
+  };
+};
+})(window.SmartIMSHub = window.SmartIMSHub || {});
+
+/* === js\components\modals.js === */
+// ============================================================================
+// SmartIMS IT Operations Hub — Modals (Drill-Down, KB, Morning Brief, Pins, SSO)
+// ============================================================================
+(function (Hub) {
+const { ENTERPRISE_URLS, DEFAULT_QUICK_ACCESS_TILES, RBAC_ROLES, renderDonutChart, buildMorningSummaryText } = Hub;
+
+Hub.showModal = function showModal({ title, bodyHtml, footerHtml = '', onMount = null }) {
+  const backdrop = document.getElementById('modal-backdrop');
+  const titleEl = document.getElementById('modal-title');
+  const bodyEl = document.getElementById('modal-body');
+  const footerEl = document.getElementById('modal-footer');
+
+  titleEl.textContent = title;
+  bodyEl.innerHTML = bodyHtml;
+  footerEl.innerHTML = footerHtml || `<button class="fluent-btn" id="modal-close-default">Close</button>`;
+
+  backdrop.classList.add('open');
+
+  const close = () => backdrop.classList.remove('open');
+  const defBtn = footerEl.querySelector('#modal-close-default');
+  if (defBtn) defBtn.addEventListener('click', close);
+
+  if (onMount) onMount({ bodyEl, footerEl, close });
+}
+
+Hub.openIncidentDrilldownModal = function openIncidentDrilldownModal(title, incidents) {
+  Hub.showModal({
+    title: `${title} (${incidents.length})`,
+    bodyHtml: `
+      <div class="widget-filter-bar">
+        <input class="fluent-input" id="modal-inc-search" type="search" placeholder="Filter incidents by ID, description, assignee, priority...">
+      </div>
+      <div class="table-wrap">
+        <table class="fluent-table">
+          <thead>
+            <tr>
+              <th>Incident ID</th>
+              <th>Priority</th>
+              <th>State</th>
+              <th>Category</th>
+              <th>Short Description</th>
+              <th>Assigned To</th>
+              <th>SLA Status</th>
+            </tr>
+          </thead>
+          <tbody id="modal-inc-tbody"></tbody>
+        </table>
+      </div>
+    `,
+    footerHtml: `
+      <a class="fluent-btn fluent-btn-primary" href="${ENTERPRISE_URLS.serviceNow}" target="_blank" rel="noopener">Open ServiceNow Portal</a>
+      <button class="fluent-btn" id="modal-close-default">Close</button>
+    `,
+    onMount({ bodyEl }) {
+      const tbody = bodyEl.querySelector('#modal-inc-tbody');
+      const search = bodyEl.querySelector('#modal-inc-search');
+
+      function draw(q = '') {
+        const term = q.toLowerCase().trim();
+        const list = incidents.filter((i) =>
+          !term ||
+          `${i.id} ${i.shortDescription} ${i.priority} ${i.state} ${i.category} ${i.assignedTo} ${i.slaStatus}`.toLowerCase().includes(term)
+        );
+        tbody.innerHTML = list.length
+          ? list
+              .map(
+                (i) => `
+            <tr>
+              <td><a href="${ENTERPRISE_URLS.serviceNow}" target="_blank" rel="noopener"><strong>${i.id}</strong></a></td>
+              <td><span class="badge ${i.priority.startsWith('P1') ? 'badge-danger' : i.priority.startsWith('P2') ? 'badge-warning' : 'badge-info'}">${i.priority}</span></td>
+              <td>${i.state}</td>
+              <td>${i.category}</td>
+              <td style="white-space:normal;min-width:240px;">${i.shortDescription}</td>
+              <td>${i.assignedTo}</td>
+              <td><span class="badge ${i.overdue || i.slaStatus.includes('Breach') ? 'badge-danger' : i.slaStatus.includes('Risk') ? 'badge-warning' : 'badge-success'}">${i.slaStatus}</span></td>
+            </tr>
+          `
+              )
+              .join('')
+          : `<tr><td colspan="7" style="text-align:center;color:var(--color-text-tertiary);">No incidents match your filter.</td></tr>`;
+      }
+
+      search.addEventListener('input', (e) => draw(e.target.value));
+      draw();
+    }
+  });
+}
+
+Hub.openKbArticleModal = function openKbArticleModal(article) {
+  Hub.showModal({
+    title: `${article.id}: ${article.title}`,
+    bodyHtml: `
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="badge badge-info">${article.type}</span>
+        <span class="badge badge-purple">${article.category}</span>
+        <span class="badge badge-neutral">Author: ${article.author}</span>
+        <span class="badge badge-neutral">Updated: ${article.updated}</span>
+        <span class="badge badge-neutral">Views: ${article.views}</span>
+      </div>
+      <div style="background:var(--color-bg-surface-secondary);border:1px solid var(--color-border-subtle);border-radius:var(--radius-md);padding:16px;white-space:pre-line;line-height:1.65;font-size:13.5px;">
+${article.content}
+      </div>
+    `
+  });
+}
+
+Hub.openAssetInventoryModal = function openAssetInventoryModal(items) {
+  Hub.showModal({
+    title: 'SmartIMS Asset Inventory (Snipe-IT & SharePoint Sync)',
+    bodyHtml: `
+      <div class="widget-filter-bar">
+        <input class="fluent-input" id="modal-asset-search" type="search" placeholder="Search asset tag, model, serial, assignee, location...">
+      </div>
+      <div class="table-wrap">
+        <table class="fluent-table">
+          <thead>
+            <tr><th>Asset Tag</th><th>Model</th><th>Serial</th><th>Assignee</th><th>Location</th><th>Status</th><th>Warranty End</th></tr>
+          </thead>
+          <tbody id="modal-asset-tbody"></tbody>
+        </table>
+      </div>
+    `,
+    footerHtml: `
+      <a class="fluent-btn fluent-btn-primary" href="${ENTERPRISE_URLS.snipeIt}" target="_blank" rel="noopener">Open Snipe-IT Tool</a>
+      <button class="fluent-btn" id="modal-close-default">Close</button>
+    `,
+    onMount({ bodyEl }) {
+      const tbody = bodyEl.querySelector('#modal-asset-tbody');
+      const input = bodyEl.querySelector('#modal-asset-search');
+      const draw = (q = '') => {
+        const term = q.toLowerCase().trim();
+        const rows = items.filter((a) => !term || `${a.tag} ${a.model} ${a.serial} ${a.assignee} ${a.location} ${a.status}`.toLowerCase().includes(term));
+        tbody.innerHTML = rows
+          .map(
+            (a) => `
+          <tr>
+            <td><strong>${a.tag}</strong></td>
+            <td>${a.model}</td>
+            <td><code>${a.serial}</code></td>
+            <td>${a.assignee}</td>
+            <td>${a.location}</td>
+            <td><span class="badge ${a.status === 'Available' ? 'badge-warning' : 'badge-success'}">${a.status}</span></td>
+            <td>${a.warrantyEnd}</td>
+          </tr>
+        `
+          )
+          .join('');
+      };
+      input.addEventListener('input', (e) => draw(e.target.value));
+      draw();
+    }
+  });
+}
+
+Hub.openMorningBriefModal = function openMorningBriefModal(data, user, onToast) {
+  const m = buildMorningSummaryText(data, user);
+  Hub.showModal({
+    title: `Morning Executive IT Operations Summary — ${m.engineer}`,
+    bodyHtml: `
+      <div class="kpi-grid">
+        <div class="kpi-card tone-success"><span class="kpi-label">1. Yesterday Resolved</span><div class="kpi-value-row"><span class="kpi-value">${m.yesterdayResolved}</span></div></div>
+        <div class="kpi-card tone-brand"><span class="kpi-label">2. Yesterday Worked</span><div class="kpi-value-row"><span class="kpi-value">${m.yesterdayWorked}</span></div></div>
+        <div class="kpi-card tone-brand"><span class="kpi-label">3. Current WIP</span><div class="kpi-value-row"><span class="kpi-value">${m.currentWip}</span></div></div>
+        <div class="kpi-card tone-warning"><span class="kpi-label">4. Current On-Hold</span><div class="kpi-value-row"><span class="kpi-value">${m.currentOnHold}</span></div></div>
+        <div class="kpi-card tone-danger"><span class="kpi-label">5. Open P1/P2</span><div class="kpi-value-row"><span class="kpi-value">${m.openP1P2.length}</span></div></div>
+        <div class="kpi-card tone-danger"><span class="kpi-label">6. SLA Breaches</span><div class="kpi-value-row"><span class="kpi-value">${m.slaBreaches}</span></div></div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-panel">
+          <div class="chart-panel-header"><span class="chart-panel-title">Incident Load Snapshot</span></div>
+          <div class="chart-container" id="morning-brief-chart"></div>
+        </div>
+        <div class="summary-box">
+          <h4>7. Today's Planned Activities</h4>
+          <ul class="ai-rec-list">${m.plannedActivities.map((x) => `<li>${x}</li>`).join('')}</ul>
+          <h4 style="margin-top:10px;">8. Pending Follow-Ups</h4>
+          <ul class="ai-rec-list">${m.pendingFollowUps.map((x) => `<li>${x}</li>`).join('')}</ul>
+        </div>
+      </div>
+
+      <div class="summary-cols">
+        <div class="summary-box">
+          <h4>9. Pending Approvals</h4>
+          <ul class="ai-rec-list">${m.pendingApprovals.map((x) => `<li>${x}</li>`).join('')}</ul>
+        </div>
+        <div class="summary-highlight-banner">
+          <strong>10. Recommended Actions for Today</strong>
+          <ul class="ai-rec-list">${m.recommendedActions.map((x) => `<li>${x}</li>`).join('')}</ul>
+        </div>
+      </div>
+    `,
+    footerHtml: `
+      <button class="fluent-btn fluent-btn-primary" id="btn-copy-morning-brief">Copy Markdown Summary</button>
+      <button class="fluent-btn" id="modal-close-default">Close</button>
+    `,
+    onMount({ bodyEl, footerEl }) {
+      renderDonutChart(
+        bodyEl.querySelector('#morning-brief-chart'),
+        [
+          { label: 'Yesterday Resolved', value: m.yesterdayResolved, color: 'var(--chart-5)' },
+          { label: 'Work In Progress', value: m.currentWip, color: 'var(--chart-1)' },
+          { label: 'On Hold', value: m.currentOnHold, color: 'var(--chart-4)' },
+          { label: 'SLA Breaches', value: m.slaBreaches, color: 'var(--chart-6)' }
+        ],
+        { centerLabel: 'Ops' }
+      );
+
+      footerEl.querySelector('#btn-copy-morning-brief').addEventListener('click', () => {
+        const md = [
+          `# Daily IT Operations Summary — ${m.engineer}`,
+          `1. Yesterday resolved incidents: ${m.yesterdayResolved}`,
+          `2. Yesterday worked incidents: ${m.yesterdayWorked}`,
+          `3. Current Work-In-Progress: ${m.currentWip}`,
+          `4. Current On-Hold: ${m.currentOnHold}`,
+          `5. Open P1/P2 incidents: ${m.openP1P2.length} (${m.openP1P2.map((i) => i.id).join(', ')})`,
+          `6. SLA breaches: ${m.slaBreaches}`,
+          `7. Today's planned activities:\n   - ${m.plannedActivities.join('\n   - ')}`,
+          `8. Pending follow-ups:\n   - ${m.pendingFollowUps.join('\n   - ')}`,
+          `9. Pending approvals:\n   - ${m.pendingApprovals.join('\n   - ')}`,
+          `10. Recommended actions:\n   - ${m.recommendedActions.join('\n   - ')}`
+        ].join('\n');
+        navigator.clipboard?.writeText(md);
+        onToast('Copied 10-point Morning Summary to clipboard');
+      });
+    }
+  });
+}
+
+Hub.openPinEditorModal = function openPinEditorModal(pinnedLinks, onSave) {
+  let draft = [...pinnedLinks];
+  Hub.showModal({
+    title: 'Customize Quick Access Pinned Links',
+    bodyHtml: `
+      <div class="form-grid" style="align-items:end;">
+        <div class="form-field"><label>Link Name</label><input class="fluent-input" id="pin-new-title" placeholder="e.g. Grafana Monitor"></div>
+        <div class="form-field"><label>URL</label><input class="fluent-input" id="pin-new-url" placeholder="https://..."></div>
+        <div class="form-field"><label>Subtitle</label><input class="fluent-input" id="pin-new-sub" placeholder="Infra Metrics"></div>
+        <button class="fluent-btn fluent-btn-primary" id="pin-add-btn">Add Pinned Tile</button>
+      </div>
+      <div id="pin-list-wrap" style="display:flex;flex-direction:column;gap:8px;"></div>
+    `,
+    footerHtml: `
+      <button class="fluent-btn" id="pin-reset-btn">Reset Defaults</button>
+      <button class="fluent-btn fluent-btn-primary" id="pin-save-btn">Save Changes</button>
+    `,
+    onMount({ bodyEl, footerEl, close }) {
+      const listWrap = bodyEl.querySelector('#pin-list-wrap');
+      const renderList = () => {
+        listWrap.innerHTML = draft
+          .map(
+            (item, idx) => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:1px solid var(--color-border-subtle);border-radius:var(--radius-md);background:var(--color-bg-surface-secondary);">
+            <div><strong>${item.title}</strong> <span style="font-size:11.5px;color:var(--color-text-tertiary);">(${item.url})</span></div>
+            <button class="fluent-btn fluent-btn-sm" data-rm-pin="${idx}">Remove</button>
+          </div>
+        `
+          )
+          .join('');
+        listWrap.querySelectorAll('[data-rm-pin]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            draft.splice(Number(btn.dataset.rmPin), 1);
+            renderList();
+          });
+        });
+      };
+
+      bodyEl.querySelector('#pin-add-btn').addEventListener('click', () => {
+        const title = bodyEl.querySelector('#pin-new-title').value.trim();
+        const url = bodyEl.querySelector('#pin-new-url').value.trim();
+        const sub = bodyEl.querySelector('#pin-new-sub').value.trim() || 'Custom Link';
+        if (!title || !url) return;
+        draft.push({
+          id: `custom-${Date.now()}`,
+          title,
+          url: url.startsWith('http') ? url : `https://${url}`,
+          sub,
+          short: title.slice(0, 2).toUpperCase(),
+          color: '#0f6cbd'
+        });
+        bodyEl.querySelector('#pin-new-title').value = '';
+        bodyEl.querySelector('#pin-new-url').value = '';
+        bodyEl.querySelector('#pin-new-sub').value = '';
+        renderList();
+      });
+
+      footerEl.querySelector('#pin-reset-btn').addEventListener('click', () => {
+        draft = [...DEFAULT_QUICK_ACCESS_TILES];
+        renderList();
+      });
+      footerEl.querySelector('#pin-save-btn').addEventListener('click', () => {
+        onSave(draft);
+        close();
+      });
+      renderList();
+    }
+  });
+}
+
+Hub.openSettingsModal = function openSettingsModal({ user, integrations, weatherCity, showWeather, onSave }) {
+  Hub.showModal({
+    title: 'M365 SSO, RBAC & Enterprise Data Source Integrations',
+    bodyHtml: `
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Logged-in Engineer Name (M365 SSO)</label>
+          <input class="fluent-input" id="cfg-user-name" value="${user.displayName}">
+        </div>
+        <div class="form-field">
+          <label>M365 UPN / Email</label>
+          <input class="fluent-input" id="cfg-user-email" value="${user.email}">
+        </div>
+        <div class="form-field">
+          <label>RBAC Role</label>
+          <select class="fluent-select" id="cfg-user-role">
+            ${Object.keys(RBAC_ROLES)
+              .map((r) => `<option value="${r}" ${user.role === r ? 'selected' : ''}>${r}</option>`)
+              .join('')}
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Weather Widget</label>
+          <select class="fluent-select" id="cfg-weather-mode">
+            <option value="on-Hyderabad, IN" ${showWeather && weatherCity.includes('Hyderabad') ? 'selected' : ''}>Show — Hyderabad, IN</option>
+            <option value="on-Singapore" ${showWeather && weatherCity.includes('Singapore') ? 'selected' : ''}>Show — Singapore</option>
+            <option value="off" ${!showWeather ? 'selected' : ''}>Hidden</option>
+          </select>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--color-border-subtle);width:100%;">
+      <div style="font-weight:700;font-size:13px;">Live API Connectors (Optional — Hybrid fallback active when blank)</div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Entra ID / MSAL Client ID</label>
+          <input class="fluent-input" id="cfg-msal-client" value="${integrations.msalClientId || ''}" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+        </div>
+        <div class="form-field">
+          <label>Entra Tenant ID</label>
+          <input class="fluent-input" id="cfg-msal-tenant" value="${integrations.msalTenantId || ''}">
+        </div>
+        <div class="form-field">
+          <label>ServiceNow Instance URL</label>
+          <input class="fluent-input" id="cfg-snow-url" value="${integrations.serviceNowUrl || ''}">
+        </div>
+        <div class="form-field">
+          <label>ServiceNow Bearer Token</label>
+          <input class="fluent-input" id="cfg-snow-token" type="password" value="${integrations.serviceNowToken || ''}" placeholder="Optional OAuth token">
+        </div>
+        <div class="form-field">
+          <label>JumpCloud API Key</label>
+          <input class="fluent-input" id="cfg-jc-key" type="password" value="${integrations.jumpCloudApiKey || ''}" placeholder="Optional x-api-key">
+        </div>
+        <div class="form-field">
+          <label>Snipe-IT API Token</label>
+          <input class="fluent-input" id="cfg-snipe-token" type="password" value="${integrations.snipeItToken || ''}" placeholder="Optional Personal Access Token">
+        </div>
+      </div>
+    `,
+    footerHtml: `
+      <button class="fluent-btn" id="modal-close-default">Cancel</button>
+      <button class="fluent-btn fluent-btn-primary" id="cfg-save-btn">Save & Refresh Hub</button>
+    `,
+    onMount({ bodyEl, footerEl, close }) {
+      footerEl.querySelector('#cfg-save-btn').addEventListener('click', () => {
+        const name = bodyEl.querySelector('#cfg-user-name').value.trim() || user.displayName;
+        const email = bodyEl.querySelector('#cfg-user-email').value.trim() || user.email;
+        const role = bodyEl.querySelector('#cfg-user-role').value;
+        const wVal = bodyEl.querySelector('#cfg-weather-mode').value;
+        const initials = name
+          .split(/\s+/)
+          .map((p) => p[0])
+          .join('')
+          .slice(0, 2)
+          .toUpperCase();
+
+        onSave({
+          user: { ...user, displayName: name, email, role, initials },
+          showWeather: wVal !== 'off',
+          weatherCity: wVal.startsWith('on-') ? wVal.slice(3) : weatherCity,
+          integrations: {
+            ...integrations,
+            msalClientId: bodyEl.querySelector('#cfg-msal-client').value.trim(),
+            msalTenantId: bodyEl.querySelector('#cfg-msal-tenant').value.trim(),
+            serviceNowUrl: bodyEl.querySelector('#cfg-snow-url').value.trim(),
+            serviceNowToken: bodyEl.querySelector('#cfg-snow-token').value.trim(),
+            jumpCloudApiKey: bodyEl.querySelector('#cfg-jc-key').value.trim(),
+            snipeItToken: bodyEl.querySelector('#cfg-snipe-token').value.trim()
+          }
+        });
+        close();
+      });
+    }
+  });
+};
+})(window.SmartIMSHub = window.SmartIMSHub || {});
+
+/* === js\components\widgets.js === */
+// ============================================================================
+// SmartIMS IT Operations Hub — Extensible Widget Registry & All 11 Widgets
+// ============================================================================
+(function (Hub) {
+const {
+  icon,
+  renderDonutChart,
+  renderBarChart,
+  renderHorizontalBarChart,
+  renderLineChart,
+  ENTERPRISE_URLS,
+  M365_ADMIN_TILES,
+  RBAC_ROLES
+} = Hub;
+
+// Extensible Widget Registry: supports future widget additions via registerWidget()
+const WidgetRegistry = (Hub.WidgetRegistry = []);
+
+function registerWidget(widgetDef) {
+  const existingIdx = WidgetRegistry.findIndex((w) => w.id === widgetDef.id);
+  if (existingIdx >= 0) {
+    WidgetRegistry[existingIdx] = widgetDef;
+  } else {
+    WidgetRegistry.push(widgetDef);
+  }
+}
+Hub.registerWidget = registerWidget;
+
+function createWidgetShell({ id, title, subtitle, iconName, spanClass, badgeHtml = '', actionsHtml = '' }) {
+  const card = document.createElement('section');
+  card.className = `widget-card ${spanClass || 'col-span-6'}`;
+  card.dataset.widgetId = id;
+  card.innerHTML = `
+    <div class="widget-header">
+      <div class="widget-title-wrap">
+        <div class="widget-icon-box">${icon(iconName)}</div>
+        <div>
+          <h2 class="widget-title">${title}</h2>
+          ${subtitle ? `<div class="widget-subtitle">${subtitle}</div>` : ''}
+        </div>
+      </div>
+      <div class="widget-actions">
+        ${badgeHtml}
+        ${actionsHtml}
+      </div>
+    </div>
+    <div class="widget-body" id="widget-body-${id}"></div>
+  `;
+  return card;
+}
+
+function statusBadge(text) {
+  const lower = String(text).toLowerCase();
+  if (lower.includes('critical') || lower.includes('p1') || lower.includes('breach') || lower.includes('locked') || lower.includes('not approved') || lower.includes('disabled')) {
+    return `<span class="badge badge-danger">${text}</span>`;
+  }
+  if (lower.includes('high') || lower.includes('p2') || lower.includes('hold') || lower.includes('risk') || lower.includes('suspended') || lower.includes('inactive')) {
+    return `<span class="badge badge-warning">${text}</span>`;
+  }
+  if (lower.includes('resolved') || lower.includes('active') || lower.includes('approved') || lower.includes('met') || lower.includes('healthy')) {
+    return `<span class="badge badge-success">${text}</span>`;
+  }
+  return `<span class="badge badge-info">${text}</span>`;
+}
+
+// ============================================================================
+// WIDGET 1: ServiceNow Incident Dashboard
+// ============================================================================
+registerWidget({
+  id: 'servicenow',
+  category: 'incidents',
+  title: 'ServiceNow Incident Dashboard',
+  subtitle: 'Live ITSM KPIs, distributions, 30-day trends & ticket drill-down',
+  iconName: 'incident',
+  spanClass: 'col-span-12',
+  render(ctx) {
+    const { data, actions, sourceStatus } = ctx;
+    const sn = data.serviceNow;
+    const card = createWidgetShell({
+      id: 'servicenow',
+      title: 'ServiceNow Incident Dashboard',
+      subtitle: 'Click any KPI card, slice, or bar to drill down into tickets',
+      iconName: 'incident',
+      spanClass: 'col-span-12',
+      badgeHtml: `<span class="badge ${sourceStatus.servicenow.live ? 'badge-success' : 'badge-info'}">${sourceStatus.servicenow.status}</span>`,
+      actionsHtml: `
+        <button class="fluent-btn fluent-btn-sm" data-snow-drill="all">View All Tickets</button>
+        <a class="fluent-btn fluent-btn-sm" href="${ENTERPRISE_URLS.serviceNow}" target="_blank" rel="noopener">Open ServiceNow ${icon('external')}</a>
+      `
+    });
+
+    const body = card.querySelector('.widget-body');
+    const kpiHtml = `
+      <div class="kpi-grid kpi-grid-6">
+        <div class="kpi-card clickable tone-brand" data-drill-filter="wip">
+          <span class="kpi-label">Work In Progress (Overall)</span>
+          <div class="kpi-value-row"><span class="kpi-value">${sn.kpis.workInProgress}</span><span class="kpi-trend badge badge-info">Active</span></div>
+        </div>
+        <div class="kpi-card clickable tone-warning" data-drill-filter="hold">
+          <span class="kpi-label">On Hold (Overall)</span>
+          <div class="kpi-value-row"><span class="kpi-value">${sn.kpis.onHold}</span><span class="kpi-trend badge badge-warning">Paused</span></div>
+        </div>
+        <div class="kpi-card clickable tone-purple" data-drill-filter="mine">
+          <span class="kpi-label">Assigned To Me</span>
+          <div class="kpi-value-row"><span class="kpi-value">${sn.kpis.assignedToMe}</span><span class="kpi-trend badge badge-purple">My Queue</span></div>
+        </div>
+        <div class="kpi-card clickable tone-brand" data-drill-filter="monthAssigned">
+          <span class="kpi-label">Assigned (This Month)</span>
+          <div class="kpi-value-row"><span class="kpi-value">${sn.kpis.assignedThisMonth}</span><span class="kpi-trend">Dec MTD</span></div>
+        </div>
+        <div class="kpi-card clickable tone-success" data-drill-filter="monthResolved">
+          <span class="kpi-label">Resolved (This Month)</span>
+          <div class="kpi-value-row"><span class="kpi-value">${sn.kpis.resolvedThisMonth}</span><span class="kpi-trend badge badge-success">80.6%</span></div>
+        </div>
+        <div class="kpi-card clickable tone-danger" data-drill-filter="overdue">
+          <span class="kpi-label">Overdue Incidents</span>
+          <div class="kpi-value-row"><span class="kpi-value">${sn.kpis.overdue}</span><span class="kpi-trend badge badge-danger">SLA Alert</span></div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">Incident Status Distribution</span>
+            <span class="chart-panel-hint">Click slice to drill down</span>
+          </div>
+          <div class="chart-container" id="snow-pie"></div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">Monthly Resolved Incidents</span>
+            <span class="chart-panel-hint">Last 6 months</span>
+          </div>
+          <div class="chart-container" id="snow-monthly-bar"></div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">Incident Trend (Last 30 Days)</span>
+            <span class="chart-panel-hint">Opened vs Resolved</span>
+          </div>
+          <div class="chart-container" id="snow-trend-line"></div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">Top Categories</span>
+            <span class="chart-panel-hint">Click category to filter</span>
+          </div>
+          <div class="chart-container" id="snow-top-cats"></div>
+        </div>
+      </div>
+    `;
+    body.innerHTML = kpiHtml;
+
+    // Bind KPI & header drilldowns
+    body.querySelectorAll('[data-drill-filter]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const key = el.dataset.drillFilter;
+        const map = {
+          wip: { title: 'Work In Progress Incidents', fn: (i) => i.state === 'Work in Progress' },
+          hold: { title: 'On Hold Incidents', fn: (i) => i.state === 'On Hold' },
+          mine: { title: `Assigned To ${ctx.user.displayName}`, fn: (i) => i.assignedToMe },
+          monthAssigned: { title: 'Assigned Incidents (This Month)', fn: () => true },
+          monthResolved: { title: 'Resolved Incidents (This Month)', fn: (i) => i.state === 'Resolved' || i.state === 'Closed' },
+          overdue: { title: 'Overdue / SLA Breached Incidents', fn: (i) => i.overdue }
+        };
+        const rule = map[key] || { title: 'All Incidents', fn: () => true };
+        actions.openIncidentDrilldown(rule.title, sn.incidents.filter(rule.fn));
+      });
+    });
+
+    card.querySelector('[data-snow-drill="all"]').addEventListener('click', () => {
+      actions.openIncidentDrilldown('All ServiceNow Incidents', sn.incidents);
+    });
+
+    // Render 4 Charts
+    renderDonutChart(body.querySelector('#snow-pie'), sn.statusDistribution, {
+      centerLabel: 'Tickets',
+      onSliceClick: (item) => {
+        const filtered = sn.incidents.filter((i) => !item.filter?.state || i.state === item.filter.state);
+        actions.openIncidentDrilldown(`Status: ${item.label}`, filtered.length ? filtered : sn.incidents);
+      }
+    });
+
+    renderBarChart(body.querySelector('#snow-monthly-bar'), sn.monthlyResolved, {
+      color: 'var(--chart-1)',
+      onBarClick: (item) => {
+        actions.openIncidentDrilldown(`Resolved in ${item.label} 2026`, sn.incidents.filter((i) => i.state === 'Resolved' || i.state === 'Closed'));
+      }
+    });
+
+    renderLineChart(body.querySelector('#snow-trend-line'), sn.trend30Days, [
+      { key: 'opened', label: 'Opened', color: 'var(--chart-4)', area: true },
+      { key: 'resolved', label: 'Resolved', color: 'var(--chart-5)', area: false }
+    ]);
+
+    renderHorizontalBarChart(body.querySelector('#snow-top-cats'), sn.topCategories, {
+      onBarClick: (item) => {
+        const filtered = sn.incidents.filter((i) => i.category.toLowerCase() === item.label.toLowerCase());
+        actions.openIncidentDrilldown(`Category: ${item.label}`, filtered.length ? filtered : sn.incidents);
+      }
+    });
+
+    return card;
+  }
+});
+
+// ============================================================================
+// WIDGET 2: Knowledge Center
+// ============================================================================
+registerWidget({
+  id: 'knowledge',
+  category: 'knowledge',
+  title: 'Knowledge Center',
+  subtitle: 'KB Articles, Runbooks, SOP Documents & Troubleshooting Guides',
+  iconName: 'book',
+  spanClass: 'col-span-6',
+  render(ctx) {
+    const { data, state, actions } = ctx;
+    const categories = ['All', 'Microsoft 365', 'Azure', 'Windows', 'VPN', 'ServiceNow', 'Security', 'SharePoint', 'JumpCloud'];
+
+    const card = createWidgetShell({
+      id: 'knowledge',
+      title: 'Knowledge Center',
+      subtitle: 'KB Articles, Runbooks, SOPs & Troubleshooting Guides',
+      iconName: 'book',
+      spanClass: 'col-span-6',
+      badgeHtml: `<span class="badge badge-info">${data.knowledgeBase.length} Docs</span>`
+    });
+
+    const body = card.querySelector('.widget-body');
+    body.innerHTML = `
+      <div class="widget-filter-bar">
+        <input class="fluent-input" id="kb-search" type="search" placeholder="Search KB, Runbooks, SOPs..." value="${state.kbSearch || ''}">
+        <select class="fluent-select" id="kb-category">
+          ${categories.map((c) => `<option value="${c}" ${state.kbCategory === c ? 'selected' : ''}>${c}</option>`).join('')}
+        </select>
+      </div>
+      <div class="kb-layout">
+        <div class="kb-list" id="kb-results"></div>
+        <div class="kb-side-box">
+          <div class="mini-list-card">
+            <div class="mini-list-title">★ Favorite Articles</div>
+            <div id="kb-favorites"></div>
+          </div>
+          <div class="mini-list-card">
+            <div class="mini-list-title">🕒 Recently Viewed</div>
+            <div id="kb-recent"></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const resultsEl = body.querySelector('#kb-results');
+    const favEl = body.querySelector('#kb-favorites');
+    const recEl = body.querySelector('#kb-recent');
+    const searchInput = body.querySelector('#kb-search');
+    const catSelect = body.querySelector('#kb-category');
+
+    function renderKbLists() {
+      const q = (state.kbSearch || '').toLowerCase().trim();
+      const cat = state.kbCategory || 'All';
+
+      const filtered = data.knowledgeBase.filter((kb) => {
+        const matchCat = cat === 'All' || kb.category === cat;
+        const matchQ =
+          !q ||
+          kb.title.toLowerCase().includes(q) ||
+          kb.type.toLowerCase().includes(q) ||
+          kb.category.toLowerCase().includes(q) ||
+          kb.id.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      resultsEl.innerHTML = filtered.length
+        ? ''
+        : `<div style="color:var(--color-text-tertiary);padding:14px;">No matching KB articles or SOPs found.</div>`;
+
+      filtered.forEach((kb) => {
+        const isFav = state.kbFavorites.includes(kb.id);
+        const item = document.createElement('div');
+        item.className = 'kb-item';
+        item.innerHTML = `
+          <div class="kb-item-top">
+            <span class="kb-title">${kb.title}</span>
+            <button class="star-btn ${isFav ? 'starred' : ''}" title="Toggle Favorite">${isFav ? '★' : '☆'}</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--color-text-tertiary);">
+            <span class="badge badge-neutral">${kb.id}</span>
+            <span class="badge badge-info">${kb.type}</span>
+            <span class="badge badge-purple">${kb.category}</span>
+            <span>Updated ${kb.updated}</span>
+          </div>
+        `;
+        item.querySelector('.star-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          actions.toggleKbFavorite(kb.id);
+          renderKbLists();
+        });
+        item.addEventListener('click', () => {
+          actions.openKbArticle(kb);
+          renderKbLists();
+        });
+        resultsEl.appendChild(item);
+      });
+
+      const favItems = data.knowledgeBase.filter((k) => state.kbFavorites.includes(k.id));
+      favEl.innerHTML = favItems.length ? '' : `<div style="font-size:12px;color:var(--color-text-tertiary);">Click ☆ to pin favorites.</div>`;
+      favItems.forEach((k) => {
+        const r = document.createElement('div');
+        r.className = 'mini-link-row';
+        r.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${k.title}</span><span class="badge badge-neutral">${k.category}</span>`;
+        r.addEventListener('click', () => actions.openKbArticle(k));
+        favEl.appendChild(r);
+      });
+
+      const recItems = state.kbRecent
+        .map((id) => data.knowledgeBase.find((k) => k.id === id))
+        .filter(Boolean);
+      recEl.innerHTML = recItems.length ? '' : `<div style="font-size:12px;color:var(--color-text-tertiary);">No articles opened yet.</div>`;
+      recItems.forEach((k) => {
+        const r = document.createElement('div');
+        r.className = 'mini-link-row';
+        r.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${k.title}</span><span class="badge badge-neutral">${k.id}</span>`;
+        r.addEventListener('click', () => actions.openKbArticle(k));
+        recEl.appendChild(r);
+      });
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      state.kbSearch = e.target.value;
+      renderKbLists();
+    });
+    catSelect.addEventListener('change', (e) => {
+      state.kbCategory = e.target.value;
+      renderKbLists();
+    });
+
+    renderKbLists();
+    return card;
+  }
+});
+
+// ============================================================================
+// WIDGET 3: M365 & Azure Admin Center
+// ============================================================================
+registerWidget({
+  id: 'm365-admin',
+  category: 'identity',
+  title: 'M365 & Azure Admin Center',
+  subtitle: 'Microsoft 365 Portals, SmartIMS Directory Health & License Usage',
+  iconName: 'cloud',
+  spanClass: 'col-span-6',
+  render(ctx) {
+    const { data, sourceStatus } = ctx;
+    const m = data.m365Admin;
+    const card = createWidgetShell({
+      id: 'm365-admin',
+      title: 'M365 & Azure Admin Center',
+      subtitle: 'Quick launch admin portals & Entra ID / License overview',
+      iconName: 'cloud',
+      spanClass: 'col-span-6',
+      badgeHtml: `<span class="badge badge-info">${sourceStatus.graph.status}</span>`
+    });
+
+    const body = card.querySelector('.widget-body');
+    body.innerHTML = `
+      <div class="kpi-grid">
+        <div class="kpi-card tone-brand">
+          <span class="kpi-label">Total Users</span>
+          <div class="kpi-value-row"><span class="kpi-value">${m.metrics.totalUsers}</span><span class="kpi-trend badge badge-info">+${m.metrics.newUsers30d} New</span></div>
+        </div>
+        <div class="kpi-card tone-success">
+          <span class="kpi-label">Active Users</span>
+          <div class="kpi-value-row"><span class="kpi-value">${m.metrics.activeUsers}</span><span class="kpi-trend badge badge-success">SmartIMS</span></div>
+        </div>
+        <div class="kpi-card tone-purple">
+          <span class="kpi-label">Licensed Users</span>
+          <div class="kpi-value-row"><span class="kpi-value">${m.metrics.licensedUsers}</span><span class="kpi-trend">89.6%</span></div>
+        </div>
+        <div class="kpi-card tone-danger">
+          <span class="kpi-label">Disabled Users</span>
+          <div class="kpi-value-row"><span class="kpi-value">${m.metrics.disabledUsers}</span><span class="kpi-trend badge badge-danger">Offboarded</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="mini-list-title">Admin Center Quick Launch</div>
+        <div class="tile-grid">
+          ${M365_ADMIN_TILES.map(
+            (t) => `
+            <a class="fluent-tile" href="${t.url}" target="_blank" rel="noopener">
+              <span class="tile-icon" style="background:${t.color};">${t.short}</span>
+              <span class="tile-text">
+                <span class="tile-title">${t.title}</span>
+                <span class="tile-sub">Open Portal</span>
+              </span>
+            </a>
+          `
+          ).join('')}
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <div class="chart-panel-header">
+          <span class="chart-panel-title">Microsoft 365 License Overview</span>
+          <span class="chart-panel-hint">Assigned / Purchased Seats</span>
+        </div>
+        <div class="progress-list">
+          ${m.licenses
+            .map((lic) => {
+              const pct = Math.round((lic.assigned / lic.total) * 100);
+              return `
+                <div class="progress-row">
+                  <div class="progress-meta">
+                    <span style="font-weight:600;">${lic.name}</span>
+                    <span style="color:var(--color-text-secondary);">${lic.assigned} / ${lic.total} (${pct}%)</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${pct}%;background:${lic.color};"></div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      </div>
+    `;
+    return card;
+  }
+});
+
+// ============================================================================
+// WIDGET 4: Asset Management Center
+// ============================================================================
+registerWidget({
+  id: 'assets',
+  category: 'assets',
+  title: 'Asset Management Center',
+  subtitle: 'Snipe-IT Inventory, Regional Allocation & Warranty Expiry',
+  iconName: 'laptop',
+  spanClass: 'col-span-7',
+  render(ctx) {
+    const { data, actions, sourceStatus } = ctx;
+    const a = data.assets;
+    const card = createWidgetShell({
+      id: 'assets',
+      title: 'Asset Management Center',
+      subtitle: 'Snipe-IT, SharePoint Asset Registers & Warranty Tracking',
+      iconName: 'laptop',
+      spanClass: 'col-span-7',
+      badgeHtml: `<span class="badge ${sourceStatus.snipeit.live ? 'badge-success' : 'badge-info'}">${sourceStatus.snipeit.status}</span>`,
+      actionsHtml: `<button class="fluent-btn fluent-btn-sm" id="btn-asset-lookup">Browse Asset Inventory</button>`
+    });
+
+    const body = card.querySelector('.widget-body');
+    body.innerHTML = `
+      <div class="quick-launch-items">
+        <a class="quick-pill" href="${ENTERPRISE_URLS.snipeIt}" target="_blank" rel="noopener">🏷️ Snipe-IT ${icon('external')}</a>
+        <button class="quick-pill" style="cursor:pointer;" id="pill-asset-inv">📦 Asset Inventory</button>
+        <a class="quick-pill" href="${ENTERPRISE_URLS.monthlyLaptopAllocation}" target="_blank" rel="noopener">📊 SharePoint Asset Register ${icon('external')}</a>
+        <a class="quick-pill" href="${ENTERPRISE_URLS.o365UserCreationList}" target="_blank" rel="noopener">👤 User Creation Tracker ${icon('external')}</a>
+        <a class="quick-pill" href="${ENTERPRISE_URLS.singaporeAssetAndUsers}" target="_blank" rel="noopener">🇸🇬 Singapore Asset & User Info ${icon('external')}</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card tone-brand clickable" data-asset-modal="all">
+          <span class="kpi-label">Total Assets</span>
+          <div class="kpi-value-row"><span class="kpi-value">${a.kpis.totalAssets}</span></div>
+        </div>
+        <div class="kpi-card tone-success clickable" data-asset-modal="Active">
+          <span class="kpi-label">Active Assets</span>
+          <div class="kpi-value-row"><span class="kpi-value">${a.kpis.activeAssets}</span></div>
+        </div>
+        <div class="kpi-card tone-purple clickable" data-asset-modal="Assigned">
+          <span class="kpi-label">Assigned Assets</span>
+          <div class="kpi-value-row"><span class="kpi-value">${a.kpis.assignedAssets}</span></div>
+        </div>
+        <div class="kpi-card tone-warning clickable" data-asset-modal="Available">
+          <span class="kpi-label">Available Assets</span>
+          <div class="kpi-value-row"><span class="kpi-value">${a.kpis.availableAssets}</span></div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-panel">
+          <div class="chart-panel-header"><span class="chart-panel-title">Asset Type Distribution</span></div>
+          <div class="chart-container" id="asset-type-chart"></div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-panel-header"><span class="chart-panel-title">Assets By Location</span></div>
+          <div class="chart-container" id="asset-loc-chart"></div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-panel-header"><span class="chart-panel-title">Warranty Expiry Dashboard</span></div>
+          <div class="chart-container" id="asset-warranty-chart"></div>
+        </div>
+      </div>
+    `;
+
+    const openAssets = () => actions.openAssetModal(a.inventoryItems);
+    card.querySelector('#btn-asset-lookup').addEventListener('click', openAssets);
+    body.querySelector('#pill-asset-inv').addEventListener('click', openAssets);
+    body.querySelectorAll('[data-asset-modal]').forEach((el) => el.addEventListener('click', openAssets));
+
+    renderDonutChart(body.querySelector('#asset-type-chart'), a.typeDistribution, { centerLabel: 'Assets' });
+    renderHorizontalBarChart(body.querySelector('#asset-loc-chart'), a.byLocation);
+    renderDonutChart(body.querySelector('#asset-warranty-chart'), a.warrantyStatus, { centerLabel: 'Warranty' });
+
+    return card;
+  }
+});
+
+// ============================================================================
+// WIDGET 5: SharePoint Quick Access
+// ============================================================================
+registerWidget({
+  id: 'sharepoint',
+  category: 'assets',
+  title: 'SharePoint Quick Access',
+  subtitle: 'RIMSC Libraries, Trackers & Recent Operational Files',
+  iconName: 'folder',
+  spanClass: 'col-span-5',
+  render(ctx) {
+    const { data } = ctx;
+    const sp = data.sharepoint;
+    const card = createWidgetShell({
+      id: 'sharepoint',
+      title: 'SharePoint Quick Access',
+      subtitle: 'Direct links to SmartIMS RIMSC SharePoint workspaces',
+      iconName: 'folder',
+      spanClass: 'col-span-5',
+      actionsHtml: `<a class="fluent-btn fluent-btn-sm" href="${ENTERPRISE_URLS.sharepointRimscSite}" target="_blank" rel="noopener">Open RIMSC ${icon('external')}</a>`
+    });
+
+    const body = card.querySelector('.widget-body');
+    body.innerHTML = `
+      <div class="tile-grid" style="grid-template-columns:repeat(auto-fill,minmax(195px,1fr));">
+        ${sp.cards
+          .map(
+            (c) => `
+          <a class="fluent-tile" href="${c.url}" target="_blank" rel="noopener">
+            <span class="tile-icon" style="background:${c.color};">SP</span>
+            <span class="tile-text">
+              <span class="tile-title">${c.title}</span>
+              <span class="tile-sub">${c.subtitle}</span>
+            </span>
+          </a>
+        `
+          )
+          .join('')}
+      </div>
+
+      <div class="mini-list-card">
+        <div class="mini-list-title">Recent SharePoint Files</div>
+        ${sp.recentFiles
+          .map(
+            (f) => `
+          <a class="mini-link-row" href="${f.url}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">
+            <div style="min-width:0;">
+              <div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📄 ${f.name}</div>
+              <div style="font-size:11px;color:var(--color-text-tertiary);">${f.library} · Modified by ${f.modifiedBy}</div>
+            </div>
+            <span class="badge badge-neutral">${f.modifiedAt}</span>
+          </a>
+        `
+          )
+          .join('')}
+      </div>
+    `;
+    return card;
+  }
+});
+
+// ============================================================================
+// WIDGET 6: Shift Roster Dashboard
+// ============================================================================
+function getActiveShift(shifts, now = new Date()) {
+  const hour = now.getHours() + now.getMinutes() / 60;
+  // Morning 06:00-14:30, Afternoon 14:00-22:30, Night 22:00-06:30
+  if (hour >= 6 && hour < 14) return shifts[0];
+  if (hour >= 14 && hour < 22) return shifts[1];
+  return shifts[2];
+}
+Hub.getActiveShift = getActiveShift;
+
+registerWidget({
+  id: 'shifts',
+  category: 'knowledge',
+  title: 'Shift Roster Dashboard',
+  subtitle: 'Today’s Shifts, Active Timeline & Weekly Roster (Dec 2026)',
+  iconName: 'clock',
+  spanClass: 'col-span-6',
+  render(ctx) {
+    const { data } = ctx;
+    const shifts = data.shifts;
+    const now = new Date();
+    const activeShift = getActiveShift(shifts.today, now);
+    const nowPct = ((now.getHours() * 60 + now.getMinutes()) / 1440) * 100;
+
+    const card = createWidgetShell({
+      id: 'shifts',
+      title: 'Shift Roster Dashboard',
+      subtitle: 'Live shift status, lead assignments & December 2026 roster',
+      iconName: 'clock',
+      spanClass: 'col-span-6',
+      badgeHtml: `<span class="badge badge-success">Active: ${activeShift.name}</span>`,
+      actionsHtml: `
+        <div class="sub-tabs" id="shift-tabs">
+          <button class="sub-tab active" data-shift-tab="today">Today</button>
+          <button class="sub-tab" data-shift-tab="weekly">Weekly Roster</button>
+        </div>
+        <a class="fluent-btn fluent-btn-sm" href="${shifts.scheduleUrl}" target="_blank" rel="noopener">Dec Schedule ${icon('external')}</a>
+      `
+    });
+
+    const body = card.querySelector('.widget-body');
+    body.innerHTML = `
+      <div id="shift-pane-today" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="shift-cards">
+          ${shifts.today
+            .map((s) => {
+              const isActive = s.id === activeShift.id;
+              return `
+                <div class="shift-card ${isActive ? 'active-shift' : ''}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <strong style="font-size:13px;">${s.name}</strong>
+                    ${isActive ? '<span class="badge badge-success">Active Now</span>' : ''}
+                  </div>
+                  <div style="font-size:12px;color:var(--color-text-secondary);font-weight:600;">${s.timeLabel}</div>
+                  <div style="font-size:11.5px;">Lead: <span class="badge badge-info">${s.lead}</span></div>
+                  <div style="font-size:11.5px;color:var(--color-text-secondary);">Engineers: ${s.engineers.join(', ')}</div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+
+        <div class="shift-timeline-wrap">
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--color-text-secondary);">
+            <strong>24-Hour Visual Shift Timeline (IST)</strong>
+            <span>Current Time: ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+          </div>
+          <div class="timeline-track">
+            <div class="timeline-seg" style="width:25%;background:#5b5fc7;">Night (00–06)</div>
+            <div class="timeline-seg" style="width:33.3%;background:#0f6cbd;">Morning (06–14)</div>
+            <div class="timeline-seg" style="width:33.3%;background:#038387;">Afternoon (14–22)</div>
+            <div class="timeline-seg" style="width:8.4%;background:#5b5fc7;">Night</div>
+            <div class="timeline-now-marker" style="left:${nowPct.toFixed(1)}%;" title="Current Time"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="shift-pane-weekly" class="hidden">
+        <div class="table-wrap">
+          <table class="fluent-table">
+            <thead>
+              <tr><th>Day</th><th>Morning (06:00–14:30)</th><th>Afternoon (14:00–22:30)</th><th>Night (22:00–06:30)</th></tr>
+            </thead>
+            <tbody>
+              ${shifts.weeklyRoster
+                .map(
+                  (r) => `
+                <tr>
+                  <td><strong>${r.day}</strong></td>
+                  <td>${r.morning}</td>
+                  <td>${r.afternoon}</td>
+                  <td>${r.night}</td>
+                </tr>
+              `
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    const todayPane = body.querySelector('#shift-pane-today');
+    const weeklyPane = body.querySelector('#shift-pane-weekly');
+    card.querySelectorAll('[data-shift-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        card.querySelectorAll('[data-shift-tab]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.shiftTab;
+        todayPane.classList.toggle('hidden', tab !== 'today');
+        weeklyPane.classList.toggle('hidden', tab !== 'weekly');
+      });
+    });
+
+    return card;
+  }
+});
+
+// ============================================================================
+// WIDGET 7: ConnX Operations
+// ============================================================================
+registerWidget({
+  id: 'connx',
+  category: 'identity',
+  title: 'ConnX Operations',
+  subtitle: 'JumpCloud Directory, ConnX User Growth & Status',
+  iconName: 'users',
+  spanClass: 'col-span-6',
+  render(ctx) {
+    const { data, sourceStatus } = ctx;
+    const c = data.connx;
+    const card = createWidgetShell({
+      id: 'connx',
+      title: 'ConnX Operations',
+      subtitle: 'JumpCloud identity sync, growth & account distribution',
+      iconName: 'users',
+      spanClass: 'col-span-6',
+      badgeHtml: `<span class="badge ${sourceStatus.jumpcloud.live ? 'badge-success' : 'badge-info'}">${sourceStatus.jumpcloud.status}</span>`
+    });
+
+    const body = card.querySelector('.widget-body');
+    body.innerHTML = `
+      <div class="quick-launch-items">
+        <a class="quick-pill" href="${ENTERPRISE_URLS.jumpCloudAdmin}" target="_blank" rel="noopener">🔐 JumpCloud Admin Portal ${icon('external')}</a>
+        <a class="quick-pill" href="${ENTERPRISE_URLS.connxDocs}" target="_blank" rel="noopener">📘 ConnX Documentation ${icon('external')}</a>
+        <a class="quick-pill" href="${ENTERPRISE_URLS.connxSharePoint}" target="_blank" rel="noopener">📂 ConnX SharePoint ${icon('external')}</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card tone-success">
+          <span class="kpi-label">Active ConnX Users</span>
+          <div class="kpi-value-row"><span class="kpi-value">${c.kpis.activeUsers}</span></div>
+        </div>
+        <div class="kpi-card tone-warning">
+          <span class="kpi-label">Suspended Users</span>
+          <div class="kpi-value-row"><span class="kpi-value">${c.kpis.suspendedUsers}</span></div>
+        </div>
+        <div class="kpi-card tone-brand">
+          <span class="kpi-label">New Users (30 Days)</span>
+          <div class="kpi-value-row"><span class="kpi-value">+${c.kpis.newUsers30d}</span></div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-panel">
+          <div class="chart-panel-header"><span class="chart-panel-title">User Growth (6 Months)</span></div>
+          <div class="chart-container" id="connx-growth"></div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-panel-header"><span class="chart-panel-title">User Status Distribution</span></div>
+          <div class="chart-container" id="connx-status"></div>
+        </div>
+      </div>
+    `;
+
+    renderLineChart(body.querySelector('#connx-growth'), c.growth, [
+      { key: 'value', label: 'Active ConnX Users', color: 'var(--chart-1)', area: true }
+    ]);
+    renderDonutChart(body.querySelector('#connx-status'), c.statusDistribution, { centerLabel: 'ConnX' });
+
+    return card;
+  }
+});
+
+// ============================================================================
+// WIDGET 8: VPN User Management
+// ============================================================================
+registerWidget({
+  id: 'vpn',
+  category: 'identity',
+  title: 'VPN User Management',
+  subtitle: 'Active/Locked Accounts, Last Login Info & CSV Export',
+  iconName: 'shield',
+  spanClass: 'col-span-7',
+  render(ctx) {
+    const { data, state, user, actions } = ctx;
+    const vpn = data.vpn;
+    const rolePolicy = RBAC_ROLES[user.role] || RBAC_ROLES.Engineer;
+
+    const card = createWidgetShell({
+      id: 'vpn',
+      title: 'VPN User Management',
+      subtitle: 'Search VPN accounts, inspect last logins & export user list',
+      iconName: 'shield',
+      spanClass: 'col-span-7',
+      actionsHtml: `<button class="fluent-btn fluent-btn-sm" id="btn-export-vpn">${icon('download')} Export CSV</button>`
+    });
+
+    const body = card.querySelector('.widget-body');
+    body.innerHTML = `
+      <div class="kpi-grid">
+        <div class="kpi-card tone-success"><span class="kpi-label">Active VPN Users</span><div class="kpi-value-row"><span class="kpi-value">${vpn.kpis.active}</span></div></div>
+        <div class="kpi-card tone-warning"><span class="kpi-label">Inactive VPN Users</span><div class="kpi-value-row"><span class="kpi-value">${vpn.kpis.inactive}</span></div></div>
+        <div class="kpi-card tone-danger"><span class="kpi-label">Locked Accounts</span><div class="kpi-value-row"><span class="kpi-value">${vpn.kpis.locked}</span></div></div>
+        <div class="kpi-card tone-brand"><span class="kpi-label">New VPN Users</span><div class="kpi-value-row"><span class="kpi-value">${vpn.kpis.newUsers}</span></div></div>
+      </div>
+
+      <div class="widget-filter-bar">
+        <input class="fluent-input" id="vpn-search" type="search" placeholder="Search username, full name, gateway..." value="${state.vpnSearch || ''}">
+        <select class="fluent-select" id="vpn-status">
+          ${['All', 'Active', 'Inactive', 'Locked', 'New'].map((s) => `<option value="${s}" ${state.vpnStatus === s ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="fluent-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Department</th>
+              <th>Gateway</th>
+              <th>Last Login</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="vpn-tbody"></tbody>
+        </table>
+      </div>
+    `;
+
+    const tbody = body.querySelector('#vpn-tbody');
+    const getFiltered = () => {
+      const q = (state.vpnSearch || '').toLowerCase().trim();
+      const st = state.vpnStatus || 'All';
+      return vpn.users.filter((u) => {
+        const matchSt = st === 'All' || u.status === st;
+        const matchQ =
+          !q ||
+          u.username.toLowerCase().includes(q) ||
+          u.fullName.toLowerCase().includes(q) ||
+          u.gateway.toLowerCase().includes(q) ||
+          u.department.toLowerCase().includes(q);
+        return matchSt && matchQ;
+      });
+    };
+
+    function renderRows() {
+      const rows = getFiltered();
+      tbody.innerHTML = rows.length
+        ? ''
+        : `<tr><td colspan="6" style="text-align:center;color:var(--color-text-tertiary);">No VPN users match your filter.</td></tr>`;
+
+      rows.forEach((u) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${u.fullName}</strong><br><span style="font-size:11px;color:var(--color-text-tertiary);">${u.username}</span></td>
+          <td>${u.department}</td>
+          <td><code>${u.gateway}</code></td>
+          <td>${u.lastLogin}</td>
+          <td>${statusBadge(u.status)}</td>
+          <td></td>
+        `;
+        const actionCell = tr.lastElementChild;
+        if (u.status === 'Locked') {
+          const btn = document.createElement('button');
+          btn.className = 'fluent-btn fluent-btn-sm';
+          btn.textContent = rolePolicy.canUnlockVpn ? 'Unlock' : 'L2+ Required';
+          btn.disabled = !rolePolicy.canUnlockVpn;
+          btn.addEventListener('click', () => {
+            u.status = 'Active';
+            vpn.kpis.locked = Math.max(0, vpn.kpis.locked - 1);
+            vpn.kpis.active += 1;
+            actions.toast(`Unlocked VPN account ${u.username}`);
+            actions.rerenderWidget('vpn');
+          });
+          actionCell.appendChild(btn);
+        } else {
+          actionCell.innerHTML = `<span style="font-size:11.5px;color:var(--color-text-tertiary);">Verified</span>`;
+        }
+        tbody.appendChild(tr);
+      });
+    }
+
+    body.querySelector('#vpn-search').addEventListener('input', (e) => {
+      state.vpnSearch = e.target.value;
+      renderRows();
+    });
+    body.querySelector('#vpn-status').addEventListener('change', (e) => {
+      state.vpnStatus = e.target.value;
+      renderRows();
+    });
+    card.querySelector('#btn-export-vpn').addEventListener('click', () => {
+      const rows = getFiltered();
+      const csv = ['Username,Full Name,Department,Gateway,Last Login,Status']
+        .concat(rows.map((r) => `"${r.username}","${r.fullName}","${r.department}","${r.gateway}","${r.lastLogin}","${r.status}"`))
+        .join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `smartims-vpn-users-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      actions.toast(`Exported ${rows.length} VPN user records to CSV`);
+    });
+
+    renderRows();
+    return card;
+  }
+});
+
+// ============================================================================
+// WIDGET 9: Software Catalog
+// ============================================================================
+registerWidget({
+  id: 'software',
+  category: 'assets',
+  title: 'Software Catalog',
+  subtitle: 'Approved & Not Approved Enterprise Software Inventory',
+  iconName: 'apps',
+  spanClass: 'col-span-5',
+  render(ctx) {
+    const { data, state } = ctx;
+    const list = data.softwareCatalog;
+    const approvedCount = list.filter((s) => s.status === 'Approved').length;
+    const notApprovedCount = list.filter((s) => s.status === 'Not Approved').length;
+
+    const vendorMap = {};
+    list.forEach((s) => {
+      vendorMap[s.vendor] = (vendorMap[s.vendor] || 0) + 1;
+    });
+    const vendorData = Object.entries(vendorMap).map(([label, value], i) => ({
+      label,
+      value,
+      color: `var(--chart-${(i % 6) + 1})`
+    }));
+
+    const card = createWidgetShell({
+      id: 'software',
+      title: 'Software Catalog',
+      subtitle: 'Approval status, version governance & vendor mix',
+      iconName: 'apps',
+      spanClass: 'col-span-5',
+      actionsHtml: `
+        <div class="sub-tabs" id="sw-tabs">
+          <button class="sub-tab ${state.softwareTab !== 'Not Approved' ? 'active' : ''}" data-sw-tab="Approved">Approved (${approvedCount})</button>
+          <button class="sub-tab ${state.softwareTab === 'Not Approved' ? 'active' : ''}" data-sw-tab="Not Approved">Not Approved (${notApprovedCount})</button>
+        </div>
+      `
+    });
+
+    const body = card.querySelector('.widget-body');
+    body.innerHTML = `
+      <div class="table-wrap">
+        <table class="fluent-table">
+          <thead>
+            <tr>
+              <th>Software Name</th>
+              <th>Version</th>
+              <th>Owner</th>
+              <th>Vendor</th>
+              <th>Approval Status</th>
+              <th>Last Updated</th>
+            </tr>
+          </thead>
+          <tbody id="sw-tbody"></tbody>
+        </table>
+      </div>
+      <div class="charts-row">
+        <div class="chart-panel">
+          <div class="chart-panel-header"><span class="chart-panel-title">Approved vs Not Approved</span></div>
+          <div class="chart-container" id="sw-approval-chart"></div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-panel-header"><span class="chart-panel-title">Vendor Distribution</span></div>
+          <div class="chart-container" id="sw-vendor-chart"></div>
+        </div>
+      </div>
+    `;
+
+    const tbody = body.querySelector('#sw-tbody');
+    function renderSwRows() {
+      const targetStatus = state.softwareTab || 'Approved';
+      const rows = list.filter((s) => s.status === targetStatus);
+      tbody.innerHTML = rows
+        .map(
+          (s) => `
+        <tr>
+          <td><strong>${s.name}</strong></td>
+          <td><code>${s.version}</code></td>
+          <td>${s.owner}</td>
+          <td>${s.vendor}</td>
+          <td>${statusBadge(s.status)}</td>
+          <td>${s.updated}</td>
+        </tr>
+      `
+        )
+        .join('');
+    }
+
+    card.querySelectorAll('[data-sw-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.softwareTab = btn.dataset.swTab;
+        card.querySelectorAll('[data-sw-tab]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderSwRows();
+      });
+    });
+
+    renderSwRows();
+    renderDonutChart(
+      body.querySelector('#sw-approval-chart'),
+      [
+        { label: 'Approved', value: approvedCount, color: 'var(--chart-5)' },
+        { label: 'Not Approved', value: notApprovedCount, color: 'var(--chart-6)' }
+      ],
+      { centerLabel: 'Apps' }
+    );
+    renderHorizontalBarChart(body.querySelector('#sw-vendor-chart'), vendorData);
+
+    return card;
+  }
+});
+
+// ============================================================================
+// WIDGET 10: Quick Access Panel
+// ============================================================================
+registerWidget({
+  id: 'quick-access',
+  category: 'incidents',
+  title: 'Quick Access Panel',
+  subtitle: 'Customizable Pinned Enterprise Portals',
+  iconName: 'pin',
+  spanClass: 'col-span-5',
+  render(ctx) {
+    const { state, actions } = ctx;
+    const card = createWidgetShell({
+      id: 'quick-access',
+      title: 'Quick Access Panel',
+      subtitle: 'Pinned daily IT portals (customizable per engineer)',
+      iconName: 'pin',
+      spanClass: 'col-span-5',
+      actionsHtml: `<button class="fluent-btn fluent-btn-sm" id="btn-customize-pins">Customize Links</button>`
+    });
+
+    const body = card.querySelector('.widget-body');
+    body.innerHTML = `
+      <div class="tile-grid">
+        ${state.pinnedLinks
+          .map(
+            (t) => `
+          <a class="fluent-tile" href="${t.url}" target="_blank" rel="noopener">
+            <span class="tile-icon" style="background:${t.color || '#0f6cbd'};">${t.short || t.title.slice(0, 2).toUpperCase()}</span>
+            <span class="tile-text">
+              <span class="tile-title">${t.title}</span>
+              <span class="tile-sub">${t.sub || 'Pinned Link'}</span>
+            </span>
+          </a>
+        `
+          )
+          .join('')}
+      </div>
+    `;
+
+    card.querySelector('#btn-customize-pins').addEventListener('click', () => actions.openPinEditor());
+    return card;
+  }
+});
+
+// ============================================================================
+// WIDGET 11: Daily Operations Summary
+// ============================================================================
+registerWidget({
+  id: 'daily-summary',
+  category: 'incidents',
+  title: 'Daily Operations Summary',
+  subtitle: 'Yesterday Recap, Today’s Priority Tasks & AI Recommendations',
+  iconName: 'summary',
+  spanClass: 'col-span-7',
+  render(ctx) {
+    const { data, user, actions } = ctx;
+    const ds = data.dailySummary;
+    const card = createWidgetShell({
+      id: 'daily-summary',
+      title: 'Daily Operations Summary',
+      subtitle: `Automated Morning Summary Card · Engineer: ${user.displayName}`,
+      iconName: 'summary',
+      spanClass: 'col-span-7',
+      badgeHtml: `<span class="badge badge-purple">AI Brief Ready</span>`,
+      actionsHtml: `<button class="fluent-btn fluent-btn-sm fluent-btn-primary" id="btn-open-morning-brief">Open 10-Point Morning Brief</button>`
+    });
+
+    const body = card.querySelector('.widget-body');
+    body.innerHTML = `
+      <div class="kpi-grid">
+        <div class="kpi-card tone-brand"><span class="kpi-label">Yesterday Worked</span><div class="kpi-value-row"><span class="kpi-value">${ds.yesterday.totalWorked}</span></div></div>
+        <div class="kpi-card tone-success"><span class="kpi-label">Yesterday Resolved</span><div class="kpi-value-row"><span class="kpi-value">${ds.yesterday.resolved}</span></div></div>
+        <div class="kpi-card tone-purple"><span class="kpi-label">Pending Incidents</span><div class="kpi-value-row"><span class="kpi-value">${ds.yesterday.pending}</span></div></div>
+        <div class="kpi-card tone-warning"><span class="kpi-label">On-Hold Incidents</span><div class="kpi-value-row"><span class="kpi-value">${ds.yesterday.onHold}</span></div></div>
+        <div class="kpi-card tone-danger"><span class="kpi-label">SLA Breaches</span><div class="kpi-value-row"><span class="kpi-value">${ds.yesterday.slaBreaches}</span></div></div>
+      </div>
+
+      <div class="summary-cols">
+        <div class="summary-box">
+          <h4>🎯 Today's Tasks</h4>
+          <div style="font-size:12px;margin-bottom:6px;"><strong>High Priority Tickets:</strong></div>
+          <ul class="ai-rec-list">${ds.today.highPriorityTickets.map((t) => `<li>${t}</li>`).join('')}</ul>
+          <div style="font-size:12px;margin:8px 0 4px;"><strong>Follow-Ups & Scheduled Changes:</strong></div>
+          <ul class="ai-rec-list">
+            ${ds.today.followUps.slice(0, 2).map((t) => `<li>${t}</li>`).join('')}
+            ${ds.today.scheduledChanges.map((t) => `<li>${t}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="summary-highlight-banner">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <strong style="font-size:13px;">✨ AI-Generated Recommendations</strong>
+            <button class="fluent-btn fluent-btn-sm" id="btn-ask-copilot-summary">Ask Copilot</button>
+          </div>
+          <ul class="ai-rec-list">
+            ${ds.today.aiRecommendations.map((r) => `<li>${r}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    `;
+
+    card.querySelector('#btn-open-morning-brief').addEventListener('click', () => actions.openMorningBriefModal());
+    body.querySelector('#btn-ask-copilot-summary').addEventListener('click', () => actions.triggerCopilotPrompt('Generate daily summary'));
+
+    return card;
+  }
+});
+})(window.SmartIMSHub = window.SmartIMSHub || {});
+
+/* === js\app.js === */
+// ============================================================================
+// SmartIMS IT Operations Hub — Main Application Controller
+// ============================================================================
+(function (Hub) {
+  const {
+    APP_CONFIG,
+    DEFAULT_QUICK_ACCESS_TILES,
+    M365_ADMIN_TILES,
+    WidgetRegistry,
+    getActiveShift,
+    fetchDashboardData,
+    fetchWeatherSummary,
+    getIntegrationConfig,
+    saveIntegrationConfig,
+    getCurrentSsoUser,
+    saveCurrentSsoUser,
+    queryCopilot,
+    openIncidentDrilldownModal,
+    openKbArticleModal,
+    openAssetInventoryModal,
+    openMorningBriefModal,
+    openPinEditorModal,
+    openSettingsModal,
+    icon
+  } = Hub;
+
+  const STORAGE_KEYS = {
+    theme: 'smartims_ops_theme_v1',
+    pins: 'smartims_ops_pins_v1',
+    kbFavs: 'smartims_ops_kb_favs_v1',
+    kbRecent: 'smartims_ops_kb_recent_v1',
+    weatherCfg: 'smartims_ops_weather_v1'
+  };
+
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  const weatherSaved = loadJson(STORAGE_KEYS.weatherCfg, {
+    show: true,
+    city: APP_CONFIG.defaultWeatherLocation
+  });
+
+  const state = {
+    theme: localStorage.getItem(STORAGE_KEYS.theme) || APP_CONFIG.defaultTheme,
+    categoryFilter: 'all',
+    kbSearch: '',
+    kbCategory: 'All',
+    kbFavorites: loadJson(STORAGE_KEYS.kbFavs, ['KB-1042', 'KB-1022']),
+    kbRecent: loadJson(STORAGE_KEYS.kbRecent, ['KB-1042', 'KB-1039']),
+    vpnSearch: '',
+    vpnStatus: 'All',
+    softwareTab: 'Approved',
+    pinnedLinks: loadJson(STORAGE_KEYS.pins, DEFAULT_QUICK_ACCESS_TILES),
+    showWeather: weatherSaved.show,
+    weatherCity: weatherSaved.city,
+    weatherData: null,
+    data: null,
+    sourceStatus: null,
+    refreshedAt: null,
+    refreshSecondsLeft: APP_CONFIG.autoRefreshMinutes * 60
+  };
+
+  function applyTheme(theme) {
+    state.theme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem(STORAGE_KEYS.theme, theme);
+    const btn = document.getElementById('btn-theme-toggle');
+    if (btn) {
+      btn.innerHTML = theme === 'dark' ? icon('sun') : icon('moon');
+      btn.title = theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+    }
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast-banner');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  function updateHeaderContext() {
+    const user = getCurrentSsoUser();
+    const now = new Date();
+    const hr = now.getHours();
+    const greeting = hr < 12 ? 'Good Morning' : hr < 17 ? 'Good Afternoon' : 'Good Evening';
+
+    document.getElementById('welcome-greeting').textContent = `${greeting}, ${user.displayName}`;
+    document.getElementById('header-user-name').textContent = user.displayName;
+    document.getElementById('header-user-role').textContent = `${user.role} · M365 SSO`;
+    document.getElementById('header-user-avatar').textContent = user.initials;
+
+    document.getElementById('header-datetime').textContent = now.toLocaleString([], {
+      weekday: 'short',
+      month: 'short',
+      day: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
+
+    if (state.data?.shifts?.today) {
+      const active = getActiveShift(state.data.shifts.today, now);
+      const shiftChip = document.getElementById('header-shift-chip');
+      shiftChip.textContent = `🕒 ${active.name} (${active.timeLabel}) · Lead: ${active.lead}`;
+    }
+
+    const min = String(Math.floor(state.refreshSecondsLeft / 60)).padStart(2, '0');
+    const sec = String(state.refreshSecondsLeft % 60).padStart(2, '0');
+    document.getElementById('refresh-countdown').textContent = `Auto-refresh in ${min}:${sec}`;
+  }
+
+  function renderQuickLaunchBar() {
+    const host = document.getElementById('quick-launch-items');
+    if (!host) return;
+    host.innerHTML = state.pinnedLinks
+      .slice(0, 9)
+      .map(
+        (t) => `<a class="quick-pill" href="${t.url}" target="_blank" rel="noopener">${t.title} ${icon('external')}</a>`
+      )
+      .join('');
+  }
+
+  function renderWeatherChip() {
+    const chip = document.getElementById('header-weather-chip');
+    if (!chip) return;
+    if (!state.showWeather) {
+      chip.classList.add('hidden');
+      return;
+    }
+    chip.classList.remove('hidden');
+    const w = state.weatherData || { city: state.weatherCity, temp: '24°C', cond: 'Clear' };
+    chip.textContent = `⛅ ${w.city}: ${w.temp} · ${w.cond}`;
+  }
+
+  function renderNotifications() {
+    const list = state.data?.notifications || [];
+    const unread = list.filter((n) => n.unread).length;
+    const badge = document.getElementById('notif-unread-badge');
+    badge.textContent = unread;
+    badge.classList.toggle('hidden', unread === 0);
+
+    const body = document.getElementById('notif-drawer-body');
+    body.innerHTML = list
+      .map(
+        (n) => `
+      <div class="notif-item ${n.unread ? 'unread' : ''}" data-notif-id="${n.id}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:13px;">${n.title}</strong>
+          <span style="font-size:11px;color:var(--color-text-tertiary);">${n.time}</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--color-text-secondary);">${n.detail}</div>
+      </div>
+    `
+      )
+      .join('');
+
+    body.querySelectorAll('[data-notif-id]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const item = list.find((n) => n.id === el.dataset.notifId);
+        if (item) {
+          item.unread = false;
+          renderNotifications();
+        }
+      });
+    });
+  }
+
+  function getWidgetContext() {
+    const user = getCurrentSsoUser();
+    return {
+      data: state.data,
+      sourceStatus: state.sourceStatus,
+      state,
+      user,
+      actions: {
+        toast: showToast,
+        rerenderWidget,
+        openIncidentDrilldown: (title, list) => openIncidentDrilldownModal(title, list),
+        openKbArticle: (article) => {
+          state.kbRecent = [article.id, ...state.kbRecent.filter((id) => id !== article.id)].slice(0, 5);
+          localStorage.setItem(STORAGE_KEYS.kbRecent, JSON.stringify(state.kbRecent));
+          openKbArticleModal(article);
+        },
+        toggleKbFavorite: (id) => {
+          if (state.kbFavorites.includes(id)) {
+            state.kbFavorites = state.kbFavorites.filter((x) => x !== id);
+          } else {
+            state.kbFavorites = [id, ...state.kbFavorites];
+          }
+          localStorage.setItem(STORAGE_KEYS.kbFavs, JSON.stringify(state.kbFavorites));
+        },
+        openAssetModal: (items) => openAssetInventoryModal(items),
+        openMorningBriefModal: () => openMorningBriefModal(state.data, user, showToast),
+        openPinEditor: () =>
+          openPinEditorModal(state.pinnedLinks, (updated) => {
+            state.pinnedLinks = updated;
+            localStorage.setItem(STORAGE_KEYS.pins, JSON.stringify(updated));
+            renderQuickLaunchBar();
+            rerenderWidget('quick-access');
+            showToast('Updated Quick Access pinned links');
+          }),
+        triggerCopilotPrompt: (promptText) => {
+          openDrawer('copilot');
+          submitCopilotPrompt(promptText);
+        }
+      }
+    };
+  }
+
+  function renderWidgets() {
+    const grid = document.getElementById('dashboard-grid');
+    if (!grid || !state.data) return;
+    grid.innerHTML = '';
+    const ctx = getWidgetContext();
+
+    WidgetRegistry.forEach((w) => {
+      if (state.categoryFilter !== 'all' && w.category !== state.categoryFilter) return;
+      grid.appendChild(w.render(ctx));
+    });
+  }
+
+  function rerenderWidget(widgetId) {
+    const def = WidgetRegistry.find((w) => w.id === widgetId);
+    const existing = document.querySelector(`[data-widget-id="${widgetId}"]`);
+    if (def && existing) {
+      existing.replaceWith(def.render(getWidgetContext()));
+    }
+  }
+
+  async function refreshAll(manual = false) {
+    const res = await fetchDashboardData();
+    state.data = res.snapshot;
+    state.sourceStatus = res.sourceStatus;
+    state.refreshedAt = res.refreshedAt;
+    state.refreshSecondsLeft = APP_CONFIG.autoRefreshMinutes * 60;
+
+    document.getElementById('last-refreshed-time').textContent = `Updated ${res.refreshedAt.toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit'
+    })}`;
+
+    renderQuickLaunchBar();
+    renderWidgets();
+    renderNotifications();
+    updateHeaderContext();
+
+    if (state.showWeather) {
+      state.weatherData = await fetchWeatherSummary(state.weatherCity);
+      renderWeatherChip();
+    }
+
+    if (manual) showToast('Dashboard refreshed across enterprise connectors');
+  }
+
+  // Global Quick Search
+  function setupGlobalSearch() {
+    const input = document.getElementById('global-search-input');
+    const panel = document.getElementById('global-search-results');
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        input.focus();
+      } else if (e.key === 'Escape') {
+        panel.classList.remove('open');
+        document.getElementById('modal-backdrop').classList.remove('open');
+        closeDrawers();
+      }
+    });
+
+    input.addEventListener('input', () => {
+      const q = input.value.toLowerCase().trim();
+      if (!q || !state.data) {
+        panel.classList.remove('open');
+        return;
+      }
+
+      const items = [];
+      state.data.serviceNow.incidents
+        .filter((i) => `${i.id} ${i.shortDescription} ${i.category}`.toLowerCase().includes(q))
+        .slice(0, 4)
+        .forEach((i) =>
+          items.push({
+            group: 'ServiceNow Incidents',
+            title: `${i.id} — ${i.shortDescription}`,
+            meta: `${i.priority} · ${i.state}`,
+            onSelect: () => openIncidentDrilldownModal(`Search: ${i.id}`, [i])
+          })
+        );
+
+      state.data.knowledgeBase
+        .filter((k) => `${k.id} ${k.title} ${k.category} ${k.type}`.toLowerCase().includes(q))
+        .slice(0, 4)
+        .forEach((k) =>
+          items.push({
+            group: 'Knowledge Center',
+            title: `${k.id} — ${k.title}`,
+            meta: `${k.category} · ${k.type}`,
+            onSelect: () => openKbArticleModal(k)
+          })
+        );
+
+      state.data.vpn.users
+        .filter((u) => `${u.fullName} ${u.username} ${u.gateway} ${u.status}`.toLowerCase().includes(q))
+        .slice(0, 3)
+        .forEach((u) =>
+          items.push({
+            group: 'VPN & Directory Users',
+            title: `${u.fullName} (${u.username})`,
+            meta: `${u.status} · ${u.gateway}`,
+            onSelect: () => {
+              state.vpnSearch = u.username;
+              rerenderWidget('vpn');
+              document.querySelector('[data-widget-id="vpn"]')?.scrollIntoView({ behavior: 'smooth' });
+            }
+          })
+        );
+
+      state.data.assets.inventoryItems
+        .filter((a) => `${a.tag} ${a.model} ${a.assignee} ${a.location}`.toLowerCase().includes(q))
+        .slice(0, 3)
+        .forEach((a) =>
+          items.push({
+            group: 'Asset Inventory',
+            title: `${a.tag} — ${a.model}`,
+            meta: `${a.location} · ${a.assignee}`,
+            onSelect: () => openAssetInventoryModal(state.data.assets.inventoryItems)
+          })
+        );
+
+      [...state.pinnedLinks, ...M365_ADMIN_TILES]
+        .filter((p) => p.title.toLowerCase().includes(q))
+        .slice(0, 4)
+        .forEach((p) =>
+          items.push({
+            group: 'Portals & Quick Links',
+            title: p.title,
+            meta: p.url,
+            onSelect: () => window.open(p.url, '_blank', 'noopener')
+          })
+        );
+
+      if (!items.length) {
+        panel.innerHTML = `<div style="padding:12px;color:var(--color-text-tertiary);font-size:12.5px;">No results for "${input.value}"</div>`;
+      } else {
+        panel.innerHTML = '';
+        let lastGroup = '';
+        items.forEach((it) => {
+          if (it.group !== lastGroup) {
+            const g = document.createElement('div');
+            g.className = 'search-result-group';
+            g.textContent = it.group;
+            panel.appendChild(g);
+            lastGroup = it.group;
+          }
+          const row = document.createElement('div');
+          row.className = 'search-result-item';
+          row.innerHTML = `
+            <div class="search-result-main">
+              <span class="search-result-title">${it.title}</span>
+              <span class="search-result-meta">${it.meta}</span>
+            </div>
+            <span class="badge badge-neutral">Jump</span>
+          `;
+          row.addEventListener('click', () => {
+            panel.classList.remove('open');
+            it.onSelect();
+          });
+          panel.appendChild(row);
+        });
+      }
+      panel.classList.add('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.global-search-wrap')) {
+        panel.classList.remove('open');
+      }
+    });
+  }
+
+  // Drawers
+  function openDrawer(which) {
+    closeDrawers();
+    document.getElementById('drawer-backdrop').classList.add('open');
+    document.getElementById(`${which}-drawer`).classList.add('open');
+  }
+
+  function closeDrawers() {
+    document.getElementById('drawer-backdrop').classList.remove('open');
+    document.getElementById('notif-drawer').classList.remove('open');
+    document.getElementById('copilot-drawer').classList.remove('open');
+  }
+
+  // Copilot Chat
+  function appendChatBubble(role, title, html, action = null) {
+    const feed = document.getElementById('copilot-messages');
+    const bubble = document.createElement('div');
+    bubble.className = `chat-bubble ${role}`;
+    bubble.innerHTML = role === 'user' ? html : `<div style="font-weight:700;margin-bottom:4px;">${title}</div><div>${html}</div>`;
+
+    if (action) {
+      const btn = document.createElement('button');
+      btn.className = 'fluent-btn fluent-btn-sm fluent-btn-primary';
+      btn.style.marginTop = '8px';
+      btn.textContent = action.label;
+      btn.addEventListener('click', () => {
+        if (action.type === 'morningBrief') openMorningBriefModal(state.data, getCurrentSsoUser(), showToast);
+        if (action.type === 'incidents') openIncidentDrilldownModal('Copilot Incident Results', action.payload);
+        if (action.type === 'kb') openKbArticleModal(action.payload);
+        if (action.type === 'assets') openAssetInventoryModal(state.data.assets.inventoryItems);
+      });
+      bubble.appendChild(btn);
+    }
+
+    feed.appendChild(bubble);
+    feed.scrollTop = feed.scrollHeight;
+  }
+
+  function submitCopilotPrompt(text) {
+    const clean = text.trim();
+    if (!clean || !state.data) return;
+    appendChatBubble('user', '', clean);
+    const reply = queryCopilot(clean, { data: state.data, user: getCurrentSsoUser() });
+    appendChatBubble('assistant', reply.title, reply.html, reply.action);
+  }
+
+  // Initialization
+  async function init() {
+    applyTheme(state.theme);
+
+    // Inject static header icons
+    document.getElementById('search-icon-slot').innerHTML = icon('search');
+    document.getElementById('btn-refresh-now').innerHTML = `${icon('refresh')} Refresh`;
+    document.getElementById('btn-copilot-toggle').innerHTML = `${icon('copilot')} IT Copilot`;
+    document.getElementById('btn-notif-toggle').insertAdjacentHTML('afterbegin', icon('bell'));
+    document.getElementById('btn-settings').innerHTML = icon('settings');
+
+    // Events
+    document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+    document.getElementById('btn-refresh-now').addEventListener('click', () => refreshAll(true));
+    document.getElementById('btn-notif-toggle').addEventListener('click', () => openDrawer('notif'));
+    document.getElementById('btn-copilot-toggle').addEventListener('click', () => openDrawer('copilot'));
+    document.getElementById('drawer-backdrop').addEventListener('click', closeDrawers);
+    document.querySelectorAll('[data-close-drawer]').forEach((b) => b.addEventListener('click', closeDrawers));
+    document.getElementById('modal-close-x').addEventListener('click', () => {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    });
+
+    document.getElementById('btn-mark-all-read').addEventListener('click', () => {
+      state.data?.notifications?.forEach((n) => (n.unread = false));
+      renderNotifications();
+    });
+
+    const openSettings = () => {
+      openSettingsModal({
+        user: getCurrentSsoUser(),
+        integrations: getIntegrationConfig(),
+        weatherCity: state.weatherCity,
+        showWeather: state.showWeather,
+        onSave: ({ user, integrations, showWeather, weatherCity }) => {
+          saveCurrentSsoUser(user);
+          saveIntegrationConfig(integrations);
+          state.showWeather = showWeather;
+          state.weatherCity = weatherCity;
+          localStorage.setItem(STORAGE_KEYS.weatherCfg, JSON.stringify({ show: showWeather, city: weatherCity }));
+          refreshAll(true);
+        }
+      });
+    };
+
+    document.getElementById('btn-settings').addEventListener('click', openSettings);
+    document.getElementById('sso-user-pill').addEventListener('click', openSettings);
+    document.getElementById('header-weather-chip').addEventListener('click', openSettings);
+
+    document.getElementById('btn-morning-summary-top').addEventListener('click', () => {
+      if (state.data) openMorningBriefModal(state.data, getCurrentSsoUser(), showToast);
+    });
+
+    // Category Tabs
+    document.querySelectorAll('[data-cat-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('[data-cat-tab]').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        state.categoryFilter = tab.dataset.catTab;
+        renderWidgets();
+      });
+    });
+
+    // Copilot input & quick chips
+    const copilotInput = document.getElementById('copilot-input');
+    document.getElementById('copilot-send-btn').addEventListener('click', () => {
+      submitCopilotPrompt(copilotInput.value);
+      copilotInput.value = '';
+    });
+    copilotInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        submitCopilotPrompt(copilotInput.value);
+        copilotInput.value = '';
+      }
+    });
+    document.querySelectorAll('[data-copilot-chip]').forEach((chip) => {
+      chip.addEventListener('click', () => submitCopilotPrompt(chip.dataset.copilotChip));
+    });
+
+    setupGlobalSearch();
+    await refreshAll(false);
+
+    // Welcome Copilot greeting
+    appendChatBubble(
+      'assistant',
+      `Hello ${getCurrentSsoUser().displayName}`,
+      'I am ready to help you find ServiceNow incidents, search KB runbooks, look up users or Snipe-IT assets, and generate your 10-point Morning Summary.'
+    );
+
+    // 1-second clock + 15-minute auto-refresh countdown loop
+    setInterval(() => {
+      state.refreshSecondsLeft -= 1;
+      if (state.refreshSecondsLeft <= 0) {
+        refreshAll(false);
+      } else {
+        updateHeaderContext();
+      }
+    }, 1000);
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})(window.SmartIMSHub = window.SmartIMSHub || {});
+
+</script>
 </body>
 </html>
