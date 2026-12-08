@@ -1,0 +1,150 @@
+/* ==========================================================================
+   SmartIMS IT Operations Hub — Microsoft Fluent UI 2 Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-family-base: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  --font-family-mono: "Cascadia Code", "Consolas", "Courier New", monospace;
+
+  /* Brand & Accent (Fluent Azure / Microsoft 365 Blue) */
+  --color-brand-primary: #0f6cbd;
+  --color-brand-hover: #115ea3;
+  --color-brand-pressed: #0c3b5e;
+  --color-brand-tint: #ebf3fc;
+  --color-brand-tint-hover: #cfe4fa;
+  --color-brand-foreground: #0f6cbd;
+  --color-copilot-gradient: linear-gradient(135deg, #0f6cbd 0%, #5b5fc7 48%, #a4262c 100%);
+  --color-copilot-soft: linear-gradient(135deg, rgba(15, 108, 189, 0.1) 0%, rgba(91, 95, 199, 0.1) 60%, rgba(180, 83, 9, 0.08) 100%);
+
+  /* Neutrals — Light Mode (Mica / Fluent 2 Canvas) */
+  --color-bg-canvas: #f3f5f9;
+  --color-bg-mica: rgba(243, 245, 249, 0.86);
+  --color-bg-surface: #ffffff;
+  --color-bg-surface-secondary: #f9fafc;
+  --color-bg-surface-tertiary: #f0f2f6;
+  --color-bg-surface-hover: #f5f7fb;
+  --color-bg-acrylic: rgba(255, 255, 255, 0.82);
+
+  /* Text */
+  --color-text-primary: #1b1d21;
+  --color-text-secondary: #484b52;
+  --color-text-tertiary: #6e737d;
+  --color-text-on-brand: #ffffff;
+
+  /* Borders & Dividers */
+  --color-border-subtle: rgba(0, 0, 0, 0.07);
+  --color-border-default: rgba(0, 0, 0, 0.12);
+  --color-border-strong: rgba(0, 0, 0, 0.22);
+
+  /* Semantic Status Colors */
+  --color-success-bg: #dff6dd;
+  --color-success-fg: #107c10;
+  --color-success-border: #9fd89f;
+
+  --color-warning-bg: #fff4ce;
+  --color-warning-fg: #8a5300;
+  --color-warning-border: #f2cf66;
+
+  --color-danger-bg: #fde7e9;
+  --color-danger-fg: #c50f1f;
+  --color-danger-border: #f1a7ad;
+
+  --color-info-bg: #ebf3fc;
+  --color-info-fg: #0f6cbd;
+  --color-info-border: #9bc7f0;
+
+  --color-purple-bg: #f3ecfa;
+  --color-purple-fg: #6b2fb3;
+
+  --color-teal-bg: #e6f6f5;
+  --color-teal-fg: #038387;
+
+  /* Fluent Elevation Shadows */
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.06), 0 0 2px rgba(0, 0, 0, 0.04);
+  --shadow-4: 0 2px 6px rgba(0, 0, 0, 0.06), 0 0 2px rgba(0, 0, 0, 0.05);
+  --shadow-8: 0 4px 12px rgba(0, 0, 0, 0.08), 0 0 2px rgba(0, 0, 0, 0.06);
+  --shadow-16: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-64: 0 24px 56px rgba(0, 0, 0, 0.22), 0 4px 16px rgba(0, 0, 0, 0.08);
+
+  /* Radii & Spacing */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* Chart Palette */
+  --chart-1: #0f6cbd;
+  --chart-2: #0099bc;
+  --chart-3: #8764b8;
+  --chart-4: #ca5010;
+  --chart-5: #107c10;
+  --chart-6: #c50f1f;
+  --chart-7: #4f6bed;
+  --chart-grid: rgba(0, 0, 0, 0.07);
+}
+
+[data-theme="dark"] {
+  --color-brand-primary: #479ef5;
+  --color-brand-hover: #62abf5;
+  --color-brand-pressed: #2886de;
+  --color-brand-tint: rgba(71, 158, 245, 0.16);
+  --color-brand-tint-hover: rgba(71, 158, 245, 0.24);
+  --color-brand-foreground: #62abf5;
+  --color-copilot-soft: linear-gradient(135deg, rgba(71, 158, 245, 0.14) 0%, rgba(139, 92, 246, 0.14) 60%, rgba(245, 158, 11, 0.1) 100%);
+
+  --color-bg-canvas: #14161a;
+  --color-bg-mica: rgba(20, 22, 26, 0.88);
+  --color-bg-surface: #1e2127;
+  --color-bg-surface-secondary: #252931;
+  --color-bg-surface-tertiary: #2c313b;
+  --color-bg-surface-hover: #292d36;
+  --color-bg-acrylic: rgba(30, 33, 39, 0.86);
+
+  --color-text-primary: #f3f5f8;
+  --color-text-secondary: #c1c7d0;
+  --color-text-tertiary: #8d95a3;
+  --color-text-on-brand: #0c1524;
+
+  --color-border-subtle: rgba(255, 255, 255, 0.07);
+  --color-border-default: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(255, 255, 255, 0.24);
+
+  --color-success-bg: rgba(16, 124, 16, 0.22);
+  --color-success-fg: #6ccb5f;
+  --color-success-border: rgba(108, 203, 95, 0.35);
+
+  --color-warning-bg: rgba(252, 207, 49, 0.18);
+  --color-warning-fg: #fce100;
+  --color-warning-border: rgba(252, 225, 0, 0.32);
+
+  --color-danger-bg: rgba(197, 15, 31, 0.24);
+  --color-danger-fg: #ff6b77;
+  --color-danger-border: rgba(255, 107, 119, 0.35);
+
+  --color-info-bg: rgba(71, 158, 245, 0.18);
+  --color-info-fg: #62abf5;
+  --color-info-border: rgba(98, 171, 245, 0.35);
+
+  --color-purple-bg: rgba(167, 139, 250, 0.2);
+  --color-purple-fg: #c4b5fd;
+
+  --color-teal-bg: rgba(45, 212, 191, 0.16);
+  --color-teal-fg: #5eead4;
+
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-4: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-8: 0 6px 16px rgba(0, 0, 0, 0.45);
+  --shadow-16: 0 12px 28px rgba(0, 0, 0, 0.55);
+  --shadow-64: 0 24px 64px rgba(0, 0, 0, 0.72);
+
+  --chart-1: #479ef5;
+  --chart-2: #38bdf8;
+  --chart-3: #a78bfa;
+  --chart-4: #fb923c;
+  --chart-5: #4ade80;
+  --chart-6: #f87171;
+  --chart-7: #818cf8;
+  --chart-grid: rgba(255, 255, 255, 0.08);
+}
