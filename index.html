@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartIMS IT Operations Hub</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Sticky Fluent Command Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <!-- Company Branding Area -->
+        <div class="brand-area">
+          <div class="brand-logo" aria-hidden="true">SI</div>
+          <div class="brand-titles">
+            <div class="brand-name">
+              SmartIMS IT Operations Hub
+              <span class="brand-env-pill">RIMSC Ops</span>
+            </div>
+            <div class="brand-subtitle">Enterprise Single-Pane-of-Glass Startup Portal</div>
+          </div>
+        </div>
+
+        <!-- Global Quick Search -->
+        <div class="global-search-wrap">
+          <div class="global-search-box">
+            <span id="search-icon-slot" style="display:grid;place-items:center;color:var(--color-text-tertiary);"></span>
+            <input
+              id="global-search-input"
+              type="search"
+              placeholder="Search incidents, KB articles, users, assets, portals..."
+              autocomplete="off"
+            />
+            <span class="kbd-hint">Ctrl+K</span>
+          </div>
+          <div class="global-search-results" id="global-search-results"></div>
+        </div>
+
+        <!-- Header Actions: Copilot, Notifications, Theme, Settings, M365 SSO User -->
+        <div class="header-actions">
+          <button class="fluent-btn fluent-btn-copilot" id="btn-copilot-toggle" title="Open IT Copilot Assistant">
+            IT Copilot
+          </button>
+          <button class="fluent-btn fluent-btn-icon" id="btn-notif-toggle" title="Notification Center">
+            <span class="notif-badge" id="notif-unread-badge">0</span>
+          </button>
+          <button class="fluent-btn fluent-btn-icon" id="btn-theme-toggle" title="Toggle Light/Dark Mode"></button>
+          <button class="fluent-btn fluent-btn-icon" id="btn-settings" title="SSO, RBAC & API Settings"></button>
+          <button class="sso-user-pill" id="sso-user-pill" title="Microsoft 365 SSO & Role Settings">
+            <span class="user-avatar" id="header-user-avatar">MC</span>
+            <span class="user-meta">
+              <span class="user-name" id="header-user-name">Mahesh Chalimadugu</span>
+              <span class="user-role" id="header-user-role">L2 Admin · M365 SSO</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Context Bar: Welcome, Date & Time, Shift, Weather, Auto-Refresh -->
+      <div class="header-context-row">
+        <div class="welcome-cluster">
+          <span class="welcome-greeting" id="welcome-greeting">Welcome, Mahesh Chalimadugu</span>
+          <span class="context-chip" id="header-datetime">Loading time...</span>
+          <span class="context-chip shift-active" id="header-shift-chip">Active Shift</span>
+          <span class="context-chip weather-chip" id="header-weather-chip" title="Click to change weather city">⛅ Hyderabad: 24°C</span>
+        </div>
+        <div class="refresh-cluster">
+          <span class="live-dot" title="Hub Active"></span>
+          <span id="last-refreshed-time">Synced</span>
+          <span>·</span>
+          <span id="refresh-countdown">Auto-refresh in 15:00</span>
+          <button class="fluent-btn fluent-btn-sm" id="btn-refresh-now">Refresh</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace-shell">
+    <!-- Quick Launch Strip -->
+    <div class="quick-launch-bar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="quick-launch-label">Quick Launch</span>
+        <div class="quick-launch-items" id="quick-launch-items"></div>
+      </div>
+      <button class="fluent-btn fluent-btn-sm fluent-btn-primary" id="btn-morning-summary-top">
+        ☀️ Morning Summary Brief
+      </button>
+    </div>
+
+    <!-- Category Pivot Filter -->
+    <div class="workspace-toolbar">
+      <div class="pivot-tabs" role="tablist">
+        <button class="pivot-tab active" data-cat-tab="all">All Widgets (11)</button>
+        <button class="pivot-tab" data-cat-tab="incidents">Incidents &amp; Daily Ops</button>
+        <button class="pivot-tab" data-cat-tab="identity">M365, ConnX &amp; VPN</button>
+        <button class="pivot-tab" data-cat-tab="assets">Assets, SharePoint &amp; Software</button>
+        <button class="pivot-tab" data-cat-tab="knowledge">Knowledge &amp; Shifts</button>
+      </div>
+      <div class="toolbar-right" style="font-size:12px;color:var(--color-text-tertiary);">
+        Integrations: Graph · ServiceNow · SharePoint · JumpCloud · Snipe-IT · Entra ID · VPN
+      </div>
+    </div>
+
+    <!-- Responsive 12-Column Widget Grid -->
+    <div class="dashboard-grid" id="dashboard-grid"></div>
+  </main>
+
+  <!-- Side Drawers Backdrop -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- Notification Center Drawer -->
+  <aside class="side-drawer" id="notif-drawer" aria-label="Notification Center">
+    <div class="drawer-header">
+      <div class="drawer-title">🔔 Notification Center</div>
+      <div style="display:flex;gap:6px;">
+        <button class="fluent-btn fluent-btn-sm" id="btn-mark-all-read">Mark all read</button>
+        <button class="fluent-btn fluent-btn-sm" data-close-drawer>Close</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="notif-drawer-body"></div>
+  </aside>
+
+  <!-- Copilot AI Assistant Drawer -->
+  <aside class="side-drawer" id="copilot-drawer" aria-label="SmartIMS IT Copilot">
+    <div class="drawer-header">
+      <div class="drawer-title">✨ SmartIMS IT Copilot</div>
+      <button class="fluent-btn fluent-btn-sm" data-close-drawer>Close</button>
+    </div>
+    <div class="drawer-body" style="gap:12px;">
+      <div class="copilot-prompts">
+        <button class="copilot-chip" data-copilot-chip="Generate daily summary">Daily Summary</button>
+        <button class="copilot-chip" data-copilot-chip="Show pending P1/P2 incidents">P1/P2 Incidents</button>
+        <button class="copilot-chip" data-copilot-chip="Display today's tasks">Today's Tasks</button>
+        <button class="copilot-chip" data-copilot-chip="Search KBs for VPN failover">VPN KB</button>
+        <button class="copilot-chip" data-copilot-chip="Find user mark.jenkins">Find User</button>
+        <button class="copilot-chip" data-copilot-chip="Asset lookup Singapore">Asset Lookup</button>
+      </div>
+      <div class="copilot-messages" id="copilot-messages"></div>
+    </div>
+    <div class="copilot-input-bar">
+      <input class="fluent-input" id="copilot-input" type="text" placeholder="Ask Copilot: find INC, search KB, asset lookup..." />
+      <button class="fluent-btn fluent-btn-primary" id="copilot-send-btn">Send</button>
+    </div>
+  </aside>
+
+  <!-- Modal Shell -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Details</h3>
+        <button class="fluent-btn fluent-btn-sm" id="modal-close-x">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toast-banner"></div>
+
+  <!-- Ordered Classic Scripts (100% compatible with direct file:// startup homepage & HTTP) -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/data/mockData.js"></script>
+  <script defer src="js/services/apiService.js"></script>
+  <script defer src="js/components/icons.js"></script>
+  <script defer src="js/components/charts.js"></script>
+  <script defer src="js/components/copilot.js"></script>
+  <script defer src="js/components/modals.js"></script>
+  <script defer src="js/components/widgets.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
